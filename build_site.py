@@ -543,6 +543,11 @@ h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
 .videos li a.search::after{content:" (search)";font-size:0.78em;color:var(--muted);}
 
 .site-footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.85rem;}
+
+@media (max-width:600px){
+  .day li{gap:12px;padding:9px 0;}
+  .day li input{width:1.5rem;height:1.5rem;margin:1px 0 0;}
+}
 """
 
 PROGRESS_JS = """(function () {
