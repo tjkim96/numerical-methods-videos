@@ -6,7 +6,7 @@ from structured data transcribed from "Canvas Shell Su22.docx".
 Run: python build_site.py
 Outputs into ./docs (GitHub Pages can serve straight from /docs).
 """
-import os, re, html
+import os, re, html, json
 from urllib.parse import quote
 
 OUT = os.path.join(os.path.dirname(__file__), "docs")
@@ -144,16 +144,10 @@ WEEKS = [
     blurb="""The first week of class is dedicated to reviewing MATLAB fundamentals. We're operating under
     the assumption that everyone has at least some prior MATLAB experience. Wednesday's videos introduce
     the course. Thursday's videos contain examples covering various facets of MATLAB (plotting, working
-    with vectors, etc.). Friday's videos cover flow control. HW 1 only covers Wednesday's and Thursday's
-    videos, but HW 2 (next week) includes Friday's videos.""",
+    with vectors, etc.). Friday's videos cover flow control.""",
     days=[
-      dict(date="Monday", note="No class."),
-      dict(date="Tuesday", note="No class (first day of class is Wednesday)"),
       dict(date="Wednesday",
-        readings=["Course Introduction, Overview, and Layout", "Homework Formatting and Submission Guidelines",
-                   "Plot Formatting Guidelines", "All About MATLAB Grader Workshops", "Debugging Help",
-                   "ME 2004 Syllabus and Schedule Su22.pdf",
-                   "Crimes Against Matrices", "Attaway Ch 3–3.2"],
+        readings=["Attaway Ch 3–3.2"],
         lectures=["Tips for Success", "What is ME 2004?", "Matrix Terminology Review",
                    "MATLAB Environment, Script Files, and Publishing"],
         duration="35:09"),
@@ -184,23 +178,23 @@ WEEKS = [
         lectures=["Function .m Files (1/2)", "Function .m Files (2/2)", "Anonymous Functions (1/2)",
                    "Anonymous Functions (2/2)", "Software Development Process"],
         duration="56:18"),
-      dict(date="Tuesday", readings=["N/A"],
+      dict(date="Tuesday",
         lectures=["Lateral Acceleration of a Vehicle (1/2)", "Lateral Acceleration of a Vehicle (2/2)",
                    "Change Maker (1/3)", "Change Maker (2/3)", "Change Maker (3/3)",
                    "Annually Compounded Interest (1/3)", "Annually Compounded Interest (2/3)",
                    "Annually Compounded Interest (3/3)"],
         duration="1:03:28"),
       dict(date="Wednesday",
-        readings=["heaviside() MATLAB documentation",
-                   "Heaviside/Unit Step Function (Wikipedia) (optional)"],
+        readings=[('heaviside() MATLAB documentation', 'https://www.mathworks.com/help/symbolic/sym.heaviside.html'),
+                   ('Heaviside/Unit Step Function, Wikipedia (optional)', 'https://en.wikipedia.org/wiki/Heaviside_step_function')],
         lectures=["Unit Step Function (1/2)", "Unit Step Function (2/2)", "Projectile Velocity (1/2)",
                    "Projectile Velocity (2/2)"],
         duration="1:06:32"),
       dict(date="Thursday",
-        readings=["Attaway Ch 6.5", "Techniques for Debugging MATLAB M-files (Columbia).pdf (optional)"],
+        readings=["Attaway Ch 6.5", ('Techniques for Debugging MATLAB M-files, PDF (optional)', 'https://www.ee.columbia.edu/~marios/matlab/Techniques%20for%20Debugging%20MATLAB%20M-files%20(1207).pdf')],
         lectures=["Physical Processes & Mathematical Modeling"],
         duration="47:14"),
-      dict(date="Friday", readings=["Short Webpage on Errors (optional)"],
+      dict(date="Friday",
         lectures=["Numerical Errors (1/2)", "Numerical Errors (2/2)"],
         duration="27:46"),
     ]),
@@ -213,28 +207,28 @@ WEEKS = [
     Nonlinear Regression and 1D Linear Interpolation. The Midterm Exam follows on the next Monday and
     covers everything through this Friday's class.""",
     days=[
-      dict(date="Monday", readings=["N/A"],
+      dict(date="Monday",
         lectures=["Linear Algebra Intro", "Solving Linear Algebra Problems in MATLAB",
                    "Existence and Uniqueness of Solutions", "Rope Tension (1/2)", "Rope Tension (2/2)"],
         duration="42:15"),
-      dict(date="Tuesday", readings=["N/A"],
+      dict(date="Tuesday",
         lectures=["Wheatstone Bridge (1/2)", "Wheatstone Bridge (2/2)", "Column Elongation",
                    "Traffic Network (1/2)", "Traffic Network (2/2)"],
         duration="59:01"),
-      dict(date="Wednesday", readings=["N/A"],
+      dict(date="Wednesday",
         lectures=["Matrix Inverse", "Vector/Matrix Norms", "Reactor Concentrations", "Truss (1/2)",
                    "Truss (2/2)"],
         duration="54:26"),
       dict(date="Thursday",
         readings=['Kiusalaas Ch 3.4 (only up to the "Fitting Linear Forms" section)',
-                   "MATLAB fit() Documentation", "fit() Postprocessing (read coeffvalues() and plot() docs)"],
+                   ('fit() MATLAB documentation', 'https://www.mathworks.com/help/curvefit/fit.html'), ('fit() postprocessing (read coeffvalues() and plot() docs)', 'https://www.mathworks.com/help/curvefit/fit-postprocessing.html')],
         lectures=["Curve Fitting (1/2)", "Curve Fitting (2/2)", "Charles's Law"],
         duration="1:15:32"),
       dict(date="Friday",
-        readings=["List of Library Models for Curve/Surface Fitting",
+        readings=[('List of library models for curve/surface fitting', 'https://www.mathworks.com/help/curvefit/list-of-library-models-for-curve-and-surface-fitting.html'),
                    'Kiusalaas Ch 3.4 (only the "Fitting Exponential Functions" section)',
-                   "Linear Interpolation (Westerink, University of Notre Dame).pdf",
-                   "MATLAB interp1() Documentation", "Midterm Exam Guidelines Su22.pdf"],
+                   ('Linear Interpolation, Westerink, University of Notre Dame (archived PDF)', 'https://web.archive.org/web/20251105211518/https://coast.nd.edu/jjwteach/www/www/30125/pdfnotes/lecture2__5v14.pdf'),
+                   ('interp1() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/double.interp1.html')],
         lectures=["Nonlinear Regression", "RC Circuit", "Animal Metabolism",
                    "Nonlinear Regression Example 3", "Polynomial Regression Example",
                    "Linear Interpolation (1/2)", "Linear Interpolation (2/2)", "Steam Table Interpolation"],
@@ -250,25 +244,22 @@ WEEKS = [
     MATLAB's built-in solver fzero().""",
     callout="The Midterm Exam is Monday! It covers everything through last Friday's class.",
     days=[
-      dict(date="Monday", readings=["Midterm Exam Guidelines Su22.pdf"],
-        note="No lectures today due to the Midterm Exam. Good luck!"),
+      dict(date="Monday", note="Midterm Exam. A sample Midterm Exam will be posted here."),
       dict(date="Tuesday",
-        readings=["Kiusalaas Ch 4–4.3",
-                   "Bisection Method Overview and Examples (optional)"],
+        readings=["Kiusalaas Ch 4–4.3"],
         lectures=["Root Finding Introduction", "Root Finding: Graphical Method", "Bisection Method",
                    "Manual Iterations of the Bisection Method",
                    "MATLAB Implementation of the Bisection Method", "Critical Channel Depth"],
         duration="42:44"),
       dict(date="Wednesday",
-        readings=["Kiusalaas Ch 4.5",
-                   "Newton-Raphson Method Overview and Examples (optional)"],
+        readings=["Kiusalaas Ch 4.5"],
         lectures=["Newton-Raphson Method", "Manual Iterations of the Newton-Raphson Method",
                    "MATLAB Implementation of the Newton-Raphson Method", "ODE Fixed Points"],
         duration="23:24"),
-      dict(date="Thursday", readings=["MATLAB fzero() Documentation"],
+      dict(date="Thursday", readings=[('fzero() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/fzero.html')],
         lectures=["The fzero() Function", "Redlich–Kwong Equation", "Population Study"],
         duration="25:40"),
-      dict(date="Friday", readings=["Moody Chart Wikipedia page (optional)"],
+      dict(date="Friday", readings=[('Moody chart, Wikipedia (optional)', 'https://en.wikipedia.org/wiki/Moody_chart')],
         lectures=["Moody Diagram (1/2)", "Moody Diagram (2/2)"], duration="1:02:16"),
     ]),
   dict(
@@ -282,18 +273,19 @@ WEEKS = [
         lectures=["Numerical Differentiation", "Stopping Distances", "Vehicle Pitch Rate (1/2)",
                    "Vehicle Pitch Rate (2/2)", "Numerical Differentiation: Step Size Exploration"],
         duration="51:59"),
-      dict(date="Tuesday", readings=["N/A"],
+      dict(date="Tuesday",
         lectures=["Integration Review", "Step/Delta Integrals", "Pulse Function (1/2)",
                    "Pulse Function (2/2)"],
         duration="58:06"),
       dict(date="Wednesday",
         readings=['Kiusalaas Ch 6–6.2 (only up to the "Recursive Trapezoidal Rule" section)',
-                   "trapz(), cumtrapz(), integral() MATLAB Documentation"],
+                   ('trapz() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/trapz.html'),
+                   ('cumtrapz() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/cumtrapz.html'),
+                   ('integral() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/integral.html')],
         lectures=["Trapezoidal Rule Review", "Trapezoidal Rule Demo", "Shear/Moment Diagrams",
                    "Mechanical Work", "Space-Time Diagrams"],
         duration="45:56"),
-      dict(date="Thursday", readings=["N/A"], note="No class — work on this week's assignments."),
-      dict(date="Friday", readings=["N/A"],
+      dict(date="Friday",
         lectures=["ODEs Introduction", "1st Order ODEs Overview",
                    "Sketching Phase Portraits and Anticipated Solutions (1/3)",
                    "Sketching Phase Portraits and Anticipated Solutions (2/3)",
@@ -302,24 +294,19 @@ WEEKS = [
     ]),
   dict(
     num=6,
-    blurb="""We finish ODEs on Tuesday, solving them numerically with MATLAB's built-in solver ode45().
-    Wednesday and Thursday have no new readings/lectures — use the time to wrap up assignments (all due
-    Thursday) and prepare for the Final Exam, administered Friday.""",
+    blurb="""We finish ODEs by solving them numerically with MATLAB's built-in solver ode45(). The course
+    wraps up with the Final Exam.""",
     days=[
       dict(date="Monday",
-        readings=["ode45() and Summary of ODE Options — MATLAB documentation"],
+        readings=[('ode45() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/ode45.html'),
+                   ('Summary of ODE options, MATLAB documentation', 'https://www.mathworks.com/help/matlab/math/summary-of-ode-options.html')],
         lectures=["The ode45() Function", "Skydiver (1/2)", "Skydiver (2/2)", "Population Model (1/2)",
                    "Population Model (2/2)", "Lumped Thermal Mass (1/2)", "Lumped Thermal Mass (2/2)"],
-        duration="56:49",
-        note="All Monday videos were cancelled that term, but are left here in case you want to watch."),
+        duration="56:49"),
       dict(date="Tuesday",
         readings=["Kiusalaas Ch 7.1",
-                   "A brief introduction to using ode45 in MATLAB (Berkeley).pdf (optional)"],
-        note="Lectures cancelled."),
-      dict(date="Wednesday", readings=["N/A"], note="No class."),
-      dict(date="Thursday", readings=["N/A"], note="No class — all Week 6 assignments due tonight."),
-      dict(date="Friday", readings=["Final Exam Guidelines Su22.pdf"],
-        note="Final Exam."),
+                   ('A brief introduction to using ode45 in MATLAB, PDF (optional)', 'https://www.eng.auburn.edu/~tplacek/courses/3600/ode45berkley.pdf')]),
+      dict(date="Friday", note="Final Exam. A sample Final Exam will be posted here."),
     ]),
 ]
 
@@ -347,6 +334,7 @@ def page_shell(title, active, body, description=""):
 <meta name="description" content="{esc(description)}">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:,">
+<script src="assets/progress.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -372,24 +360,44 @@ def page_shell(title, active, body, description=""):
 </html>
 """
 
+def checkbox(item_id, label):
+    return f'<input type="checkbox" data-id="{esc(item_id)}" aria-label="Completed: {esc(label)}">'
+
+def video_id(title):
+    return "v:" + KNOWN.get(title.strip(), title.strip())
+
+def reading_id(week, reading):
+    text = reading if isinstance(reading, str) else reading[0]
+    return f"r:{week}:{text}"
+
+def week_ids(w):
+    ids = []
+    for d in w["days"]:
+        ids += [reading_id(w["num"], r) for r in d.get("readings", [])]
+        ids += [video_id(t) for t in d.get("lectures", [])]
+    return ids
+
+def render_reading(week, reading):
+    text, url = (reading, None) if isinstance(reading, str) else reading
+    body = f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(text)}</a>' if url else f'<span>{esc(text)}</span>'
+    return f'<li>{checkbox(reading_id(week, reading), text)}{body}</li>'
+
 def render_video_list(titles):
     items = []
     for t in titles:
         href, direct = video_link(t)
         cls = "" if direct else " class=\"search\""
         title_attr = "" if direct else ' title="Opens a search for this exact lecture title on the channel"'
-        items.append(f'<li><a href="{href}"{cls}{title_attr} target="_blank" rel="noopener">▶ {esc(t)}</a></li>')
+        items.append(f'<li>{checkbox(video_id(t), t)}<a href="{href}"{cls}{title_attr} target="_blank" rel="noopener">▶ {esc(t)}</a></li>')
     return "<ul class=\"videos\">\n" + "\n".join(items) + "\n</ul>"
 
-def render_day(day):
-    date = day["date"]
-    parts = [f'<article class="day">', f'<h3>{esc(date)}</h3>']
+def render_day(week, day):
+    parts = ['<article class="day">', f'<h3>{esc(day["date"])}</h3>']
     if day.get("note"):
         parts.append(f'<p class="note">{esc(day["note"])}</p>')
     if day.get("readings"):
         parts.append('<div class="col readings"><h4>📚 Readings</h4><ul>')
-        for r in day["readings"]:
-            parts.append(f'<li>{esc(r)}</li>')
+        parts += [render_reading(week, r) for r in day["readings"]]
         parts.append('</ul></div>')
     if day.get("lectures"):
         dur = f' <span class="dur">({esc(day["duration"])})</span>' if day.get("duration") else ""
@@ -403,11 +411,12 @@ def render_week(w):
     prev = f'<a href="week{w["num"]-1}.html" class="prevnext">← Week {w["num"]-1}</a>' if w["num"] > 1 else '<span></span>'
     nextw = f'<a href="week{w["num"]+1}.html" class="prevnext">Week {w["num"]+1} →</a>' if w["num"] < TOTAL_WEEKS else '<span></span>'
     callout = f'<p class="callout">⚠️ {esc(w["callout"])}</p>' if w.get("callout") else ""
-    days_html = "\n".join(render_day(d) for d in w["days"])
+    days_html = "\n".join(render_day(w["num"], d) for d in w["days"])
     body = f"""
 <div class="weeknav">{prev}<h1>Week {w['num']}</h1>{nextw}</div>
 <p class="blurb">{esc(w['blurb']).strip()}</p>
 {callout}
+<p class="progress" data-page-progress></p>
 <div class="days">
 {days_html}
 </div>
@@ -422,6 +431,7 @@ def render_index():
         cards.append(f"""
         <a class="weekcard" href="week{w['num']}.html">
           <h3>Week {w['num']}</h3>
+          <p class="progress" data-ids="{esc(json.dumps(week_ids(w)))}"></p>
         </a>""")
     body = f"""
 <section class="hero">
@@ -441,6 +451,8 @@ The schedule reflects the course as it was taught during a 6-week summer session
     <li>For each day, do the listed <strong>Readings</strong> first, then watch the <strong>lectures</strong>
         in order. Most videos are split into short sequences.</li>
     <li>The schedule is a suggestion, not a strict deadline. Pace yourself across the week.</li>
+    <li>Check off each reading and video as you finish it. Your progress is saved in this browser only,
+        so it does not follow you to another device.</li>
   </ol>
 </section>
 
@@ -449,6 +461,7 @@ The schedule reflects the course as it was taught during a 6-week summer session
   <div class="weekgrid">
     {''.join(cards)}
   </div>
+  <p><button type="button" id="reset-progress">Reset my progress</button></p>
 </section>
 
 
@@ -517,8 +530,13 @@ h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
 .day .col{margin-top:10px;}
 .day .col h4{margin:0 0 6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);}
 .day .col h4 .dur{text-transform:none;letter-spacing:normal;font-weight:400;}
-.day ul{margin:0;padding-left:1.3em;}
+.day ul{margin:0;padding-left:0;}
+.day .readings ul{list-style:none;padding:0;}
 .day .readings li{color:#333;}
+.day li{display:flex;align-items:flex-start;gap:8px;}
+.day li input{margin:6px 0 0;width:1rem;height:1rem;flex:none;accent-color:var(--accent);cursor:pointer;}
+.day li.done a,.day li.done span{opacity:0.55;text-decoration:line-through;}
+.progress{margin:6px 0 0;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.9rem;}
 .videos{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px;}
 .videos li a{text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.96rem;}
 .videos li a.search{color:var(--focus);}
@@ -527,11 +545,57 @@ h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
 .site-footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.85rem;}
 """
 
+PROGRESS_JS = """(function () {
+  var KEY = "me2004-progress";
+  var memory = [];
+  function load() {
+    try { var saved = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(saved)) return saved; } catch (e) {}
+    return memory;
+  }
+  function save(ids) {
+    memory = ids;
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-id]"));
+  function count(el, ids, done) {
+    var n = ids.filter(function (id) { return done.indexOf(id) !== -1; }).length;
+    el.textContent = n + " of " + ids.length + " completed";
+  }
+  function render() {
+    var done = load();
+    boxes.forEach(function (box) {
+      box.checked = done.indexOf(box.dataset.id) !== -1;
+      box.parentNode.classList.toggle("done", box.checked);
+    });
+    var page = document.querySelector("[data-page-progress]");
+    if (page) count(page, boxes.map(function (b) { return b.dataset.id; }), done);
+    document.querySelectorAll("[data-ids]").forEach(function (el) { count(el, JSON.parse(el.dataset.ids), done); });
+  }
+  boxes.forEach(function (box) {
+    box.addEventListener("change", function () {
+      var ids = load().filter(function (id) { return id !== box.dataset.id; });
+      if (box.checked) ids.push(box.dataset.id);
+      save(ids);
+      render();
+    });
+  });
+  var reset = document.getElementById("reset-progress");
+  if (reset) reset.addEventListener("click", function () {
+    if (confirm("Clear all your checkmarks?")) { save([]); render(); }
+  });
+  window.addEventListener("pageshow", render);
+  window.addEventListener("storage", render);
+  render();
+})();
+"""
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     with open(os.path.join(OUT, "assets", "style.css"), "w", encoding="utf-8") as f:
         f.write(CSS)
+    with open(os.path.join(OUT, "assets", "progress.js"), "w", encoding="utf-8") as f:
+        f.write(PROGRESS_JS)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_index())
     for w in WEEKS:

@@ -1,2 +1,6 @@
 ~$*.docx
 *.tmp
+/*.docx
+/*.pdf
+__pycache__/
+unconfirmed_videos.md
