@@ -169,7 +169,7 @@ WEEKS = [
     functions and function .m-files. Wednesday's videos cover the Unit Step Function, arguably one of the
     most important functions in all of engineering — the first two are given by Dr. Brian Vick, a ME
     professor at VT and the godfather of this course. Thursday's lectures take a step back from coding and
-    examine the big picture: why mathematical modeling is important and strategies for debugging code.
+    examine the big picture: why mathematical modeling is important.
     Friday's videos cover numerical errors, used extensively starting in Week 4.""",
     days=[
       dict(date="Monday",
