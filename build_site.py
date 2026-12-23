@@ -138,6 +138,15 @@ def video_link(title, note=None):
 # Calendar dates and textbook (Vick) readings have been intentionally
 # omitted -- only weekday order, topics, readings, and lecture videos remain.
 # ---------------------------------------------------------------------------
+def zero(label, page):
+    """Zero to MATLAB reading, linked to the page where it starts."""
+    return (f"Zero to MATLAB, {label}", f"readings/zero-to-matlab.pdf#page={page}")
+
+def young(lecture, title, note=""):
+    """Young & Mohlenkamp lecture (one PDF per lecture)."""
+    return (f"Young & Mohlenkamp, Lecture {lecture}: {title}{note}",
+            f"readings/young-mohlenkamp-lecture{lecture}.pdf")
+
 WEEKS = [
   dict(
     num=1,
@@ -147,17 +156,26 @@ WEEKS = [
     with vectors, etc.). Friday's videos cover flow control.""",
     days=[
       dict(date="Wednesday",
-        readings=[('Crimes Against Matrices (PDF)', 'readings/crimes-against-matrices.pdf'), "Attaway Ch 3–3.2"],
+        readings=[('Crimes Against Matrices (PDF)', 'readings/crimes-against-matrices.pdf'), 
+                  zero("Ch 2–3: The Basics, Algorithms I (pp. 9–38)", 9)],
         lectures=["Tips for Success", "What is ME 2004?", "Matrix Terminology Review",
                    "MATLAB Environment, Script Files, and Publishing"],
         duration="35:09"),
       dict(date="Thursday",
-        readings=["Attaway Ch 1–1.5 (skip 1.4.5)", "Attaway Ch 2 (skip 2.4)", "Attaway Ch 3.3–3.6"],
+        readings=[zero("Sec 4.2–4.5: Arrays, Indexing, and the Colon Operator (pp. 40–45)", 40),
+                  zero("Sec 6.1: Indexing in Two Dimensions (pp. 75–76)", 75),
+                  zero("Sec 10.1–10.4: Array Operations (pp. 109–111)", 109),
+                  zero("Sec 7.1–7.2: Strings and fprintf (pp. 85–91)", 85),
+                  zero("Sec 4.11: Plot Formatting (pp. 54–56)", 54)],
         lectures=["MATLAB Basics", "The fprintf() Command", "Plotting", "Bell Curve", "Hookian Springs",
                    "RLC Circuit", "Manning's Equation"],
         duration="1:11:45"),
       dict(date="Friday",
-        readings=["Attaway Ch 2.4", "Attaway Ch 4 (4.4 optional but highly recommended)", "Attaway Ch 5"],
+        readings=[zero("Sec 4.1 and 4.6–4.10: for Loops (pp. 39–40 and 45–54)", 39),
+                  zero("Ch 5: Logical Operations (pp. 61–73)", 61),
+                  zero("Sec 6.2–6.5: Nested Loops (pp. 76–84)", 76),
+                  zero("Sec 10.5: Logical Indexing (pp. 111–112)", 111),
+                  ("while loop, MATLAB documentation", "https://www.mathworks.com/help/matlab/ref/while.html")],
         lectures=["Relational Operators (1/2)", "Relational Operators (2/2)", "Logical Operators (1/2)",
                    "Logical Operators (2/2)", "If Statements", "Repetition Structures (1/3)",
                    "Repetition Structures (2/3)", "Repetition Structures (3/3)", "MATLAB Grader Overview"],
@@ -173,8 +191,9 @@ WEEKS = [
     Friday's videos cover numerical errors, used extensively starting in Week 4.""",
     days=[
       dict(date="Monday",
-        readings=["Attaway Ch 3.7–3.9", "Attaway Ch 6–6.3 (Ch 6.4 optional but highly recommended)",
-                   "Attaway 10.2–10.4"],
+        readings=[zero("Ch 8: Functions (pp. 93–99)", 93),
+                  young(2, "Matlab Programs"),
+                  ("Anonymous functions, MATLAB documentation", "https://www.mathworks.com/help/matlab/matlab_prog/anonymous-functions.html")],
         lectures=["Function .m Files (1/2)", "Function .m Files (2/2)", "Anonymous Functions (1/2)",
                    "Anonymous Functions (2/2)", "Software Development Process"],
         duration="56:18"),
@@ -191,7 +210,8 @@ WEEKS = [
                    "Projectile Velocity (2/2)"],
         duration="1:06:32"),
       dict(date="Thursday",
-        readings=["Attaway Ch 6.5", ('Techniques for Debugging MATLAB M-files, PDF (optional)', 'readings/debugging-matlab-m-files.pdf')],
+        readings=[zero("Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)", 26),
+                  ('Techniques for Debugging MATLAB M-files, PDF (optional)', 'readings/debugging-matlab-m-files.pdf')],
         lectures=["Physical Processes & Mathematical Modeling"],
         duration="47:14"),
       dict(date="Friday",
@@ -220,13 +240,15 @@ WEEKS = [
                    "Truss (2/2)"],
         duration="54:26"),
       dict(date="Thursday",
-        readings=['Kiusalaas Ch 3.4 (only up to the "Fitting Linear Forms" section)',
+        readings=[young(20, "Least Squares Fitting", ' (only up to the "Drag coefficients" section)'),
+                  zero("Sec 11.2: Fitting Data (pp. 113–114)", 113),
                    ('fit() MATLAB documentation', 'https://www.mathworks.com/help/curvefit/fit.html'), ('fit() postprocessing (read coeffvalues() and plot() docs)', 'https://www.mathworks.com/help/curvefit/fit-postprocessing.html')],
         lectures=["Curve Fitting (1/2)", "Curve Fitting (2/2)", "Charles's Law"],
         duration="1:15:32"),
       dict(date="Friday",
         readings=[('List of library models for curve/surface fitting', 'https://www.mathworks.com/help/curvefit/list-of-library-models-for-curve-and-surface-fitting.html'),
-                   'Kiusalaas Ch 3.4 (only the "Fitting Exponential Functions" section)',
+                   young(20, "Least Squares Fitting", ' ("Drag coefficients" section and Exercise 20.2)'),
+                   zero("Sec 11.3: Nonlinear Data (p. 115)", 115),
                    ('Linear Interpolation, Westerink, University of Notre Dame (PDF)', 'readings/linear-interpolation-westerink.pdf'),
                    ('interp1() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/double.interp1.html')],
         lectures=["Nonlinear Regression", "RC Circuit", "Animal Metabolism",
@@ -246,13 +268,14 @@ WEEKS = [
     days=[
       dict(date="Monday", note="Midterm Exam. A sample Midterm Exam will be posted here."),
       dict(date="Tuesday",
-        readings=["Kiusalaas Ch 4–4.3"],
+        readings=[young(5, "The Bisection Method and Locating Roots")],
         lectures=["Root Finding Introduction", "Root Finding: Graphical Method", "Bisection Method",
                    "Manual Iterations of the Bisection Method",
                    "MATLAB Implementation of the Bisection Method", "Critical Channel Depth"],
         duration="42:44"),
       dict(date="Wednesday",
-        readings=["Kiusalaas Ch 4.5"],
+        readings=[young(3, "Newton's Method and Loops"),
+                  young(4, "Controlling Error and Conditional Statements")],
         lectures=["Newton-Raphson Method", "Manual Iterations of the Newton-Raphson Method",
                    "MATLAB Implementation of the Newton-Raphson Method", "ODE Fixed Points"],
         duration="23:24"),
@@ -269,7 +292,7 @@ WEEKS = [
     Wednesday covers the Trapezoid Rule (and its variants), concluding the Calculus unit. Friday begins the
     final unit of the course: ODEs, starting with 1st order ODEs and sketching phase portraits.""",
     days=[
-      dict(date="Monday", readings=["Kiusalaas Ch 5–5.2"],
+      dict(date="Monday", readings=[young(27, "Numerical Differentiation", ' (skip the "Partial Derivatives" section)')],
         lectures=["Numerical Differentiation", "Stopping Distances", "Vehicle Pitch Rate (1/2)",
                    "Vehicle Pitch Rate (2/2)", "Numerical Differentiation: Step Size Exploration"],
         duration="51:59"),
@@ -278,7 +301,7 @@ WEEKS = [
                    "Pulse Function (2/2)"],
         duration="58:06"),
       dict(date="Wednesday",
-        readings=['Kiusalaas Ch 6–6.2 (only up to the "Recursive Trapezoidal Rule" section)',
+        readings=[young(21, "Integration: Left, Right and Trapezoid Rules"),
                    ('trapz() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/trapz.html'),
                    ('cumtrapz() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/cumtrapz.html'),
                    ('integral() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/integral.html')],
@@ -304,7 +327,7 @@ WEEKS = [
                    "Population Model (2/2)", "Lumped Thermal Mass (1/2)", "Lumped Thermal Mass (2/2)"],
         duration="56:49"),
       dict(date="Tuesday",
-        readings=["Kiusalaas Ch 7.1",
+        readings=[young(29, "Reduction of Higher Order Equations to Systems"),
                    ('A brief introduction to using ode45 in MATLAB, PDF (optional)', 'readings/intro-to-ode45-berkeley.pdf')]),
       dict(date="Friday", note="Final Exam. A sample Final Exam will be posted here."),
     ]),
@@ -454,6 +477,20 @@ The schedule reflects the course as it was taught during a 6-week summer session
     <li>Check off each reading and video as you finish it. Your progress is saved in this browser only,
         so it does not follow you to another device.</li>
   </ol>
+</section>
+
+<section>
+  <h2>Textbooks</h2>
+  <p>The textbook readings come from two free, openly licensed books. The copies here are unmodified.</p>
+  <ul class="howto">
+    <li><a href="https://open.oregonstate.education/matlab/" target="_blank" rel="noopener">Zero to MATLAB</a>
+        by Adam L. Lambert, licensed under
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</li>
+    <li><a href="http://www.ohiouniversityfaculty.com/youngt/IntNumMeth/" target="_blank" rel="noopener">Introduction
+        to Numerical Methods and Matlab Programming for Engineers</a> by Todd Young and Martin J. Mohlenkamp,
+        licensed under
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</li>
+  </ul>
 </section>
 
 <section>
