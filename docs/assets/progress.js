@@ -2,7 +2,7 @@
   var KEY = "me2004-progress";
   var memory = [];
   function load() {
-    try { var saved = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(saved)) return saved; } catch (e) {}
+    try { var saved = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(saved)) return saved.map(function (id) { return id.replace(/^r:\d+:/, "r:"); }); } catch (e) {}
     return memory;
   }
   function save(ids) {

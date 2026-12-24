@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 7 (15-week) · Numerical Methods (ME 2004)</title>
+<meta name="description" content="Week 7 reading and lecture schedule for ME 2004, 15-week format.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:,">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Numerical&nbsp;Methods <span>· ME 2004 video course</span></a>
+    <nav>
+      <a href="index.html" class="">Home</a>
+      <span class="navlabel">Week</span>
+      <a href="sem-week1.html" class="">1</a>
+      <a href="sem-week2.html" class="">2</a>
+      <a href="sem-week3.html" class="">3</a>
+      <a href="sem-week4.html" class="">4</a>
+      <a href="sem-week5.html" class="">5</a>
+      <a href="sem-week6.html" class="">6</a>
+      <a href="sem-week7.html" class="active">7</a>
+      <a href="sem-week8.html" class="">8</a>
+      <a href="sem-week9.html" class="">9</a>
+      <a href="sem-week10.html" class="">10</a>
+      <a href="sem-week11.html" class="">11</a>
+      <a href="sem-week12.html" class="">12</a>
+      <a href="sem-week13.html" class="">13</a>
+      <a href="sem-week14.html" class="">14</a>
+      <a href="sem-week15.html" class="">15</a>
+      <a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="weeknav"><a href="sem-week6.html" class="prevnext">← Week 6</a><h1>Week 7</h1><a href="sem-week8.html" class="prevnext">Week 8 →</a></div>
+<p class="formats">Format: <a href="week3.html">6-week</a><span class="on">15-week</span></p>
+<p class="blurb">Curve fitting is an application of linear algebra. We cover linear and nonlinear least-squares regression, then 1D linear interpolation, which you will use again in Thermodynamics and Heat Transfer.</p>
+<p class="callout">⚠️ Midterm Exam 1 is next week. It covers Weeks 1–6, so this week&#x27;s curve fitting is not on it.</p>
+<p class="progress" data-page-progress></p>
+<div class="days">
+<article class="day">
+<h3>Curve fitting</h3>
+<div class="col readings"><h4>📚 Readings</h4><ul>
+<li><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)"><a href="readings/young-mohlenkamp-lecture20.pdf" target="_blank" rel="noopener">Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)</a></li>
+<li><input type="checkbox" data-id="r:Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)" aria-label="Completed: Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)"><a href="readings/zero-to-matlab.pdf#page=113" target="_blank" rel="noopener">Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)</a></li>
+<li><input type="checkbox" data-id="r:fit() MATLAB documentation" aria-label="Completed: fit() MATLAB documentation"><a href="https://www.mathworks.com/help/curvefit/fit.html" target="_blank" rel="noopener">fit() MATLAB documentation</a></li>
+<li><input type="checkbox" data-id="r:fit() postprocessing (read coeffvalues() and plot() docs)" aria-label="Completed: fit() postprocessing (read coeffvalues() and plot() docs)"><a href="https://www.mathworks.com/help/curvefit/fit-postprocessing.html" target="_blank" rel="noopener">fit() postprocessing (read coeffvalues() and plot() docs)</a></li>
+</ul></div>
+<div class="col lectures"><h4>🎬 Lectures <span class="dur">(1:15:32)</span></h4>
+<ul class="videos">
+<li><input type="checkbox" data-id="v:nBqCxq3Kp3g" aria-label="Completed: Curve Fitting (1/2)"><a href="https://www.youtube.com/watch?v=nBqCxq3Kp3g" target="_blank" rel="noopener">▶ Curve Fitting (1/2)</a></li>
+<li><input type="checkbox" data-id="v:7oa-XQ5IK6I" aria-label="Completed: Curve Fitting (2/2)"><a href="https://www.youtube.com/watch?v=7oa-XQ5IK6I" target="_blank" rel="noopener">▶ Curve Fitting (2/2)</a></li>
+<li><input type="checkbox" data-id="v:ZG2EIxMLyzY" aria-label="Completed: Charles&#x27;s Law"><a href="https://www.youtube.com/watch?v=ZG2EIxMLyzY" target="_blank" rel="noopener">▶ Charles&#x27;s Law</a></li>
+</ul>
+</div>
+</article>
+<article class="day">
+<h3>Nonlinear regression and interpolation</h3>
+<div class="col readings"><h4>📚 Readings</h4><ul>
+<li><input type="checkbox" data-id="r:List of library models for curve/surface fitting" aria-label="Completed: List of library models for curve/surface fitting"><a href="https://www.mathworks.com/help/curvefit/list-of-library-models-for-curve-and-surface-fitting.html" target="_blank" rel="noopener">List of library models for curve/surface fitting</a></li>
+<li><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)"><a href="readings/young-mohlenkamp-lecture20.pdf" target="_blank" rel="noopener">Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)</a></li>
+<li><input type="checkbox" data-id="r:Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)" aria-label="Completed: Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)"><a href="readings/zero-to-matlab.pdf#page=115" target="_blank" rel="noopener">Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)</a></li>
+<li><input type="checkbox" data-id="r:Linear Interpolation, Westerink, University of Notre Dame (PDF)" aria-label="Completed: Linear Interpolation, Westerink, University of Notre Dame (PDF)"><a href="readings/linear-interpolation-westerink.pdf" target="_blank" rel="noopener">Linear Interpolation, Westerink, University of Notre Dame (PDF)</a></li>
+<li><input type="checkbox" data-id="r:interp1() MATLAB documentation" aria-label="Completed: interp1() MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/ref/double.interp1.html" target="_blank" rel="noopener">interp1() MATLAB documentation</a></li>
+</ul></div>
+<div class="col lectures"><h4>🎬 Lectures <span class="dur">(53:48)</span></h4>
+<ul class="videos">
+<li><input type="checkbox" data-id="v:NE4zAVloQPI" aria-label="Completed: Nonlinear Regression"><a href="https://www.youtube.com/watch?v=NE4zAVloQPI" target="_blank" rel="noopener">▶ Nonlinear Regression</a></li>
+<li><input type="checkbox" data-id="v:pPDnvHlziQM" aria-label="Completed: RC Circuit"><a href="https://www.youtube.com/watch?v=pPDnvHlziQM" target="_blank" rel="noopener">▶ RC Circuit</a></li>
+<li><input type="checkbox" data-id="v:m5b-xEbpuiI" aria-label="Completed: Animal Metabolism"><a href="https://www.youtube.com/watch?v=m5b-xEbpuiI" target="_blank" rel="noopener">▶ Animal Metabolism</a></li>
+<li><input type="checkbox" data-id="v:zeHw9t_uHh4" aria-label="Completed: Nonlinear Regression Example 3"><a href="https://www.youtube.com/watch?v=zeHw9t_uHh4" target="_blank" rel="noopener">▶ Nonlinear Regression Example 3</a></li>
+<li><input type="checkbox" data-id="v:LOUYI84mog0" aria-label="Completed: Polynomial Regression Example"><a href="https://www.youtube.com/watch?v=LOUYI84mog0" target="_blank" rel="noopener">▶ Polynomial Regression Example</a></li>
+<li><input type="checkbox" data-id="v:Yrvch1CEEtk" aria-label="Completed: Linear Interpolation (1/2)"><a href="https://www.youtube.com/watch?v=Yrvch1CEEtk" target="_blank" rel="noopener">▶ Linear Interpolation (1/2)</a></li>
+<li><input type="checkbox" data-id="v:eV_JDYaW9Jo" aria-label="Completed: Linear Interpolation (2/2)"><a href="https://www.youtube.com/watch?v=eV_JDYaW9Jo" target="_blank" rel="noopener">▶ Linear Interpolation (2/2)</a></li>
+<li><input type="checkbox" data-id="v:pY11wvM5i3o" aria-label="Completed: Steam Table Interpolation"><a href="https://www.youtube.com/watch?v=pY11wvM5i3o" target="_blank" rel="noopener">▶ Steam Table Interpolation</a></li>
+</ul>
+</div>
+</article>
+</div>
+<div class="weeknav bottom"><a href="sem-week6.html" class="prevnext">← Week 6</a><a href="sem-week8.html" class="prevnext">Week 8 →</a></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Lecture videos by Jaisohn Kim — <a href="https://www.youtube.com/@jaisohnkim" target="_blank" rel="noopener">youtube.com/@jaisohnkim</a>.
+    This site is an unofficial, learner-facing mirror of the Canvas course shell for
+    <em>Engineering Analysis: Numerical Methods</em>, built so anyone can follow the lectures in order.</p>
+  </div>
+</footer>
+</body>
+</html>
