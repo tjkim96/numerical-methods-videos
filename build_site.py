@@ -266,7 +266,34 @@ WEEKS = [
     MATLAB's built-in solver fzero().""",
     callout="The Midterm Exam is Monday! It covers everything through last Friday's class.",
     days=[
-      dict(date="Monday", note="Midterm Exam. A sample Midterm Exam will be posted here."),
+      dict(date="Monday",
+        note="Midterm Exam. These files are from Spring 2024, when the course ran at a slower pace: "
+             "\"Weeks 1-6\" in them match Week 1 through Wednesday of Week 3 here, so Curve Fitting and "
+             "Interpolation are not covered. Ignore the dates, rooms, and Canvas instructions.",
+        files=[
+          ("📝 Start here", [
+            ("Midterm Exam Guidelines (PDF)", "exams/midterm/midterm-guidelines.pdf"),
+            ("Study Guide (PDF)", "exams/midterm/midterm-study-guide.pdf")]),
+          ("📝 Practice exam (Sampler)", [
+            ("Sampler, Parts 1 and 2 (PDF)", "exams/midterm/midterm-sampler.pdf"),
+            ("SquarerootDriver_Lastname.m (starter code, Part 2 Problem 1)", "exams/midterm/SquarerootDriver_Lastname.m")]),
+          ("📝 Midterm Exam", [
+            ("Part 1: pencil and paper, 50 minutes (PDF)", "exams/midterm/midterm-part-1.pdf"),
+            ("Part 2: MATLAB, 75 minutes (PDF)", "exams/midterm/midterm-part-2.pdf"),
+            ("Markov_Lastname.m (starter code, Part 2 Problem 1)", "exams/midterm/Markov_Lastname.m"),
+            ("PlaneDriver_Lastname.m (starter code, Part 2 Problem 2)", "exams/midterm/PlaneDriver_Lastname.m")]),
+        ],
+        solutions=[
+          ("Practice exam (Sampler)", [
+            ("Part 1 solution (PDF)", "exams/midterm/solutions/midterm-sampler-part-1-solution.pdf"),
+            ("SquarerootDriver_Solution.m (Part 2 Problem 1)", "exams/midterm/solutions/SquarerootDriver_Solution.m"),
+            ("MassSpring_Solution.m (Part 2 Problem 2)", "exams/midterm/solutions/MassSpring_Solution.m")]),
+          ("Midterm Exam", [
+            ("Part 1 solution (PDF)", "exams/midterm/solutions/midterm-part-1-solution.pdf"),
+            ("Part 2 grading rubric (PDF)", "exams/midterm/solutions/midterm-part-2-rubric.pdf"),
+            ("Markov_Solution.m (Part 2 Problem 1)", "exams/midterm/solutions/Markov_Solution.m"),
+            ("PlaneDriver_Solution.m (Part 2 Problem 2)", "exams/midterm/solutions/PlaneDriver_Solution.m")]),
+        ]),
       dict(date="Tuesday",
         readings=[young(5, "The Bisection Method and Locating Roots")],
         lectures=["Root Finding Introduction", "Root Finding: Graphical Method", "Bisection Method",
@@ -414,10 +441,27 @@ def render_video_list(titles):
         items.append(f'<li>{checkbox(video_id(t), t)}<a href="{href}"{cls}{title_attr} target="_blank" rel="noopener">▶ {esc(t)}</a></li>')
     return "<ul class=\"videos\">\n" + "\n".join(items) + "\n</ul>"
 
+def render_files(groups):
+    """Headed lists of downloadable files. .m files download; PDFs open in a new tab."""
+    parts = []
+    for heading, files in groups:
+        parts.append(f'<div class="col files"><h4>{esc(heading)}</h4><ul>')
+        for text, url in files:
+            attrs = "download" if url.endswith(".m") else 'target="_blank" rel="noopener"'
+            parts.append(f'<li><a href="{esc(url)}" {attrs}>{esc(text)}</a></li>')
+        parts.append('</ul></div>')
+    return "\n".join(parts)
+
 def render_day(week, day):
     parts = ['<article class="day">', f'<h3>{esc(day["date"])}</h3>']
     if day.get("note"):
         parts.append(f'<p class="note">{esc(day["note"])}</p>')
+    if day.get("files"):
+        parts.append(render_files(day["files"]))
+    if day.get("solutions"):
+        parts.append('<details class="solutions"><summary>Show solutions</summary>')
+        parts.append(render_files(day["solutions"]))
+        parts.append('</details>')
     if day.get("readings"):
         parts.append('<div class="col readings"><h4>📚 Readings</h4><ul>')
         parts += [render_reading(week, r) for r in day["readings"]]
@@ -563,6 +607,8 @@ h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
 .days{margin-top:1.5em;display:flex;flex-direction:column;gap:18px;}
 .day{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;}
 .day h3{margin:0 0 10px;font-size:1.1rem;color:var(--accent-ink);}
+.day .solutions{margin-top:14px;border-top:1px solid #e5e5e5;padding-top:10px;}
+.day .solutions summary{cursor:pointer;color:var(--accent-ink);font-weight:600;padding:6px 0;}
 .day .note{font-style:italic;color:var(--muted);margin:0.2em 0;}
 .day .col{margin-top:10px;}
 .day .col h4{margin:0 0 6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);}
