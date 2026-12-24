@@ -559,6 +559,38 @@ LESSONS = {
       "Mass-Spring-Damper System: Design Problem (2/2)"],
   ),
   "midterm2": dict(title="Midterm Exam 2",
+    files=[
+          ("📝 Start here", [
+            ("Midterm Exam 2 Guidelines (PDF)", "exams/midterm2/midterm-2-guidelines.pdf"),
+            ("Study Guide (PDF)", "exams/midterm2/midterm-2-study-guide.pdf")]),
+          ("📝 Practice exam (Sampler)", [
+            ("Sampler, Parts 1 and 2 (PDF)", "exams/midterm2/midterm-2-sampler.pdf"),
+            ("DroneData_F23.mat (Part 2 Problem 1; variables are named t_Jaisohn, t_Matt, v_Jaisohn, v_Matt)", "exams/midterm2/DroneData_F23.mat"),
+            ("Arlington_Weather.mat (Part 2 Problem 4)", "exams/midterm2/Arlington_Weather.mat"),
+            ("Data_FinalF23.mat (Part 2 Problem 5)", "exams/midterm2/Data_FinalF23.mat"),
+            ("numericDerivatives.m (helper function)", "exams/midterm2/numericDerivatives.m")]),
+          ("📝 Midterm Exam 2", [
+            ("Part 1: pencil and paper, 50 minutes (PDF)", "exams/midterm2/midterm-2-part-1.pdf"),
+            ("Part 2: MATLAB, 50 minutes (PDF)", "exams/midterm2/midterm-2-part-2.pdf")]),
+        ],
+    solutions=[
+          ("Practice exam (Sampler)", [
+            ("Part 1 solution (PDF)", "exams/midterm2/solutions/midterm-2-sampler-part-1-solution.pdf"),
+            ("Drone_Solution.m (Part 2 Problem 1)", "exams/midterm2/solutions/Drone_Solution.m"),
+            ("Raindrops_Solution.m (Part 2 Problem 2)", "exams/midterm2/solutions/Raindrops_Solution.m"),
+            ("RLC_ODE_Solution.m (Part 2 Problem 3)", "exams/midterm2/solutions/RLC_ODE_Solution.m"),
+            ("Arlington_Solution.m (Part 2 Problem 4)", "exams/midterm2/solutions/Arlington_Solution.m"),
+            ("AirplaneFuel_Solution.m (Part 2 Problem 5)", "exams/midterm2/solutions/AirplaneFuel_Solution.m"),
+            ("MichaelisMenten_Solution.m (Part 2 Problem 6)", "exams/midterm2/solutions/MichaelisMenten_Solution.m"),
+            ("Sopt_Solution.m (Part 2 Problem 7)", "exams/midterm2/solutions/Sopt_Solution.m"),
+            ("DualSpringMass_Solution.m (Part 2 Problem 8)", "exams/midterm2/solutions/DualSpringMass_Solution.m")]),
+          ("Midterm Exam 2", [
+            ("Part 1 solution (PDF)", "exams/midterm2/solutions/midterm-2-part-1-solution.pdf"),
+            ("Part 2 grading rubric (PDF)", "exams/midterm2/solutions/midterm-2-part-2-rubric.pdf"),
+            ("NewtonLawCooling_Solution.m (Part 2 Problem 1)", "exams/midterm2/solutions/NewtonLawCooling_Solution.m"),
+            ("InterestRate_Solution.m (Part 2 Problem 2)", "exams/midterm2/solutions/InterestRate_Solution.m"),
+            ("BrineTanks_Solution.m (Part 2 Problem 3)", "exams/midterm2/solutions/BrineTanks_Solution.m")]),
+        ],
   ),
 }
 
@@ -639,7 +671,9 @@ WEEKS = [
       dict(date="Tuesday", lessons=['state_space']),
       dict(date="Wednesday", lessons=['applying']),
       dict(date="Friday", lessons=['midterm2'],
-        note="Midterm Exam 2. The exam files will be posted here."),
+        note="Midterm Exam 2. These files are from Spring 2024, so their week numbers don't match the ones here. "
+             "The exam is cumulative and emphasizes curve fitting through higher-order ODEs. "
+             "Ignore the dates, rooms, and Canvas instructions."),
     ]),
 ]
 
@@ -706,7 +740,7 @@ SEMESTER = [
   dict(num=15,
     blurb='Midterm Exam 2. There are no new videos this week.',
     lessons=['midterm2'],
-    notes={'midterm2': 'The exam files will be posted here.'},
+    notes={'midterm2': 'These files are from Spring 2024, so their week numbers can differ by a week from the ones here. The exam is cumulative and emphasizes curve fitting through higher-order ODEs. Ignore the dates, rooms, and Canvas instructions.'},
   ),
 ]
 
