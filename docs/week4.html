@@ -30,15 +30,24 @@
 
 <div class="weeknav"><a href="week3.html" class="prevnext">← Week 3</a><h1>Week 4</h1><a href="week5.html" class="prevnext">Week 5 →</a></div>
 <p class="formats">Format: <span class="on">6-week</span><a href="sem-week8.html">15-week</a></p>
-<p class="blurb">Last week we learned about Linear Algebra. This week we learn about Nonlinear Algebra, a.k.a.
-    Root Finding — how to solve equations that cannot (or cannot easily) be linearized. Tuesday introduces
-    the Graphical and Bisection Methods, Wednesday introduces Newton-Raphson, and Thursday introduces
-    MATLAB&#x27;s built-in solver fzero().</p>
+<p class="blurb">Last week&#x27;s linear systems could be solved directly, but many engineering equations are nonlinear. After Midterm Exam 1, this week introduces root finding: the graphical, bisection, and Newton-Raphson methods, and MATLAB&#x27;s fzero() function. These methods show how a computer closes in on an answer through repeated estimates, and next week applies that idea of numerical approximation to calculus.</p>
 <p class="callout">⚠️ Midterm Exam 1 is Monday! It covers everything through last Friday&#x27;s class.</p>
+<section class="objectives">
+<h2>🎯 Learning Objectives</h2>
+<p>By the end of this week, you should be able to:</p>
+<ul>
+<li>Apply the material covered up to Midterm Exam 1, both by hand and in MATLAB, under time limits</li>
+<li>Recast a problem as finding the root of f(x) = 0 and locate roots graphically</li>
+<li>Apply the bisection method by hand and in MATLAB, using absolute or relative tolerances</li>
+<li>Apply the Newton-Raphson method by hand and in MATLAB, and explain when it can fail</li>
+<li>Solve nonlinear engineering equations with fzero()</li>
+<li>Use root finding to reproduce the friction-factor curves of the Moody diagram</li>
+</ul>
+</section>
 <p class="progress" data-page-progress></p>
 <div class="days">
 <article class="day">
-<h3>Monday</h3>
+<h3>Monday <span class="topic">· Midterm Exam 1</span></h3>
 <p class="note">Midterm Exam 1. These files are from Spring 2024, when the course ran at a slower pace: &quot;Weeks 1-6&quot; in them match Week 1 through Wednesday of Week 3 here, so Curve Fitting and Interpolation are not covered. Ignore the dates, rooms, and Canvas instructions.</p>
 <div class="col files"><h4>📝 Start here</h4><ul>
 <li><a href="exams/midterm/midterm-guidelines.pdf" target="_blank" rel="noopener">Midterm Exam 1 Guidelines (PDF)</a></li>
@@ -69,7 +78,7 @@
 </details>
 </article>
 <article class="day">
-<h3>Tuesday</h3>
+<h3>Tuesday <span class="topic">· Root finding: graphical and bisection methods</span></h3>
 <div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 42:44)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots"><a href="readings/young-mohlenkamp-lecture5.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots</a></li>
@@ -83,7 +92,7 @@
 </div>
 </article>
 <article class="day">
-<h3>Wednesday</h3>
+<h3>Wednesday <span class="topic">· Newton-Raphson method</span></h3>
 <div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 23:24)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 3: Newton&#x27;s Method and Loops" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 3: Newton&#x27;s Method and Loops"><a href="readings/young-mohlenkamp-lecture3.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 3: Newton&#x27;s Method and Loops</a></li>
@@ -96,7 +105,7 @@
 </div>
 </article>
 <article class="day">
-<h3>Thursday</h3>
+<h3>Thursday <span class="topic">· The fzero() function</span></h3>
 <div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 25:40)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:fzero() MATLAB documentation" aria-label="Completed: fzero() MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/ref/fzero.html" target="_blank" rel="noopener">📖 fzero() MATLAB documentation</a></li>
@@ -107,7 +116,7 @@
 </div>
 </article>
 <article class="day">
-<h3>Friday</h3>
+<h3>Friday <span class="topic">· Moody diagram</span></h3>
 <div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 1:02:16)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:Moody chart, Wikipedia (optional)" aria-label="Completed: Moody chart, Wikipedia (optional)"><a href="https://en.wikipedia.org/wiki/Moody_chart" target="_blank" rel="noopener">📖 Moody chart, Wikipedia (optional)</a></li>

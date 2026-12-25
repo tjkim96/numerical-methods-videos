@@ -30,17 +30,26 @@
 
 <div class="weeknav"><a href="week2.html" class="prevnext">← Week 2</a><h1>Week 3</h1><a href="week4.html" class="prevnext">Week 4 →</a></div>
 <p class="formats">Format: <span class="on">6-week</span><a href="sem-week5.html">15-week</a></p>
-<p class="blurb">This week is dedicated to Linear Algebra — arguably the most important numerical methods
-    topic. Monday reviews concepts from a Linear Algebra math course plus introductory examples; Tuesday
-    covers more complex examples; Wednesday introduces the Matrix Inverse and Vector/Matrix norms.
-    Thursday we switch gears to Curve Fitting, an application of Linear Algebra, and Friday covers
-    Nonlinear Regression and 1D Linear Interpolation. Midterm Exam 1 follows on the next Monday and
-    covers everything through this Friday&#x27;s class.</p>
+<p class="blurb">With programming, modeling, and error concepts in place, you are ready for your first major numerical method. This week you solve systems of linear equations, examine the matrix inverse and norms, and then use linear algebra to fit curves to data and interpolate between points. Next week you take Midterm Exam 1 and move from linear equations to nonlinear ones, which cannot be solved in a single step.</p>
 <p class="callout">⚠️ Midterm Exam 1 is the following Monday — it covers everything from the first day of class up to and including this Friday&#x27;s class.</p>
+<section class="objectives">
+<h2>🎯 Learning Objectives</h2>
+<p>By the end of this week, you should be able to:</p>
+<ul>
+<li>Write an engineering system as A x = b and identify its forcing, parameters, and response</li>
+<li>Determine whether solutions exist and are unique using rank(), and solve with the backslash operator</li>
+<li>Derive the matrix and vector for circuit, structural, and network problems by hand</li>
+<li>Use the determinant and inverse to test invertibility and solve a linear system</li>
+<li>Use vector and matrix norms, superposition, and proportionality to judge how a response changes with the forcing</li>
+<li>Fit a line or curve to data with fit() and evaluate the fit with R²</li>
+<li>Fit nonlinear models to data</li>
+<li>Interpolate with interp1() and explain how interpolation differs from curve fitting</li>
+</ul>
+</section>
 <p class="progress" data-page-progress></p>
 <div class="days">
 <article class="day">
-<h3>Monday</h3>
+<h3>Monday <span class="topic">· Linear algebra and solving linear systems</span></h3>
 <div class="col"><h4>🎬 Lectures <span class="dur">(42:15)</span></h4>
 <ul class="videos">
 <li><input type="checkbox" data-id="v:JJgJZzDawNo" aria-label="Completed: Linear Algebra Intro"><a href="https://www.youtube.com/watch?v=JJgJZzDawNo" target="_blank" rel="noopener">▶ Linear Algebra Intro</a></li>
@@ -52,7 +61,7 @@
 </div>
 </article>
 <article class="day">
-<h3>Tuesday</h3>
+<h3>Tuesday <span class="topic">· Linear systems examples</span></h3>
 <div class="col"><h4>🎬 Lectures <span class="dur">(59:01)</span></h4>
 <ul class="videos">
 <li><input type="checkbox" data-id="v:THIdS9IW714" aria-label="Completed: Wheatstone Bridge (1/2)"><a href="https://www.youtube.com/watch?v=THIdS9IW714" target="_blank" rel="noopener">▶ Wheatstone Bridge (1/2)</a></li>
@@ -64,7 +73,7 @@
 </div>
 </article>
 <article class="day">
-<h3>Wednesday</h3>
+<h3>Wednesday <span class="topic">· Matrix inverse and norms</span></h3>
 <div class="col"><h4>🎬 Lectures <span class="dur">(54:26)</span></h4>
 <ul class="videos">
 <li><input type="checkbox" data-id="v:xN8TOBw2nGg" aria-label="Completed: Matrix Inverse"><a href="https://www.youtube.com/watch?v=xN8TOBw2nGg" target="_blank" rel="noopener">▶ Matrix Inverse</a></li>
@@ -76,7 +85,7 @@
 </div>
 </article>
 <article class="day">
-<h3>Thursday</h3>
+<h3>Thursday <span class="topic">· Curve fitting</span></h3>
 <div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 1:15:32)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)"><a href="readings/young-mohlenkamp-lecture20.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)</a></li>
@@ -90,7 +99,7 @@
 </div>
 </article>
 <article class="day">
-<h3>Friday</h3>
+<h3>Friday <span class="topic">· Nonlinear regression and interpolation</span></h3>
 <div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 53:48)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:List of library models for curve/surface fitting" aria-label="Completed: List of library models for curve/surface fitting"><a href="https://www.mathworks.com/help/curvefit/list-of-library-models-for-curve-and-surface-fitting.html" target="_blank" rel="noopener">📖 List of library models for curve/surface fitting</a></li>

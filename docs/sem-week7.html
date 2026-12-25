@@ -39,13 +39,22 @@
 
 <div class="weeknav"><a href="sem-week6.html" class="prevnext">← Week 6</a><h1>Week 7</h1><a href="sem-week8.html" class="prevnext">Week 8 →</a></div>
 <p class="formats">Format: <a href="week3.html">6-week</a><span class="on">15-week</span></p>
-<p class="blurb">Curve fitting is an application of linear algebra. We cover linear and nonlinear least-squares regression, then 1D linear interpolation, which you will use again in Thermodynamics and Heat Transfer.</p>
+<p class="blurb">Linear algebra so far has solved systems that have exactly as many equations as they need. This week handles the common case of having more data than unknowns, using least-squares regression, and uses interpolation to estimate values between data points. Next week is Midterm Exam 1, after which the course moves on to nonlinear equations.</p>
 <p class="callout">⚠️ Midterm Exam 1 is next week. It covers Weeks 1–6, so this week&#x27;s curve fitting is not on it.</p>
+<section class="objectives">
+<h2>🎯 Learning Objectives</h2>
+<p>By the end of this week, you should be able to:</p>
+<ul>
+<li>Fit a line or curve to data with fit() and evaluate the fit with R²</li>
+<li>Fit nonlinear models to data</li>
+<li>Interpolate with interp1() and explain how interpolation differs from curve fitting</li>
+</ul>
+</section>
 <p class="progress" data-page-progress></p>
 <div class="days">
 <article class="day">
-<h3>Curve fitting</h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 1:15:32)</span></h4>
+<h3>Monday <span class="topic">· Curve fitting</span></h3>
+<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 1:07:28)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)"><a href="readings/young-mohlenkamp-lecture20.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)</a></li>
 <li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)" aria-label="Completed: Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)"><a href="readings/zero-to-matlab.pdf#page=113" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)</a></li>
@@ -53,19 +62,26 @@
 <li class="reading"><input type="checkbox" data-id="r:fit() MATLAB documentation" aria-label="Completed: fit() MATLAB documentation"><a href="https://www.mathworks.com/help/curvefit/fit.html" target="_blank" rel="noopener">📖 fit() MATLAB documentation</a></li>
 <li class="reading"><input type="checkbox" data-id="r:fit() postprocessing (read coeffvalues() and plot() docs)" aria-label="Completed: fit() postprocessing (read coeffvalues() and plot() docs)"><a href="https://www.mathworks.com/help/curvefit/fit-postprocessing.html" target="_blank" rel="noopener">📖 fit() postprocessing (read coeffvalues() and plot() docs)</a></li>
 <li><input type="checkbox" data-id="v:7oa-XQ5IK6I" aria-label="Completed: Curve Fitting (2/2)"><a href="https://www.youtube.com/watch?v=7oa-XQ5IK6I" target="_blank" rel="noopener">▶ Curve Fitting (2/2)</a></li>
-<li><input type="checkbox" data-id="v:ZG2EIxMLyzY" aria-label="Completed: Charles&#x27;s Law"><a href="https://www.youtube.com/watch?v=ZG2EIxMLyzY" target="_blank" rel="noopener">▶ Charles&#x27;s Law</a></li>
 </ul>
 </div>
 </article>
 <article class="day">
-<h3>Nonlinear regression and interpolation</h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 53:48)</span></h4>
+<h3>Wednesday <span class="topic">· Curve fitting (continued); Nonlinear regression and interpolation</span></h3>
+<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 24:20)</span></h4>
 <ul class="videos">
+<li><input type="checkbox" data-id="v:ZG2EIxMLyzY" aria-label="Completed: Charles&#x27;s Law"><a href="https://www.youtube.com/watch?v=ZG2EIxMLyzY" target="_blank" rel="noopener">▶ Charles&#x27;s Law</a></li>
 <li class="reading"><input type="checkbox" data-id="r:List of library models for curve/surface fitting" aria-label="Completed: List of library models for curve/surface fitting"><a href="https://www.mathworks.com/help/curvefit/list-of-library-models-for-curve-and-surface-fitting.html" target="_blank" rel="noopener">📖 List of library models for curve/surface fitting</a></li>
 <li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)"><a href="readings/young-mohlenkamp-lecture20.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)</a></li>
 <li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)" aria-label="Completed: Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)"><a href="readings/zero-to-matlab.pdf#page=115" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)</a></li>
 <li><input type="checkbox" data-id="v:NE4zAVloQPI" aria-label="Completed: Nonlinear Regression"><a href="https://www.youtube.com/watch?v=NE4zAVloQPI" target="_blank" rel="noopener">▶ Nonlinear Regression</a></li>
 <li><input type="checkbox" data-id="v:pPDnvHlziQM" aria-label="Completed: RC Circuit"><a href="https://www.youtube.com/watch?v=pPDnvHlziQM" target="_blank" rel="noopener">▶ RC Circuit</a></li>
+</ul>
+</div>
+</article>
+<article class="day">
+<h3>Friday <span class="topic">· Nonlinear regression and interpolation (continued)</span></h3>
+<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 37:32)</span></h4>
+<ul class="videos">
 <li><input type="checkbox" data-id="v:m5b-xEbpuiI" aria-label="Completed: Animal Metabolism"><a href="https://www.youtube.com/watch?v=m5b-xEbpuiI" target="_blank" rel="noopener">▶ Animal Metabolism</a></li>
 <li><input type="checkbox" data-id="v:zeHw9t_uHh4" aria-label="Completed: Nonlinear Regression Example 3"><a href="https://www.youtube.com/watch?v=zeHw9t_uHh4" target="_blank" rel="noopener">▶ Nonlinear Regression Example 3</a></li>
 <li><input type="checkbox" data-id="v:LOUYI84mog0" aria-label="Completed: Polynomial Regression Example"><a href="https://www.youtube.com/watch?v=LOUYI84mog0" target="_blank" rel="noopener">▶ Polynomial Regression Example</a></li>

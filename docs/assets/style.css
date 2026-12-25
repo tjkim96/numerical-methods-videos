@@ -68,6 +68,11 @@ nav a{min-width:1.4em;text-align:center;}
 .day ul{margin:0;padding-left:0;}
 .day li.reading a{color:var(--ink);}
 .day.homework .note{margin:0;}
+.day h3 .topic{font-weight:400;color:var(--muted);font-size:0.95rem;}
+.objectives{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 20px;margin-top:1.2em;}
+.objectives h2{margin:0;border:0;padding:0;font-size:1.1rem;color:var(--accent-ink);}
+.objectives p{margin:6px 0;}
+.objectives ul{margin:0;padding-left:1.2em;}
 .day li{display:flex;align-items:flex-start;gap:8px;}
 .day li input{margin:6px 0 0;width:1rem;height:1rem;flex:none;accent-color:var(--accent);cursor:pointer;}
 .day li.done a,.day li.done span{opacity:0.55;text-decoration:line-through;}

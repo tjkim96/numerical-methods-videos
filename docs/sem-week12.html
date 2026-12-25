@@ -39,13 +39,21 @@
 
 <div class="weeknav"><a href="sem-week11.html" class="prevnext">← Week 11</a><h1>Week 12</h1><a href="sem-week13.html" class="prevnext">Week 13 →</a></div>
 <p class="formats">Format: <a href="week5.html">6-week</a><span class="on">15-week</span></p>
-<p class="blurb">The trapezoidal rule completes the calculus unit. We then begin ODEs, the last unit, by sketching phase portraits and anticipated solutions for first-order equations.</p>
+<p class="blurb">Last week you differentiated numerically and integrated step and delta functions. This week uses the trapezoidal rule to integrate measured data, then introduces ordinary differential equations (ODEs) by sketching how their solutions should behave. Next week you compute those solutions numerically and check them against your sketches.</p>
 
+<section class="objectives">
+<h2>🎯 Learning Objectives</h2>
+<p>By the end of this week, you should be able to:</p>
+<ul>
+<li>Integrate functions and data with the trapezoidal rule, trapz(), and cumtrapz()</li>
+<li>Classify fixed points of a first-order ODE with a phase portrait and sketch the expected solutions</li>
+</ul>
+</section>
 <p class="progress" data-page-progress></p>
 <div class="days">
 <article class="day">
-<h3>Trapezoidal rule</h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 45:56)</span></h4>
+<h3>Monday <span class="topic">· Trapezoidal rule</span></h3>
+<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 17:53)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 21: Integration: Left, Right and Trapezoid Rules" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 21: Integration: Left, Right and Trapezoid Rules"><a href="readings/young-mohlenkamp-lecture21.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 21: Integration: Left, Right and Trapezoid Rules</a></li>
 <li><input type="checkbox" data-id="v:OuvMKQGCIBc" aria-label="Completed: Trapezoidal Rule Review"><a href="https://www.youtube.com/watch?v=OuvMKQGCIBc" target="_blank" rel="noopener">▶ Trapezoidal Rule Review</a></li>
@@ -53,17 +61,24 @@
 <li class="reading"><input type="checkbox" data-id="r:cumtrapz() MATLAB documentation" aria-label="Completed: cumtrapz() MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/ref/cumtrapz.html" target="_blank" rel="noopener">📖 cumtrapz() MATLAB documentation</a></li>
 <li class="reading"><input type="checkbox" data-id="r:integral() MATLAB documentation" aria-label="Completed: integral() MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/ref/integral.html" target="_blank" rel="noopener">📖 integral() MATLAB documentation</a></li>
 <li><input type="checkbox" data-id="v:q9FxdW0tIDE" aria-label="Completed: Trapezoidal Rule Demo"><a href="https://www.youtube.com/watch?v=q9FxdW0tIDE" target="_blank" rel="noopener">▶ Trapezoidal Rule Demo</a></li>
-<li><input type="checkbox" data-id="v:FV_fAFvwKwk" aria-label="Completed: Shear/Moment Diagrams"><a href="https://www.youtube.com/watch?v=FV_fAFvwKwk" target="_blank" rel="noopener">▶ Shear/Moment Diagrams</a></li>
-<li><input type="checkbox" data-id="v:C-6f8klg_n8" aria-label="Completed: Mechanical Work"><a href="https://www.youtube.com/watch?v=C-6f8klg_n8" target="_blank" rel="noopener">▶ Mechanical Work</a></li>
-<li><input type="checkbox" data-id="v:CgSjAtgx_Lk" aria-label="Completed: Space-Time Diagrams"><a href="https://www.youtube.com/watch?v=CgSjAtgx_Lk" target="_blank" rel="noopener">▶ Space-Time Diagrams</a></li>
 </ul>
 </div>
 </article>
 <article class="day">
-<h3>Introduction to ODEs</h3>
-<div class="col"><h4>🎬 Lectures <span class="dur">(1:00:03)</span></h4>
+<h3>Wednesday <span class="topic">· Trapezoidal rule (continued); Introduction to ODEs</span></h3>
+<div class="col"><h4>🎬 Lectures <span class="dur">(32:46)</span></h4>
 <ul class="videos">
+<li><input type="checkbox" data-id="v:FV_fAFvwKwk" aria-label="Completed: Shear/Moment Diagrams"><a href="https://www.youtube.com/watch?v=FV_fAFvwKwk" target="_blank" rel="noopener">▶ Shear/Moment Diagrams</a></li>
+<li><input type="checkbox" data-id="v:C-6f8klg_n8" aria-label="Completed: Mechanical Work"><a href="https://www.youtube.com/watch?v=C-6f8klg_n8" target="_blank" rel="noopener">▶ Mechanical Work</a></li>
+<li><input type="checkbox" data-id="v:CgSjAtgx_Lk" aria-label="Completed: Space-Time Diagrams"><a href="https://www.youtube.com/watch?v=CgSjAtgx_Lk" target="_blank" rel="noopener">▶ Space-Time Diagrams</a></li>
 <li><input type="checkbox" data-id="v:obpHjzM4vxs" aria-label="Completed: ODEs Introduction"><a href="https://www.youtube.com/watch?v=obpHjzM4vxs" target="_blank" rel="noopener">▶ ODEs Introduction</a></li>
+</ul>
+</div>
+</article>
+<article class="day">
+<h3>Friday <span class="topic">· Introduction to ODEs (continued)</span></h3>
+<div class="col"><h4>🎬 Lectures <span class="dur">(55:20)</span></h4>
+<ul class="videos">
 <li><input type="checkbox" data-id="v:gA7WfmAiyX0" aria-label="Completed: 1st Order ODEs Overview"><a href="https://www.youtube.com/watch?v=gA7WfmAiyX0" target="_blank" rel="noopener">▶ 1st Order ODEs Overview</a></li>
 <li><input type="checkbox" data-id="v:dnmNhx7sJ5g" aria-label="Completed: Sketching Phase Portraits and Anticipated Solutions (1/3)"><a href="https://www.youtube.com/watch?v=dnmNhx7sJ5g" target="_blank" rel="noopener">▶ Sketching Phase Portraits and Anticipated Solutions (1/3)</a></li>
 <li><input type="checkbox" data-id="v:lSVQUod8QOU" aria-label="Completed: Sketching Phase Portraits and Anticipated Solutions (2/3)"><a href="https://www.youtube.com/watch?v=lSVQUod8QOU" target="_blank" rel="noopener">▶ Sketching Phase Portraits and Anticipated Solutions (2/3)</a></li>

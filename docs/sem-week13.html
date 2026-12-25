@@ -39,19 +39,34 @@
 
 <div class="weeknav"><a href="sem-week12.html" class="prevnext">← Week 12</a><h1>Week 13</h1><a href="sem-week14.html" class="prevnext">Week 14 →</a></div>
 <p class="formats">Format: <a href="week6.html">6-week</a><span class="on">15-week</span></p>
-<p class="blurb">We solve first-order ODEs numerically and check the results against our sketches. ode45() only takes first-order equations, so we learn to convert higher-order ODEs into a first-order system.</p>
+<p class="blurb">Last week you predicted the behavior of first-order ODEs from their phase portraits. This week solves them with ode45() and rewrites higher-order equations as first-order systems, which is the form that solver requires. Next week applies these tools to larger engineering problems.</p>
 
+<section class="objectives">
+<h2>🎯 Learning Objectives</h2>
+<p>By the end of this week, you should be able to:</p>
+<ul>
+<li>Solve first-order ODEs with ode45() and control its accuracy with odeset()</li>
+<li>Convert a higher-order ODE into a system of first-order ODEs</li>
+</ul>
+</section>
 <p class="progress" data-page-progress></p>
 <div class="days">
 <article class="day">
-<h3>Solving ODEs with ode45()</h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 56:49)</span></h4>
+<h3>Monday <span class="topic">· Solving ODEs with ode45()</span></h3>
+<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 23:49)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:ode45() MATLAB documentation" aria-label="Completed: ode45() MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/ref/ode45.html" target="_blank" rel="noopener">📖 ode45() MATLAB documentation</a></li>
 <li><input type="checkbox" data-id="v:2kaERUM27NM" aria-label="Completed: The ode45() Function"><a href="https://www.youtube.com/watch?v=2kaERUM27NM" target="_blank" rel="noopener">▶ The ode45() Function</a></li>
 <li class="reading"><input type="checkbox" data-id="r:Summary of ODE options, MATLAB documentation" aria-label="Completed: Summary of ODE options, MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/math/summary-of-ode-options.html" target="_blank" rel="noopener">📖 Summary of ODE options, MATLAB documentation</a></li>
 <li><input type="checkbox" data-id="v:HkWPMrqjsBU" aria-label="Completed: Skydiver (1/2)"><a href="https://www.youtube.com/watch?v=HkWPMrqjsBU" target="_blank" rel="noopener">▶ Skydiver (1/2)</a></li>
 <li><input type="checkbox" data-id="v:IIth5JFIlHs" aria-label="Completed: Skydiver (2/2)"><a href="https://www.youtube.com/watch?v=IIth5JFIlHs" target="_blank" rel="noopener">▶ Skydiver (2/2)</a></li>
+</ul>
+</div>
+</article>
+<article class="day">
+<h3>Wednesday <span class="topic">· Solving ODEs with ode45() (continued)</span></h3>
+<div class="col"><h4>🎬 Lectures <span class="dur">(33:00)</span></h4>
+<ul class="videos">
 <li><input type="checkbox" data-id="v:KVDGSkkPTMs" aria-label="Completed: Population Model (1/2)"><a href="https://www.youtube.com/watch?v=KVDGSkkPTMs" target="_blank" rel="noopener">▶ Population Model (1/2)</a></li>
 <li><input type="checkbox" data-id="v:cmMDewgmtwM" aria-label="Completed: Population Model (2/2)"><a href="https://www.youtube.com/watch?v=cmMDewgmtwM" target="_blank" rel="noopener">▶ Population Model (2/2)</a></li>
 <li><input type="checkbox" data-id="v:Nn76G7HN3v0" aria-label="Completed: Lumped Thermal Mass (1/2)"><a href="https://www.youtube.com/watch?v=Nn76G7HN3v0" target="_blank" rel="noopener">▶ Lumped Thermal Mass (1/2)</a></li>
@@ -60,7 +75,7 @@
 </div>
 </article>
 <article class="day">
-<h3>Higher-order ODEs as first-order systems</h3>
+<h3>Friday <span class="topic">· Higher-order ODEs as first-order systems</span></h3>
 <div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 12:37)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 29: Reduction of Higher Order Equations to Systems" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 29: Reduction of Higher Order Equations to Systems"><a href="readings/young-mohlenkamp-lecture29.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 29: Reduction of Higher Order Equations to Systems</a></li>

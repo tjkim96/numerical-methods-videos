@@ -39,27 +39,37 @@
 
 <div class="weeknav"><a href="sem-week3.html" class="prevnext">← Week 3</a><h1>Week 4</h1><a href="sem-week5.html" class="prevnext">Week 5 →</a></div>
 <p class="formats">Format: <a href="week2.html">6-week</a><span class="on">15-week</span></p>
-<p class="blurb">The unit step function appears in every branch of engineering. Dr. Brian Vick shows how to implement it in MATLAB. We then step back to the big picture: why mathematical modeling matters, and why MATLAB, a glorified calculator, is not immune to errors.</p>
+<p class="blurb">Last week you learned to organize code into functions. This week covers the unit step function for describing abrupt inputs, the path from a physical process to a mathematical model, and the numerical errors that limit any computed answer. Next week you meet one of the most common kinds of model, a system of linear equations.</p>
 
+<section class="objectives">
+<h2>🎯 Learning Objectives</h2>
+<p>By the end of this week, you should be able to:</p>
+<ul>
+<li>Express a piecewise function with the unit step function and implement it with heaviside()</li>
+<li>Explain how a physical process becomes a mathematical model</li>
+<li>Recognize and fix common MATLAB errors</li>
+<li>Distinguish roundoff error from truncation error</li>
+</ul>
+</section>
 <p class="progress" data-page-progress></p>
 <div class="days">
 <article class="day">
-<h3>Unit step function</h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 1:06:32)</span></h4>
+<h3>Monday <span class="topic">· Unit step function</span></h3>
+<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 56:04)</span></h4>
 <ul class="videos">
 <li class="reading"><input type="checkbox" data-id="r:heaviside() MATLAB documentation" aria-label="Completed: heaviside() MATLAB documentation"><a href="https://www.mathworks.com/help/symbolic/sym.heaviside.html" target="_blank" rel="noopener">📖 heaviside() MATLAB documentation</a></li>
 <li class="reading"><input type="checkbox" data-id="r:Heaviside/Unit Step Function, Wikipedia (optional)" aria-label="Completed: Heaviside/Unit Step Function, Wikipedia (optional)"><a href="https://en.wikipedia.org/wiki/Heaviside_step_function" target="_blank" rel="noopener">📖 Heaviside/Unit Step Function, Wikipedia (optional)</a></li>
 <li><input type="checkbox" data-id="v:G3txcntNZWQ" aria-label="Completed: Unit Step Function (1/2)"><a href="https://www.youtube.com/watch?v=G3txcntNZWQ" target="_blank" rel="noopener">▶ Unit Step Function (1/2)</a></li>
 <li><input type="checkbox" data-id="v:U5Jx2N0ezG4" aria-label="Completed: Unit Step Function (2/2)"><a href="https://www.youtube.com/watch?v=U5Jx2N0ezG4" target="_blank" rel="noopener">▶ Unit Step Function (2/2)</a></li>
-<li><input type="checkbox" data-id="v:QiqcFKPIwWQ" aria-label="Completed: Projectile Velocity (1/2)"><a href="https://www.youtube.com/watch?v=QiqcFKPIwWQ" target="_blank" rel="noopener">▶ Projectile Velocity (1/2)</a></li>
-<li><input type="checkbox" data-id="v:LXTBGlS3KBM" aria-label="Completed: Projectile Velocity (2/2)"><a href="https://www.youtube.com/watch?v=LXTBGlS3KBM" target="_blank" rel="noopener">▶ Projectile Velocity (2/2)</a></li>
 </ul>
 </div>
 </article>
 <article class="day">
-<h3>Mathematical modeling and debugging</h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 47:14)</span></h4>
+<h3>Wednesday <span class="topic">· Unit step function (continued); Mathematical modeling and debugging</span></h3>
+<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 57:42)</span></h4>
 <ul class="videos">
+<li><input type="checkbox" data-id="v:QiqcFKPIwWQ" aria-label="Completed: Projectile Velocity (1/2)"><a href="https://www.youtube.com/watch?v=QiqcFKPIwWQ" target="_blank" rel="noopener">▶ Projectile Velocity (1/2)</a></li>
+<li><input type="checkbox" data-id="v:LXTBGlS3KBM" aria-label="Completed: Projectile Velocity (2/2)"><a href="https://www.youtube.com/watch?v=LXTBGlS3KBM" target="_blank" rel="noopener">▶ Projectile Velocity (2/2)</a></li>
 <li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)" aria-label="Completed: Zero to MATLAB, Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)"><a href="readings/zero-to-matlab.pdf#page=26" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)</a></li>
 <li class="reading"><input type="checkbox" data-id="r:Techniques for Debugging MATLAB M-files, PDF (optional)" aria-label="Completed: Techniques for Debugging MATLAB M-files, PDF (optional)"><a href="readings/debugging-matlab-m-files.pdf" target="_blank" rel="noopener">📖 Techniques for Debugging MATLAB M-files, PDF (optional)</a></li>
 <li><input type="checkbox" data-id="v:bHg7_d_D0_8" aria-label="Completed: Physical Processes &amp; Mathematical Modeling"><a href="https://www.youtube.com/watch?v=bHg7_d_D0_8" target="_blank" rel="noopener">▶ Physical Processes &amp; Mathematical Modeling</a></li>
@@ -67,7 +77,7 @@
 </div>
 </article>
 <article class="day">
-<h3>Numerical errors</h3>
+<h3>Friday <span class="topic">· Numerical errors</span></h3>
 <div class="col"><h4>🎬 Lectures <span class="dur">(27:46)</span></h4>
 <ul class="videos">
 <li><input type="checkbox" data-id="v:b1CFNSR3f40" aria-label="Completed: Numerical Errors (1/2)"><a href="https://www.youtube.com/watch?v=b1CFNSR3f40" target="_blank" rel="noopener">▶ Numerical Errors (1/2)</a></li>

@@ -282,6 +282,9 @@ def young(lecture, title, note=""):
 # Put each reading just before the video it prepares students for.
 LESSONS = {
   "intro": dict(title="Course introduction",
+    objectives=[
+      "Set up the MATLAB environment, write a script file, and publish it",
+      "Use basic vector and matrix terminology correctly"],
     steps=[
       "Tips for Success",
       "What is ME 2004?",
@@ -291,6 +294,9 @@ LESSONS = {
       "MATLAB Environment, Script Files, and Publishing"],
   ),
   "basics": dict(title="MATLAB basics",
+    objectives=[
+      "Create, index, and compute with vectors and matrices, knowing when to use the dot operator",
+      "Format output with fprintf() and make clearly labeled plots"],
     steps=[
       zero("Sec 4.2–4.5: Arrays, Indexing, and the Colon Operator (pp. 40–45)", 40),
       zero("Sec 6.1: Indexing in Two Dimensions (pp. 75–76)", 75),
@@ -306,6 +312,9 @@ LESSONS = {
       "Manning's Equation"],
   ),
   "flow": dict(title="Flow control",
+    objectives=[
+      "Build logical expressions and use them for decisions and logical indexing",
+      "Repeat calculations with for and while loops, and choose the right one for a problem"],
     steps=[
       zero("Ch 5: Logical Operations (pp. 61–73)", 61),
       "Relational Operators (1/2)",
@@ -323,6 +332,8 @@ LESSONS = {
       "MATLAB Grader Overview"],
   ),
   "functions": dict(title="Function .m files",
+    objectives=[
+      "Write a function .m file with inputs and outputs, and call it from a driver script"],
     steps=[
       zero("Ch 8: Functions (pp. 93–99)", 93),
       young(2, "Matlab Programs"),
@@ -330,16 +341,22 @@ LESSONS = {
       "Function .m Files (2/2)"],
   ),
   "anonymous": dict(title="Anonymous functions",
+    objectives=[
+      "Define and use anonymous functions, and know when they are preferable to a function file"],
     steps=[
       ("Anonymous functions, MATLAB documentation", "https://www.mathworks.com/help/matlab/matlab_prog/anonymous-functions.html"),
       "Anonymous Functions (1/2)",
       "Anonymous Functions (2/2)"],
   ),
   "software": dict(title="Software development",
+    objectives=[
+      "Describe the steps of the software development process and the benefits of modular design"],
     steps=[
       "Software Development Process"],
   ),
   "applications": dict(title="Programming examples",
+    objectives=[
+      "Combine loops, conditionals, and functions to solve a multi-step problem"],
     steps=[
       "Lateral Acceleration of a Vehicle (1/2)",
       "Lateral Acceleration of a Vehicle (2/2)",
@@ -351,6 +368,8 @@ LESSONS = {
       "Annually Compounded Interest (3/3)"],
   ),
   "unit_step": dict(title="Unit step function",
+    objectives=[
+      "Express a piecewise function with the unit step function and implement it with heaviside()"],
     steps=[
       ('heaviside() MATLAB documentation', 'https://www.mathworks.com/help/symbolic/sym.heaviside.html'),
       ('Heaviside/Unit Step Function, Wikipedia (optional)', 'https://en.wikipedia.org/wiki/Heaviside_step_function'),
@@ -360,17 +379,25 @@ LESSONS = {
       "Projectile Velocity (2/2)"],
   ),
   "modeling": dict(title="Mathematical modeling and debugging",
+    objectives=[
+      "Explain how a physical process becomes a mathematical model",
+      "Recognize and fix common MATLAB errors"],
     steps=[
       zero("Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)", 26),
       ('Techniques for Debugging MATLAB M-files, PDF (optional)', 'readings/debugging-matlab-m-files.pdf'),
       "Physical Processes & Mathematical Modeling"],
   ),
   "errors": dict(title="Numerical errors",
+    objectives=[
+      "Distinguish roundoff error from truncation error"],
     steps=[
       "Numerical Errors (1/2)",
       "Numerical Errors (2/2)"],
   ),
   "linear_intro": dict(title="Linear algebra and solving linear systems",
+    objectives=[
+      "Write an engineering system as A x = b and identify its forcing, parameters, and response",
+      "Determine whether solutions exist and are unique using rank(), and solve with the backslash operator"],
     steps=[
       "Linear Algebra Intro",
       "Solving Linear Algebra Problems in MATLAB",
@@ -379,6 +406,8 @@ LESSONS = {
       "Rope Tension (2/2)"],
   ),
   "linear_apps": dict(title="Linear systems examples",
+    objectives=[
+      "Derive the matrix and vector for circuit, structural, and network problems by hand"],
     steps=[
       "Wheatstone Bridge (1/2)",
       "Wheatstone Bridge (2/2)",
@@ -387,6 +416,9 @@ LESSONS = {
       "Traffic Network (2/2)"],
   ),
   "inverse": dict(title="Matrix inverse and norms",
+    objectives=[
+      "Use the determinant and inverse to test invertibility and solve a linear system",
+      "Use vector and matrix norms, superposition, and proportionality to judge how a response changes with the forcing"],
     steps=[
       "Matrix Inverse",
       "Vector/Matrix Norms",
@@ -395,6 +427,8 @@ LESSONS = {
       "Truss (2/2)"],
   ),
   "curve_fitting": dict(title="Curve fitting",
+    objectives=[
+      "Fit a line or curve to data with fit() and evaluate the fit with R²"],
     steps=[
       young(20, "Least Squares Fitting", ' (only up to the "Drag coefficients" section)'),
       zero("Sec 11.2: Fitting Data (pp. 113–114)", 113),
@@ -405,6 +439,9 @@ LESSONS = {
       "Charles's Law"],
   ),
   "regression": dict(title="Nonlinear regression and interpolation",
+    objectives=[
+      "Fit nonlinear models to data",
+      "Interpolate with interp1() and explain how interpolation differs from curve fitting"],
     steps=[
       ('List of library models for curve/surface fitting', 'https://www.mathworks.com/help/curvefit/list-of-library-models-for-curve-and-surface-fitting.html'),
       young(20, "Least Squares Fitting", ' ("Drag coefficients" section and Exercise 20.2)'),
@@ -421,6 +458,8 @@ LESSONS = {
       "Steam Table Interpolation"],
   ),
   "midterm1": dict(title="Midterm Exam 1",
+    objectives=[
+      "Apply the material covered up to Midterm Exam 1, both by hand and in MATLAB, under time limits"],
     files=[
           ("📝 Start here", [
             ("Midterm Exam 1 Guidelines (PDF)", "exams/midterm/midterm-guidelines.pdf"),
@@ -447,6 +486,9 @@ LESSONS = {
         ],
   ),
   "bisection": dict(title="Root finding: graphical and bisection methods",
+    objectives=[
+      "Recast a problem as finding the root of f(x) = 0 and locate roots graphically",
+      "Apply the bisection method by hand and in MATLAB, using absolute or relative tolerances"],
     steps=[
       young(5, "The Bisection Method and Locating Roots"),
       "Root Finding Introduction",
@@ -457,6 +499,8 @@ LESSONS = {
       "Critical Channel Depth"],
   ),
   "newton": dict(title="Newton-Raphson method",
+    objectives=[
+      "Apply the Newton-Raphson method by hand and in MATLAB, and explain when it can fail"],
     steps=[
       young(3, "Newton's Method and Loops"),
       "Newton-Raphson Method",
@@ -466,6 +510,8 @@ LESSONS = {
       "ODE Fixed Points"],
   ),
   "fzero": dict(title="The fzero() function",
+    objectives=[
+      "Solve nonlinear engineering equations with fzero()"],
     steps=[
       ('fzero() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/fzero.html'),
       "The fzero() Function",
@@ -473,12 +519,17 @@ LESSONS = {
       "Population Study"],
   ),
   "moody": dict(title="Moody diagram",
+    objectives=[
+      "Use root finding to reproduce the friction-factor curves of the Moody diagram"],
     steps=[
       ('Moody chart, Wikipedia (optional)', 'https://en.wikipedia.org/wiki/Moody_chart'),
       "Moody Diagram (1/2)",
       "Moody Diagram (2/2)"],
   ),
   "differentiation": dict(title="Numerical differentiation",
+    objectives=[
+      "Estimate derivatives with forward, backward, and central differences",
+      "Explain how step size affects the error of a finite difference"],
     steps=[
       young(27, "Numerical Differentiation", ' (skip the "Partial Derivatives" section)'),
       "Numerical Differentiation",
@@ -488,6 +539,8 @@ LESSONS = {
       "Numerical Differentiation: Step Size Exploration"],
   ),
   "pulse": dict(title="Unit pulse and delta functions",
+    objectives=[
+      "Build unit pulse and delta functions from the unit step function and integrate them"],
     steps=[
       "Integration Review",
       "Step/Delta Integrals",
@@ -495,6 +548,8 @@ LESSONS = {
       "Pulse Function (2/2)"],
   ),
   "trapezoid": dict(title="Trapezoidal rule",
+    objectives=[
+      "Integrate functions and data with the trapezoidal rule, trapz(), and cumtrapz()"],
     steps=[
       young(21, "Integration: Left, Right and Trapezoid Rules"),
       "Trapezoidal Rule Review",
@@ -507,6 +562,8 @@ LESSONS = {
       "Space-Time Diagrams"],
   ),
   "ode_intro": dict(title="Introduction to ODEs",
+    objectives=[
+      "Classify fixed points of a first-order ODE with a phase portrait and sketch the expected solutions"],
     steps=[
       "ODEs Introduction",
       "1st Order ODEs Overview",
@@ -515,6 +572,8 @@ LESSONS = {
       "Sketching Phase Portraits and Anticipated Solutions (3/3)"],
   ),
   "ode45": dict(title="Solving ODEs with ode45()",
+    objectives=[
+      "Solve first-order ODEs with ode45() and control its accuracy with odeset()"],
     steps=[
       ('ode45() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/ode45.html'),
       "The ode45() Function",
@@ -527,6 +586,8 @@ LESSONS = {
       "Lumped Thermal Mass (2/2)"],
   ),
   "state_space": dict(title="Higher-order ODEs as first-order systems",
+    objectives=[
+      "Convert a higher-order ODE into a system of first-order ODEs"],
     steps=[
       young(29, "Reduction of Higher Order Equations to Systems"),
       "Converting 2nd-Order ODEs to 1st-Order Linear System (by Keith Wojciechowski)",
@@ -535,6 +596,8 @@ LESSONS = {
       "Converting 2nd-Order ODEs: Pendulum Example (2/2)"],
   ),
   "applying": dict(title="Applying ODEs to engineering problems",
+    objectives=[
+      "Model, solve, and interpret engineering systems of ODEs, including for a design decision"],
     steps=[
       "Epidemic (1/2)",
       "Epidemic (2/2)",
@@ -544,6 +607,8 @@ LESSONS = {
       "Mass-Spring-Damper System: Design Problem (2/2)"],
   ),
   "midterm2": dict(title="Midterm Exam 2",
+    objectives=[
+      "Apply the whole course, with emphasis on curve fitting through higher-order ODEs, by hand and in MATLAB"],
     files=[
           ("📝 Start here", [
             ("Midterm Exam 2 Guidelines (PDF)", "exams/midterm2/midterm-2-guidelines.pdf"),
@@ -582,22 +647,11 @@ LESSONS = {
 # 6-week (summer) format
 WEEKS = [
   dict(num=1,
-    blurb="""The first week of class is dedicated to reviewing MATLAB fundamentals. We're operating under
-    the assumption that everyone has at least some prior MATLAB experience. Wednesday's videos introduce
-    the course. Thursday's videos contain examples covering various facets of MATLAB (plotting, working
-    with vectors, etc.). Friday's videos cover flow control.""",
-    days=[
-      dict(date="Wednesday", lessons=['intro']),
-      dict(date="Thursday", lessons=['basics']),
-      dict(date="Friday", lessons=['flow']),
-    ]),
+    blurb="Welcome to the course, which begins by building the MATLAB foundation that everything else rests on. This week you set up the environment, work with vectors and plots, and control the flow of a program with logic and loops. Next week you will package those skills into functions and start applying them to engineering models, so the habits you build now will be used in every week that follows.",
+    lessons=["intro", "basics", "flow"],
+    daynames=["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]),
   dict(num=2,
-    blurb="""This week's content builds on your MATLAB foundation. Monday's videos introduce anonymous
-    functions and function .m-files. Wednesday's videos cover the Unit Step Function, arguably one of the
-    most important functions in all of engineering — the first two are given by Dr. Brian Vick, a ME
-    professor at VT and the godfather of this course. Thursday's lectures take a step back from coding and
-    examine the big picture: why mathematical modeling is important.
-    Friday's videos cover numerical errors, used extensively starting in Week 4.""",
+    blurb="Last week covered the basics of MATLAB: arrays, plotting, logic, and loops. This week you organize that code into functions, meet the unit step function, and step back to ask how physical systems become mathematical models and where numerical errors come from. Next week turns to linear systems and data fitting, the first large class of models that MATLAB can solve for you.",
     days=[
       dict(date="Monday", lessons=['functions', 'anonymous', 'software']),
       dict(date="Tuesday", lessons=['applications']),
@@ -606,12 +660,7 @@ WEEKS = [
       dict(date="Friday", lessons=['errors']),
     ]),
   dict(num=3,
-    blurb="""This week is dedicated to Linear Algebra — arguably the most important numerical methods
-    topic. Monday reviews concepts from a Linear Algebra math course plus introductory examples; Tuesday
-    covers more complex examples; Wednesday introduces the Matrix Inverse and Vector/Matrix norms.
-    Thursday we switch gears to Curve Fitting, an application of Linear Algebra, and Friday covers
-    Nonlinear Regression and 1D Linear Interpolation. Midterm Exam 1 follows on the next Monday and
-    covers everything through this Friday's class.""",
+    blurb="With programming, modeling, and error concepts in place, you are ready for your first major numerical method. This week you solve systems of linear equations, examine the matrix inverse and norms, and then use linear algebra to fit curves to data and interpolate between points. Next week you take Midterm Exam 1 and move from linear equations to nonlinear ones, which cannot be solved in a single step.",
     callout="Midterm Exam 1 is the following Monday — it covers everything from the first day of class up to and including this Friday's class.",
     days=[
       dict(date="Monday", lessons=['linear_intro']),
@@ -621,10 +670,7 @@ WEEKS = [
       dict(date="Friday", lessons=['regression']),
     ]),
   dict(num=4,
-    blurb="""Last week we learned about Linear Algebra. This week we learn about Nonlinear Algebra, a.k.a.
-    Root Finding — how to solve equations that cannot (or cannot easily) be linearized. Tuesday introduces
-    the Graphical and Bisection Methods, Wednesday introduces Newton-Raphson, and Thursday introduces
-    MATLAB's built-in solver fzero().""",
+    blurb="Last week's linear systems could be solved directly, but many engineering equations are nonlinear. After Midterm Exam 1, this week introduces root finding: the graphical, bisection, and Newton-Raphson methods, and MATLAB's fzero() function. These methods show how a computer closes in on an answer through repeated estimates, and next week applies that idea of numerical approximation to calculus.",
     callout="Midterm Exam 1 is Monday! It covers everything through last Friday's class.",
     days=[
       dict(date="Monday", lessons=['midterm1'],
@@ -637,10 +683,7 @@ WEEKS = [
       dict(date="Friday", lessons=['moody']),
     ]),
   dict(num=5,
-    blurb="""We switch gears to Numerical Differentiation and Integration. Monday covers Numerical
-    Differentiation; Tuesday reviews the Unit Step Function and covers the Unit Pulse and Delta Function;
-    Wednesday covers the Trapezoid Rule (and its variants), concluding the Calculus unit. Friday begins the
-    final unit of the course: ODEs, starting with 1st order ODEs and sketching phase portraits.""",
+    blurb="Root finding showed that a computer can reach accurate answers through careful approximation. This week applies the same thinking to calculus, estimating derivatives with finite differences and integrals with the trapezoidal rule, and then begins ordinary differential equations (ODEs) with phase portraits. Next week you solve those ODEs numerically, which builds directly on both the derivative and integral ideas here.",
     days=[
       dict(date="Monday", lessons=['differentiation']),
       dict(date="Tuesday", lessons=['pulse']),
@@ -648,9 +691,7 @@ WEEKS = [
       dict(date="Friday", lessons=['ode_intro']),
     ]),
   dict(num=6,
-    blurb="""We finish ODEs. Monday solves them numerically with MATLAB's built-in solver ode45(), Tuesday turns
-    higher-order ODEs into first-order systems, and Wednesday applies them to engineering problems. The course
-    wraps up with Midterm Exam 2.""",
+    blurb="Last week you differentiated and integrated numerically and learned to predict how a first-order ODE behaves. This final week solves ODEs with ode45(), rewrites higher-order equations as first-order systems, and applies them to engineering problems. These problems draw together programming, linear algebra, and numerical approximation, and the course closes with Midterm Exam 2.",
     days=[
       dict(date="Monday", lessons=['ode45']),
       dict(date="Tuesday", lessons=['state_space']),
@@ -665,65 +706,65 @@ WEEKS = [
 # 15-week (semester) format, based on Spring 2024
 SEMESTER = [
   dict(num=1,
-    blurb='Welcome to ME 2004! We start by reviewing MATLAB fundamentals: the environment, script files, input/output, and plotting. We then apply them to practical problems.',
+    blurb="Welcome to the course, which begins by building the MATLAB foundation that everything else rests on. This week you set up the environment and practice vectors, formatted output, and plotting on practical problems. Next week adds logic and loops, which turn these single calculations into programs that can make decisions.",
     lessons=['intro', 'basics'],
   ),
   dict(num=2,
-    blurb='Flow control, such as if statements and loops, lets us make complex decisions and repeat calculations.',
+    blurb="Last week you learned to compute and plot with vectors in MATLAB. This week introduces flow control, so that your code can make decisions with if statements and repeat work with loops. Next week you will package this logic into reusable functions and put it to work on larger problems.",
     lessons=['flow'],
   ),
   dict(num=3,
-    blurb='Functions break a large problem into smaller parts and keep code organized. We then put functions and flow control to work in several examples.',
+    blurb="With vectors, logic, and loops in hand, your programs are getting long enough to need structure. This week uses functions and a deliberate software development process to break a large problem into manageable parts, then practices on several examples. Next week turns from how to write code to what it represents: mathematical models of physical systems.",
     lessons=['functions', 'software', 'applications'],
   ),
   dict(num=4,
-    blurb='The unit step function appears in every branch of engineering. Dr. Brian Vick shows how to implement it in MATLAB. We then step back to the big picture: why mathematical modeling matters, and why MATLAB, a glorified calculator, is not immune to errors.',
+    blurb="Last week you learned to organize code into functions. This week covers the unit step function for describing abrupt inputs, the path from a physical process to a mathematical model, and the numerical errors that limit any computed answer. Next week you meet one of the most common kinds of model, a system of linear equations.",
     lessons=['unit_step', 'modeling', 'errors'],
   ),
   dict(num=5,
-    blurb='Linear algebra is arguably the most important numerical methods topic. MATLAB makes solving a system easy. The hard part is deriving the matrix and vector by hand, so work slowly.',
+    blurb="Last week showed how physical systems become mathematical models. This week focuses on models that are linear: you will write them in matrix form, check whether a solution exists and is unique, and solve circuit, structural, and network problems. Next week looks deeper at the matrix itself, asking when it can be inverted and how sensitive the answer is.",
     lessons=['linear_intro', 'linear_apps'],
   ),
   dict(num=6,
-    blurb='These videos are short but abstract, and may not sink in on the first watch. These questions tend to be the most missed on Midterm Exam 1.',
+    blurb="Last week you solved linear systems with MATLAB. This week uses the matrix inverse, determinant, and norms to understand why a system can or cannot be solved and how its response changes with the forcing. Next week applies these linear algebra ideas to fitting curves through experimental data.",
     lessons=['inverse'],
   ),
   dict(num=7,
-    blurb='Curve fitting is an application of linear algebra. We cover linear and nonlinear least-squares regression, then 1D linear interpolation, which you will use again in Thermodynamics and Heat Transfer.',
+    blurb="Linear algebra so far has solved systems that have exactly as many equations as they need. This week handles the common case of having more data than unknowns, using least-squares regression, and uses interpolation to estimate values between data points. Next week is Midterm Exam 1, after which the course moves on to nonlinear equations.",
     callout="Midterm Exam 1 is next week. It covers Weeks 1–6, so this week's curve fitting is not on it.",
     lessons=['curve_fitting', 'regression'],
   ),
   dict(num=8,
-    blurb='Midterm Exam 1 covers Weeks 1–6. There are no new videos this week.',
+    blurb="This week pauses new material so that you can consolidate the first half of the course. Midterm Exam 1 covers MATLAB programming, modeling, errors, and linear systems from Weeks 1–6. Next week builds on the same programming skills to solve nonlinear equations, where no single matrix operation gives the answer.",
     lessons=['midterm1'],
     notes={'midterm1': 'These files are from Spring 2024. "Weeks 1-6" in them match Weeks 1–6 here. Ignore the dates, rooms, and Canvas instructions.'},
   ),
   dict(num=9,
-    blurb='Many equations cannot be linearized, or only with great effort. Root finding solves them. We start with anonymous functions, then the graphical and bisection methods.',
+    blurb="The first half of the course ended with linear problems that could be solved directly. Many engineering equations are nonlinear, so this week introduces anonymous functions as a compact way to describe them, then finds their roots graphically and by bisection. Next week improves on bisection with faster methods.",
     lessons=['anonymous', 'bisection'],
   ),
   dict(num=10,
-    blurb="Newton-Raphson and MATLAB's fzero() let you solve large, intimidating equations in seconds. The Moody diagram, a cornerstone of fluid mechanics, puts it together.",
+    blurb="Last week's bisection method is reliable but slow. This week introduces the Newton-Raphson method and MATLAB's fzero() function, then applies them to real engineering equations, including the Moody diagram. Next week carries the idea of successive numerical approximation into calculus.",
     lessons=['newton', 'fzero', 'moody'],
   ),
   dict(num=11,
-    blurb='How do we differentiate and integrate on a computer? We cover numerical differentiation, then revisit the unit step function to build pulse and delta functions.',
+    blurb="Root finding showed that a computer can reach accurate answers through careful approximation. This week applies that thinking to derivatives, using finite differences, and revisits the unit step function to build pulses and delta functions that prepare you for integration. Next week completes numerical calculus with the trapezoidal rule and opens the topic of differential equations.",
     lessons=['differentiation', 'pulse'],
   ),
   dict(num=12,
-    blurb='The trapezoidal rule completes the calculus unit. We then begin ODEs, the last unit, by sketching phase portraits and anticipated solutions for first-order equations.',
+    blurb="Last week you differentiated numerically and integrated step and delta functions. This week uses the trapezoidal rule to integrate measured data, then introduces ordinary differential equations (ODEs) by sketching how their solutions should behave. Next week you compute those solutions numerically and check them against your sketches.",
     lessons=['trapezoid', 'ode_intro'],
   ),
   dict(num=13,
-    blurb='We solve first-order ODEs numerically and check the results against our sketches. ode45() only takes first-order equations, so we learn to convert higher-order ODEs into a first-order system.',
+    blurb="Last week you predicted the behavior of first-order ODEs from their phase portraits. This week solves them with ode45() and rewrites higher-order equations as first-order systems, which is the form that solver requires. Next week applies these tools to larger engineering problems.",
     lessons=['ode45', 'state_space'],
   ),
   dict(num=14,
-    blurb='Examples of systems of ODEs, ending with a design problem.',
+    blurb="Last week gave you the tools to solve ODEs of any order. This week applies them to epidemic and mass-spring-damper systems, ending with a design problem in which the solution guides an engineering decision. These problems bring together programming, linear algebra, and numerical approximation in preparation for Midterm Exam 2.",
     lessons=['applying'],
   ),
   dict(num=15,
-    blurb='Midterm Exam 2. There are no new videos this week.',
+    blurb="This final week brings the course together. Midterm Exam 2 is cumulative, with emphasis on curve fitting, root finding, numerical calculus, and ODEs. Each of these builds on the programming and linear algebra of the first half, and together they form a toolkit you can carry into later engineering courses.",
     lessons=['midterm2'],
     notes={'midterm2': 'These files are from Spring 2024, so their week numbers can differ by a week from the ones here. The exam is cumulative and emphasizes curve fitting through higher-order ODEs. Ignore the dates, rooms, and Canvas instructions.'},
   ),
@@ -843,10 +884,11 @@ def render_files(groups):
         parts.append('</ul></div>')
     return "\n".join(parts)
 
-def render_card(heading, lessons, note=None):
+def render_card(heading, lessons, note=None, topic=None):
     """One card: a day in the 6-week format, or a lesson in the 15-week format."""
     merged = {k: [x for l in lessons for x in l.get(k, [])] for k in ("files", "solutions", "steps")}
-    parts = ['<article class="day">', f'<h3>{esc(heading)}</h3>']
+    subtitle = f' <span class="topic">· {esc(topic)}</span>' if topic else ""
+    parts = ['<article class="day">', f'<h3>{esc(heading)}{subtitle}</h3>']
     if note:
         parts.append(f'<p class="note">{esc(note)}</p>')
     if merged["files"]:
@@ -872,6 +914,68 @@ def render_homework(fmt, num):
             else '<p class="note">This week\'s homework has not been posted yet.</p>')
     return f'<article class="day homework">\n<h3>📝 Week {num} Homework</h3>\n{body}\n</article>'
 
+def split_days(names, count):
+    """Split the lessons' steps into `count` days with similar workloads.
+    A day ends after a video, so each reading stays with the video it precedes,
+    and multi-part videos such as (1/2) and (2/2) stay together."""
+    blocks, pending = [], []   # each block: (lesson name, steps, seconds)
+    for name in names:
+        for x in LESSONS[name].get("steps", []):
+            pending.append(x)
+            if isinstance(x, tuple):
+                continue
+            part = re.search(r"\((\d+)/(\d+)\)", x)
+            if part and part.group(1) != part.group(2):
+                continue
+            seconds = sum(DURATIONS[KNOWN[v]] if isinstance(v, str) else 300 for v in pending)
+            blocks.append((name, pending, seconds))
+            pending = []
+    n = len(blocks)
+    count = min(count, n)
+    best = {(0, 0): (0, [])}   # (blocks used, days used) -> (cost, cut points)
+    for d in range(1, count + 1):
+        for j in range(d, n + 1):
+            options = []
+            for i in range(d - 1, j):
+                if (i, d - 1) not in best:
+                    continue
+                cost, cuts = best[(i, d - 1)]
+                cost += sum(b[2] for b in blocks[i:j]) ** 2
+                if i and blocks[i - 1][0] == blocks[i][0]:
+                    cost += 600 ** 2   # prefer to break between lessons
+                options.append((cost, cuts + [j]))
+            best[(j, d)] = min(options)
+    start, days = 0, []
+    for end in best[(n, count)][1]:
+        days.append(blocks[start:end])
+        start = end
+    return days
+
+def day_cards(w, daynames):
+    """Cards for a week listed by lesson, spread over the named days."""
+    names, notes = w["lessons"], w.get("notes", {})
+    exam = LESSONS[names[0]] if len(names) == 1 and "files" in LESSONS[names[0]] else None
+    if exam:   # exam week: prepare, practice, then the exam
+        files, sols = exam["files"], exam["solutions"]
+        parts = [("Study guide", [files[0]], []), ("Practice exam", [files[1]], [sols[0]]),
+                 (exam["title"], [files[2]], [sols[1]])]
+        return [render_card(day, [{"files": f, "solutions": so}], notes.get(names[0]) if i == 0 else None, topic)
+                for i, (day, (topic, f, so)) in enumerate(zip(daynames, parts))]
+    cards, seen = [], set()
+    for day, blocks in zip(daynames, split_days(names, len(daynames))):
+        here = list(dict.fromkeys(b[0] for b in blocks))
+        topic = "; ".join(LESSONS[n]["title"] + (" (continued)" if n in seen else "") for n in here)
+        seen.update(here)
+        steps = [x for b in blocks for x in b[1]]
+        cards.append(render_card(day, [{"steps": steps}], None, topic))
+    return cards
+
+def render_objectives(w):
+    items = [o for name in week_lessons(w) for o in LESSONS[name]["objectives"]]
+    lis = "\n".join(f"<li>{esc(o)}</li>" for o in items)
+    return ('<section class="objectives">\n<h2>🎯 Learning Objectives</h2>\n'
+            f'<p>By the end of this week, you should be able to:</p>\n<ul>\n{lis}\n</ul>\n</section>')
+
 def format_switch(fmt, w):
     """Links to the matching week in the other format."""
     first = week_lessons(w)[0]
@@ -891,9 +995,10 @@ def render_week(fmt, w):
     nextw = f'<a href="{prefix}{num+1}.html" class="prevnext">Week {num+1} →</a>' if num < total else '<span></span>'
     callout = f'<p class="callout">⚠️ {esc(w["callout"])}</p>' if w.get("callout") else ""
     if "days" in w:
-        cards = [render_card(d["date"], [LESSONS[n] for n in d["lessons"]], d.get("note")) for d in w["days"]]
+        cards = [render_card(d["date"], [LESSONS[n] for n in d["lessons"]], d.get("note"),
+                             "; ".join(LESSONS[n]["title"] for n in d["lessons"])) for d in w["days"]]
     else:
-        cards = [render_card(LESSONS[n]["title"], [LESSONS[n]], w.get("notes", {}).get(n)) for n in w["lessons"]]
+        cards = day_cards(w, w.get("daynames", ["Monday", "Wednesday", "Friday"]))
     progress = '<p class="progress" data-page-progress></p>' if week_ids(w) else ""
     cards_html = "\n".join(cards + [render_homework(fmt, num)])
     body = f"""
@@ -901,6 +1006,7 @@ def render_week(fmt, w):
 {format_switch(fmt, w)}
 <p class="blurb">{esc(w['blurb']).strip()}</p>
 {callout}
+{render_objectives(w)}
 {progress}
 <div class="days">
 {cards_html}
@@ -945,6 +1051,8 @@ def render_index():
     <li>Pick the <a href="#weeks-6">6-week</a> or <a href="#weeks-15">15-week</a> schedule.</li>
     <li>Work down each list in order. Each <strong>reading</strong> (📖) comes just before the
         <strong>lectures</strong> (▶) it prepares you for.</li>
+    <li>After the readings and lectures, do that week's <strong>Homework</strong>, found at the bottom of
+        each week's page.</li>
     <li>The schedule is a suggestion, not a strict deadline. Pace yourself across the week.</li>
     <li>Check off each reading and video as you finish it. Your progress is saved in this browser only,
         so it does not follow you to another device.</li>
@@ -1054,6 +1162,11 @@ nav a{min-width:1.4em;text-align:center;}
 .day ul{margin:0;padding-left:0;}
 .day li.reading a{color:var(--ink);}
 .day.homework .note{margin:0;}
+.day h3 .topic{font-weight:400;color:var(--muted);font-size:0.95rem;}
+.objectives{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 20px;margin-top:1.2em;}
+.objectives h2{margin:0;border:0;padding:0;font-size:1.1rem;color:var(--accent-ink);}
+.objectives p{margin:6px 0;}
+.objectives ul{margin:0;padding-left:1.2em;}
 .day li{display:flex;align-items:flex-start;gap:8px;}
 .day li input{margin:6px 0 0;width:1rem;height:1rem;flex:none;accent-color:var(--accent);cursor:pointer;}
 .day li.done a,.day li.done span{opacity:0.55;text-decoration:line-through;}
