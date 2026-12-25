@@ -822,7 +822,7 @@ def page_shell(title, active, body, description="", fmt=None):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{esc(title)} · Numerical Methods (ME 2004)</title>
+<title>{esc(title)} · Numerical Methods</title>
 <meta name="description" content="{esc(description)}">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:,">
@@ -831,7 +831,7 @@ def page_shell(title, active, body, description="", fmt=None):
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">Numerical&nbsp;Methods <span>· ME 2004 video course</span></a>
+    <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
     <nav>
 {nav_html}
       <a href="{CHANNEL}/videos" target="_blank" rel="noopener">YouTube ↗</a>
@@ -1033,7 +1033,7 @@ def render_week(fmt, w):
 <div class="weeknav bottom">{prev}{nextw}</div>
 """
     return page_shell(f"Week {num} ({label})", f"{prefix}{num}.html", body,
-                      description=f"Week {num} reading and lecture schedule for ME 2004, {label} format.", fmt=fmt)
+                      description=f"Week {num} reading and lecture schedule for Numerical Methods, {label} format.", fmt=fmt)
 
 def render_index():
     grids = {}
@@ -1109,7 +1109,7 @@ def render_index():
 """
     return page_shell("Home", "index.html", body,
                        description="A free numerical methods and MATLAB course, derived from Virginia Tech's "
-                                    "ME 2004, organized week by week with readings and lecture videos.")
+                                    "Numerical Methods, organized week by week with readings and lecture videos.")
 
 CSS = """
 :root{
