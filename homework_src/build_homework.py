@@ -3,7 +3,7 @@
     python homework_src/build_homework.py
 
 Edit problem statements in problems.py and MATLAB files in matlab/. Needs matplotlib
-(for equations) and Microsoft Edge (to print the PDFs).
+(for equations), pymupdf (for footer links), and Microsoft Edge (to print the PDFs).
 """
 import os, re, shutil, subprocess, sys, tempfile, html
 from pathlib import Path
@@ -11,6 +11,7 @@ from matplotlib.textpath import TextPath
 from matplotlib.font_manager import FontProperties
 from matplotlib.path import Path as MPath
 import matplotlib
+import pymupdf
 
 sys.dont_write_bytecode = True
 from problems import SETS, SUMMER, PROBLEMS
@@ -18,6 +19,11 @@ from problems import SETS, SUMMER, PROBLEMS
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent / "docs" / "homework"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+AUTHOR = "Jaisohn Kim"
+SITE = "https://tjkim96.github.io/numerical-methods-videos/"
+YOUTUBE = "https://www.youtube.com/@jaisohnkim"
+LINKS = {SITE.removeprefix("https://").rstrip("/"): SITE, YOUTUBE.removeprefix("https://www."): YOUTUBE}
+FOOTER = "  |  ".join([AUTHOR, *LINKS])
 matplotlib.rcParams["mathtext.fontset"] = "stix"
 
 def tex(expr, size=12):
@@ -45,6 +51,7 @@ CSS = """
 @page{size:Letter;margin:1in;
   @top-left{content:"ME 2004";font:11pt "Times New Roman";}
   @top-right{content:"%s";font:11pt "Times New Roman";}
+  @bottom-left{content:"FOOTER_TEXT";font:9pt "Times New Roman";white-space:pre;}
   @bottom-right{content:counter(page);font:11pt "Times New Roman";}}
 body{font:11.5pt/1.3 "Times New Roman",serif;margin:0;color:#000;}
 h1{font-size:15pt;text-align:center;text-decoration:underline;margin:6pt 0 22pt;}
@@ -90,7 +97,7 @@ def document(title, right, keys):
             answers.append(f"<h3>{i}) {p['title']}</h3>\n{p['answers']}")
     if answers:
         body.append('<div class="answers"><h2>Partial Answers</h2>' + "".join(answers) + "</div>")
-    page = f'<!DOCTYPE html><meta charset="utf-8"><title>{title}</title><style>{CSS.replace("%s", right)}</style>' + render("".join(body))
+    page = f'<!DOCTYPE html><meta charset="utf-8"><title>{title}</title><style>{CSS.replace("%s", right).replace("FOOTER_TEXT", FOOTER)}</style>' + render("".join(body))
     return page
 
 def to_pdf(page, target):
@@ -102,6 +109,17 @@ def to_pdf(page, target):
                         f"--user-data-dir={tmp}/profile", f"--print-to-pdf={target}", src.as_uri()],
                        check=True, capture_output=True, timeout=120)
     assert target.exists(), target
+    add_links(target)
+
+def add_links(target):
+    """Edge cannot put links in page margins, so make the footer addresses clickable here."""
+    with pymupdf.open(target) as doc:
+        for page in doc:
+            for text, url in LINKS.items():
+                boxes = [r for r in page.search_for(text) if r.y0 > page.rect.height - 72]
+                assert boxes, (target.name, text)
+                page.insert_link({"kind": pymupdf.LINK_URI, "from": boxes[0], "uri": url})
+        doc.saveIncr()
 
 def main():
     (OUT / "solutions").mkdir(parents=True, exist_ok=True)
