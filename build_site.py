@@ -6,7 +6,7 @@ from structured data transcribed from "Canvas Shell Su22.docx".
 Run: python build_site.py
 Outputs into ./docs (GitHub Pages can serve straight from /docs).
 """
-import os, re, html, json, sys
+import os, re, html, json, sys, hashlib
 from urllib.parse import quote
 
 OUT = os.path.join(os.path.dirname(__file__), "docs")
@@ -815,6 +815,11 @@ def nav_links(fmt, active):
         links += [link("index.html#weeks-6", "6-week"), link("index.html#weeks-15", "15-week")]
     return "\n".join(links)
 
+def version(text):
+    """Changes whenever the file does, so browsers never pair new pages with an old cached copy."""
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
+
+
 def page_shell(title, active, body, description="", fmt=None):
     nav_html = nav_links(fmt, active)
     return f"""<!DOCTYPE html>
@@ -824,9 +829,9 @@ def page_shell(title, active, body, description="", fmt=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)} · Numerical Methods</title>
 <meta name="description" content="{esc(description)}">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={version(CSS)}">
 <link rel="icon" href="data:,">
-<script src="assets/progress.js" defer></script>
+<script src="assets/progress.js?v={version(PROGRESS_JS)}" defer></script>
 </head>
 <body>
 <header class="site-header">
