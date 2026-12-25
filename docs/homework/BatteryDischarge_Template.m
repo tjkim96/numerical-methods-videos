@@ -1,4 +1,4 @@
-%% ME 2004: Battery Discharge
+%% Numerical Methods: Battery Discharge
 clear; clc; close all
 
 load('BatteryData.mat')                 % t [min], V [V]

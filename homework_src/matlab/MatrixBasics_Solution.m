@@ -1,4 +1,4 @@
-%% ME 2004: Matrix Dimensions and Operations (Solution)
+%% Numerical Methods: Matrix Dimensions and Operations (Solution)
 clear; clc; close all
 
 A = [2 -1; 0 4; 3 5];

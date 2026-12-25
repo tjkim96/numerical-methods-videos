@@ -1,4 +1,4 @@
-%% ME 2004: Approximating pi (Solution)
+%% Numerical Methods: Approximating pi (Solution)
 clear; clc; close all
 
 tol = 1e-6;

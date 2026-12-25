@@ -1,4 +1,4 @@
-%% ME 2004: Diode Circuit (Solution)
+%% Numerical Methods: Diode Circuit (Solution)
 clear; clc; close all
 
 Vs = 5; R = 1000; Is = 1e-12; VT = 0.02585;

@@ -1,4 +1,4 @@
-%% ME 2004: Suspension Design
+%% Numerical Methods: Suspension Design
 clear; clc; close all
 
 m = 300;            % Mass supported by one wheel [kg]

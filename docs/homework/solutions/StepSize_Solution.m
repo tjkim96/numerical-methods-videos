@@ -1,4 +1,4 @@
-%% ME 2004: Finite Difference Step Size (Solution)
+%% Numerical Methods: Finite Difference Step Size (Solution)
 clear; clc; close all
 
 f = @(x) exp(x).*sin(x);

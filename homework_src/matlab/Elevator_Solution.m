@@ -1,4 +1,4 @@
-%% ME 2004: Elevator Motion (Solution)
+%% Numerical Methods: Elevator Motion (Solution)
 clear; clc; close all
 
 data = readmatrix('elevator.csv');

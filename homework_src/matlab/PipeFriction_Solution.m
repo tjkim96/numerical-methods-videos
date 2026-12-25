@@ -1,4 +1,4 @@
-%% ME 2004: Pipe Friction Factor (Solution)
+%% Numerical Methods: Pipe Friction Factor (Solution)
 clear; clc; close all
 
 %% b) Single case

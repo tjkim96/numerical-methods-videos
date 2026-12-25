@@ -1,4 +1,4 @@
-%% ME 2004: Mixing Tanks
+%% Numerical Methods: Mixing Tanks
 clear; clc; close all
 
 %% b) Solve with the matrix inverse

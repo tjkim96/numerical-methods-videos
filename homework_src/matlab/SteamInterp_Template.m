@@ -1,4 +1,4 @@
-%% ME 2004: Saturated Steam Interpolation
+%% Numerical Methods: Saturated Steam Interpolation
 clear; clc; close all
 
 T    = [100 120 140 160 180 200];                        % [degC]

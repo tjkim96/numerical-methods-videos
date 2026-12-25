@@ -1,4 +1,4 @@
-%% ME 2004: Suspension Design (Solution)
+%% Numerical Methods: Suspension Design (Solution)
 clear; clc; close all
 
 m = 300; k = 18000; u = 0.05; t = 0:0.001:3;

@@ -1,4 +1,4 @@
-%% ME 2004: Nonlinear Pendulum
+%% Numerical Methods: Nonlinear Pendulum
 clear; clc; close all
 
 L = 1; g = 9.81;

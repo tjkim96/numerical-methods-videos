@@ -1,4 +1,4 @@
-%% ME 2004: Charging Capacitor (Solution)
+%% Numerical Methods: Charging Capacitor (Solution)
 clear; clc; close all
 
 load('CapacitorData.mat')               % t [s], V [V]

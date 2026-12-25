@@ -1,4 +1,4 @@
-%% ME 2004: Existence and Uniqueness (Solution)
+%% Numerical Methods: Existence and Uniqueness (Solution)
 clear; clc; close all
 
 cases = {[2 1; 4 2], [3; 6]; ...

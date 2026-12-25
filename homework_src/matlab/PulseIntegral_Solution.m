@@ -1,4 +1,4 @@
-%% ME 2004: Integral of a Pulse Train (Solution)
+%% Numerical Methods: Integral of a Pulse Train (Solution)
 clear; clc; close all
 
 S = @(t) 3*(heaviside(t-1) - heaviside(t-3)) - 2*(heaviside(t-4) - heaviside(t-5));

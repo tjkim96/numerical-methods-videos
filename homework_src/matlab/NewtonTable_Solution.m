@@ -1,4 +1,4 @@
-%% ME 2004: Newton-Raphson Table (Solution)
+%% Numerical Methods: Newton-Raphson Table (Solution)
 clear; clc; close all
 
 f  = @(x) cos(x) - x;

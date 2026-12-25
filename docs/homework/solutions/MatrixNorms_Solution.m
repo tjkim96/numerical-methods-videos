@@ -1,4 +1,4 @@
-%% ME 2004: Matrix Norms (Solution)
+%% Numerical Methods: Matrix Norms (Solution)
 clear; clc; close all
 
 for b = [-3:-1 1:6]

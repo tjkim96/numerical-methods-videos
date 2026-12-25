@@ -1,4 +1,4 @@
-%% ME 2004: Pendulum Periods (Solution)
+%% Numerical Methods: Pendulum Periods (Solution)
 clear; clc; close all
 
 %% Parameters

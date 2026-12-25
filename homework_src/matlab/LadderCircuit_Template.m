@@ -1,4 +1,4 @@
-%% ME 2004: Resistor Network
+%% Numerical Methods: Resistor Network
 clear; clc; close all
 
 %% b) Solve the base case

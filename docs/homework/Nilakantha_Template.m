@@ -1,4 +1,4 @@
-%% ME 2004: Approximating pi
+%% Numerical Methods: Approximating pi
 clear; clc; close all
 
 %% a) While loop

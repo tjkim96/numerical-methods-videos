@@ -1,4 +1,4 @@
-%% ME 2004: Mixing Tanks (Solution)
+%% Numerical Methods: Mixing Tanks (Solution)
 clear; clc; close all
 
 A = [ 8  0 -2;                          % Tank 1

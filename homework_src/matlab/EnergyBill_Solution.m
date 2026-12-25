@@ -1,4 +1,4 @@
-%% ME 2004: Tiered Electricity Bill (Solution)
+%% Numerical Methods: Tiered Electricity Bill (Solution)
 clear; clc; close all
 
 g = 0:1:1500;

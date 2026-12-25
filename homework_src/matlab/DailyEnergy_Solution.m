@@ -1,4 +1,4 @@
-%% ME 2004: Household Energy Use (Solution)
+%% Numerical Methods: Household Energy Use (Solution)
 clear; clc; close all
 
 %% Load Data

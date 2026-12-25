@@ -1,4 +1,4 @@
-%% ME 2004: Truncation and Roundoff Error (Solution)
+%% Numerical Methods: Truncation and Roundoff Error (Solution)
 clear; clc; close all
 
 N = 1:100;

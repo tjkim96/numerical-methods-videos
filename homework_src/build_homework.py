@@ -49,7 +49,7 @@ def render(text):
 
 CSS = """
 @page{size:Letter;margin:1in;
-  @top-left{content:"ME 2004";font:11pt "Times New Roman";}
+  @top-left{content:"Numerical Methods";font:11pt "Times New Roman";}
   @top-right{content:"%s";font:11pt "Times New Roman";}
   @bottom-left{content:"FOOTER_TEXT";font:9pt "Times New Roman";white-space:pre;}
   @bottom-right{content:counter(page);font:11pt "Times New Roman";}}

@@ -1,4 +1,4 @@
-%% ME 2004: Nonlinear Pendulum (Solution)
+%% Numerical Methods: Nonlinear Pendulum (Solution)
 clear; clc; close all
 
 L = 1; g = 9.81; tspan = 0:0.001:10;

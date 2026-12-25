@@ -1,4 +1,4 @@
-%% ME 2004: Cycling Power Zones (Solution)
+%% Numerical Methods: Cycling Power Zones (Solution)
 clear; clc; close all
 
 %% Read/Analyze Data

@@ -1,4 +1,4 @@
-%% ME 2004: Truncation and Roundoff Error
+%% Numerical Methods: Truncation and Roundoff Error
 clear; clc; close all
 
 %% a) x = 2

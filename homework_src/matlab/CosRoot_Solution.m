@@ -1,4 +1,4 @@
-%% ME 2004: Root Finding by Bisection (Solution)
+%% Numerical Methods: Root Finding by Bisection (Solution)
 clear; clc; close all
 
 f = @(x) cos(x) - x;

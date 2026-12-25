@@ -1,4 +1,4 @@
-%% ME 2004: Tiered Electricity Bill
+%% Numerical Methods: Tiered Electricity Bill
 clear; clc; close all
 
 g = 0:1:1500;       % Monthly energy use [kWh]

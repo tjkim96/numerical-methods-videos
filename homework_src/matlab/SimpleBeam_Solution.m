@@ -1,4 +1,4 @@
-%% ME 2004: Simply Supported Beam (Solution)
+%% Numerical Methods: Simply Supported Beam (Solution)
 clear; clc; close all
 
 E = 200e9; I = 8e-6; L = 4; W = 5000;

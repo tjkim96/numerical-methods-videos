@@ -1,4 +1,4 @@
-%% ME 2004: Simply Supported Beam
+%% Numerical Methods: Simply Supported Beam
 clear; clc; close all
 
 E = 200e9;          % Young's modulus [Pa]

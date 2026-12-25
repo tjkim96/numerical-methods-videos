@@ -1,4 +1,4 @@
-%% ME 2004: Harvested Fish Population (Solution)
+%% Numerical Methods: Harvested Fish Population (Solution)
 clear; clc; close all
 
 r = 0.8; K = 1000; H = 150;

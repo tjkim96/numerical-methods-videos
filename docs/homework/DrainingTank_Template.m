@@ -1,4 +1,4 @@
-%% ME 2004: Draining Tank
+%% Numerical Methods: Draining Tank
 clear; clc; close all
 
 A = 1.2;            % Tank cross-section [m^2]

@@ -1,4 +1,4 @@
-%% ME 2004: Real Gas Volume (Solution)
+%% Numerical Methods: Real Gas Volume (Solution)
 clear; clc; close all
 
 R = 0.083145; a = 3.640; b = 0.04267;

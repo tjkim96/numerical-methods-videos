@@ -1,4 +1,4 @@
-%% ME 2004: Draining Tank (Solution)
+%% Numerical Methods: Draining Tank (Solution)
 clear; clc; close all
 
 A = 1.2; a = 0.002; g = 9.81; h0 = 2;

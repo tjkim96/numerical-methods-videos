@@ -1,4 +1,4 @@
-%% ME 2004: Predator and Prey (Solution)
+%% Numerical Methods: Predator and Prey (Solution)
 clear; clc; close all
 
 a = 1.1; b = 0.4; c = 0.1; d = 0.4;

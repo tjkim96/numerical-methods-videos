@@ -1,4 +1,4 @@
-%% ME 2004: Real Gas Volume
+%% Numerical Methods: Real Gas Volume
 clear; clc; close all
 
 R = 0.083145;       % [L bar/(mol K)]

@@ -1,4 +1,4 @@
-%% ME 2004: Resistor Network (Solution)
+%% Numerical Methods: Resistor Network (Solution)
 clear; clc; close all
 
 R = [100 220 150 330 180 270]; Vs = 12;
