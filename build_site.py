@@ -1057,11 +1057,24 @@ def render_index():
   from 2019 to 2024. The course comes in two formats with the same videos and exams: a 6-week schedule based
   on a summer session and a 15-week schedule based on Spring 2024. Current Virginia Tech ME 2004 students may
   use a different schedule, topic sequence, or set of materials, and should follow their instructor's guidance.</p>
+  <figure class="shot">
+    <a href="https://www.youtube.com/watch?v=NxTFpE16Fzk" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/NxTFpE16Fzk/maxresdefault.jpg" width="1280" height="690"
+           alt="A three-member truss diagram and its moment equations beside a MATLAB plot of the member and reaction forces"></a>
+    <figcaption>From the lecture Truss (2/2): solving for the forces in a truss with linear algebra in MATLAB.</figcaption>
+  </figure>
   <p>Every lecture links to my YouTube channel,
      <a href="{CHANNEL}" target="_blank" rel="noopener">@jaisohnkim</a>, which hosts the full video library
      of MATLAB and numerical-methods tutorials.</p>
   <p>Interested in Simulink too? Try my
      <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.</p>
+</section>
+
+<section>
+  <h2>Audience</h2>
+  <p>This course is intended for first- and second-year (freshman and sophomore) engineering students who have
+  taken at least one semester of introductory MATLAB and linear algebra. Differential equations is a
+  co-requisite, so you can take it alongside this course.</p>
 </section>
 
 <section>
@@ -1142,6 +1155,10 @@ main{padding:36px 20px 60px;}
 
 .hero h1{font-size:2rem;margin-bottom:0.4em;}
 .hero .lede{font-size:1.08rem;color:var(--ink);}
+.shot{margin:1.4em 0;}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1280/690;object-fit:cover;object-position:top;
+  border:1px solid rgba(0,0,0,0.15);border-radius:8px;}
+.shot figcaption{font-size:0.9rem;opacity:0.75;margin-top:0.4em;}
 
 h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-0.01em;}
 h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:1.35rem;margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:0.3em;}
