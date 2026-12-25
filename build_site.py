@@ -6,7 +6,7 @@ from structured data transcribed from "Canvas Shell Su22.docx".
 Run: python build_site.py
 Outputs into ./docs (GitHub Pages can serve straight from /docs).
 """
-import os, re, html, json
+import os, re, html, json, sys
 from urllib.parse import quote
 
 OUT = os.path.join(os.path.dirname(__file__), "docs")
@@ -770,11 +770,27 @@ SEMESTER = [
   ),
 ]
 
-# Homework files for each week page, keyed by (format, week number). Example:
-#   ("6", 1): [("Homework 1 (PDF)", "homework/6-week/hw1.pdf")],
-# Put the files under docs/homework/. Weeks not listed show a placeholder.
+# Homework for each week page, keyed by (format, week number).
+# Weeks without an entry (the exam weeks) say there is no homework.
 HOMEWORK = {
 }
+
+# The assignments made by homework_src/build_homework.py are listed automatically.
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "homework_src"))
+from problems import SETS, SUMMER, PROBLEMS
+
+def _homework(pdf, weeks):
+    keys = [k for w in weeks for k in SETS[w][1]]
+    files = [("Assignment", [("Assignment sheet (PDF)", f"homework/{pdf}")])]
+    starters = [(f, f"homework/{f}") for k in keys for f in PROBLEMS[k]["files"]]
+    solutions = [(f, f"homework/solutions/{f}") for k in keys for f in PROBLEMS[k]["solutions"]]
+    if starters:
+        files.append(("Starter templates and data", starters))
+    return dict(files=files, solutions=[("Homework solutions", solutions)])
+
+HOMEWORK.update({("15", w): _homework(f"15-week-hw{w}.pdf", [w]) for w in SETS})
+HOMEWORK.update({("6", n): _homework(f"6-week-hw{n}.pdf", weeks) for n, weeks in SUMMER.items()})
 
 # The two formats: (label, page-name prefix, weeks)
 FORMATS = {
@@ -879,7 +895,7 @@ def render_files(groups):
     for heading, files in groups:
         parts.append(f'<div class="col files"><h4>{esc(heading)}</h4><ul>')
         for text, url in files:
-            attrs = "download" if url.endswith(".m") else 'target="_blank" rel="noopener"'
+            attrs = 'target="_blank" rel="noopener"' if url.endswith(".pdf") else "download"
             parts.append(f'<li><a href="{esc(url)}" {attrs}>{esc(text)}</a></li>')
         parts.append('</ul></div>')
     return "\n".join(parts)
@@ -909,9 +925,12 @@ def render_card(heading, lessons, note=None, topic=None):
     return "\n".join(parts)
 
 def render_homework(fmt, num):
-    files = HOMEWORK.get((fmt, num))
-    body = (render_files([("Downloads", files)]) if files
-            else '<p class="note">This week\'s homework has not been posted yet.</p>')
+    hw = HOMEWORK.get((fmt, num))
+    if hw:
+        body = (render_files(hw["files"]) + '\n<details class="solutions"><summary>Show solutions</summary>\n'
+                + render_files(hw["solutions"]) + '\n</details>')
+    else:
+        body = '<p class="note">No homework this week. Use the time to prepare for the exam.</p>'
     return f'<article class="day homework">\n<h3>📝 Week {num} Homework</h3>\n{body}\n</article>'
 
 def split_days(names, count):
