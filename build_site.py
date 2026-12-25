@@ -278,27 +278,27 @@ def young(lecture, title, note=""):
             f"readings/young-mohlenkamp-lecture{lecture}.pdf")
 
 # Each lesson is written once. Both course formats below refer to lessons by name.
+# "steps" is shown in order: a tuple is a reading, a plain string is a video title.
+# Put each reading just before the video it prepares students for.
 LESSONS = {
   "intro": dict(title="Course introduction",
-    readings=[
-      ('Crimes Against Matrices (PDF)', 'readings/crimes-against-matrices.pdf'),
-      zero("Ch 2–3: The Basics, Algorithms I (pp. 9–38)", 9)],
-    lectures=[
+    steps=[
       "Tips for Success",
       "What is ME 2004?",
+      ('Crimes Against Matrices (PDF)', 'readings/crimes-against-matrices.pdf'),
       "Matrix Terminology Review",
+      zero("Ch 2–3: The Basics, Algorithms I (pp. 9–38)", 9),
       "MATLAB Environment, Script Files, and Publishing"],
   ),
   "basics": dict(title="MATLAB basics",
-    readings=[
+    steps=[
       zero("Sec 4.2–4.5: Arrays, Indexing, and the Colon Operator (pp. 40–45)", 40),
       zero("Sec 6.1: Indexing in Two Dimensions (pp. 75–76)", 75),
       zero("Sec 10.1–10.4: Array Operations (pp. 109–111)", 109),
-      zero("Sec 7.1–7.2: Strings and fprintf (pp. 85–91)", 85),
-      zero("Sec 4.11: Plot Formatting (pp. 54–56)", 54)],
-    lectures=[
       "MATLAB Basics",
+      zero("Sec 7.1–7.2: Strings and fprintf (pp. 85–91)", 85),
       "The fprintf() Command",
+      zero("Sec 4.11: Plot Formatting (pp. 54–56)", 54),
       "Plotting",
       "Bell Curve",
       "Hookian Springs",
@@ -306,44 +306,41 @@ LESSONS = {
       "Manning's Equation"],
   ),
   "flow": dict(title="Flow control",
-    readings=[
-      zero("Sec 4.1 and 4.6–4.10: for Loops (pp. 39–40 and 45–54)", 39),
+    steps=[
       zero("Ch 5: Logical Operations (pp. 61–73)", 61),
-      zero("Sec 6.2–6.5: Nested Loops (pp. 76–84)", 76),
-      zero("Sec 10.5: Logical Indexing (pp. 111–112)", 111),
-      ("while loop, MATLAB documentation", "https://www.mathworks.com/help/matlab/ref/while.html")],
-    lectures=[
       "Relational Operators (1/2)",
       "Relational Operators (2/2)",
+      zero("Sec 10.5: Logical Indexing (pp. 111–112)", 111),
       "Logical Operators (1/2)",
       "Logical Operators (2/2)",
       "If Statements",
+      zero("Sec 4.1 and 4.6–4.10: for Loops (pp. 39–40 and 45–54)", 39),
+      ("while loop, MATLAB documentation", "https://www.mathworks.com/help/matlab/ref/while.html"),
+      zero("Sec 6.2–6.5: Nested Loops (pp. 76–84)", 76),
       "Repetition Structures (1/3)",
       "Repetition Structures (2/3)",
       "Repetition Structures (3/3)",
       "MATLAB Grader Overview"],
   ),
   "functions": dict(title="Function .m files",
-    readings=[
+    steps=[
       zero("Ch 8: Functions (pp. 93–99)", 93),
-      young(2, "Matlab Programs")],
-    lectures=[
+      young(2, "Matlab Programs"),
       "Function .m Files (1/2)",
       "Function .m Files (2/2)"],
   ),
   "anonymous": dict(title="Anonymous functions",
-    readings=[
-      ("Anonymous functions, MATLAB documentation", "https://www.mathworks.com/help/matlab/matlab_prog/anonymous-functions.html")],
-    lectures=[
+    steps=[
+      ("Anonymous functions, MATLAB documentation", "https://www.mathworks.com/help/matlab/matlab_prog/anonymous-functions.html"),
       "Anonymous Functions (1/2)",
       "Anonymous Functions (2/2)"],
   ),
   "software": dict(title="Software development",
-    lectures=[
+    steps=[
       "Software Development Process"],
   ),
   "applications": dict(title="Programming examples",
-    lectures=[
+    steps=[
       "Lateral Acceleration of a Vehicle (1/2)",
       "Lateral Acceleration of a Vehicle (2/2)",
       "Change Maker (1/3)",
@@ -354,29 +351,27 @@ LESSONS = {
       "Annually Compounded Interest (3/3)"],
   ),
   "unit_step": dict(title="Unit step function",
-    readings=[
+    steps=[
       ('heaviside() MATLAB documentation', 'https://www.mathworks.com/help/symbolic/sym.heaviside.html'),
-      ('Heaviside/Unit Step Function, Wikipedia (optional)', 'https://en.wikipedia.org/wiki/Heaviside_step_function')],
-    lectures=[
+      ('Heaviside/Unit Step Function, Wikipedia (optional)', 'https://en.wikipedia.org/wiki/Heaviside_step_function'),
       "Unit Step Function (1/2)",
       "Unit Step Function (2/2)",
       "Projectile Velocity (1/2)",
       "Projectile Velocity (2/2)"],
   ),
   "modeling": dict(title="Mathematical modeling and debugging",
-    readings=[
+    steps=[
       zero("Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)", 26),
-      ('Techniques for Debugging MATLAB M-files, PDF (optional)', 'readings/debugging-matlab-m-files.pdf')],
-    lectures=[
+      ('Techniques for Debugging MATLAB M-files, PDF (optional)', 'readings/debugging-matlab-m-files.pdf'),
       "Physical Processes & Mathematical Modeling"],
   ),
   "errors": dict(title="Numerical errors",
-    lectures=[
+    steps=[
       "Numerical Errors (1/2)",
       "Numerical Errors (2/2)"],
   ),
   "linear_intro": dict(title="Linear algebra and solving linear systems",
-    lectures=[
+    steps=[
       "Linear Algebra Intro",
       "Solving Linear Algebra Problems in MATLAB",
       "Existence and Uniqueness of Solutions",
@@ -384,7 +379,7 @@ LESSONS = {
       "Rope Tension (2/2)"],
   ),
   "linear_apps": dict(title="Linear systems examples",
-    lectures=[
+    steps=[
       "Wheatstone Bridge (1/2)",
       "Wheatstone Bridge (2/2)",
       "Column Elongation",
@@ -392,7 +387,7 @@ LESSONS = {
       "Traffic Network (2/2)"],
   ),
   "inverse": dict(title="Matrix inverse and norms",
-    lectures=[
+    steps=[
       "Matrix Inverse",
       "Vector/Matrix Norms",
       "Reactor Concentrations",
@@ -400,29 +395,27 @@ LESSONS = {
       "Truss (2/2)"],
   ),
   "curve_fitting": dict(title="Curve fitting",
-    readings=[
+    steps=[
       young(20, "Least Squares Fitting", ' (only up to the "Drag coefficients" section)'),
       zero("Sec 11.2: Fitting Data (pp. 113–114)", 113),
-      ('fit() MATLAB documentation', 'https://www.mathworks.com/help/curvefit/fit.html'),
-      ('fit() postprocessing (read coeffvalues() and plot() docs)', 'https://www.mathworks.com/help/curvefit/fit-postprocessing.html')],
-    lectures=[
       "Curve Fitting (1/2)",
+      ('fit() MATLAB documentation', 'https://www.mathworks.com/help/curvefit/fit.html'),
+      ('fit() postprocessing (read coeffvalues() and plot() docs)', 'https://www.mathworks.com/help/curvefit/fit-postprocessing.html'),
       "Curve Fitting (2/2)",
       "Charles's Law"],
   ),
   "regression": dict(title="Nonlinear regression and interpolation",
-    readings=[
+    steps=[
       ('List of library models for curve/surface fitting', 'https://www.mathworks.com/help/curvefit/list-of-library-models-for-curve-and-surface-fitting.html'),
       young(20, "Least Squares Fitting", ' ("Drag coefficients" section and Exercise 20.2)'),
       zero("Sec 11.3: Nonlinear Data (p. 115)", 115),
-      ('Linear Interpolation, Westerink, University of Notre Dame (PDF)', 'readings/linear-interpolation-westerink.pdf'),
-      ('interp1() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/double.interp1.html')],
-    lectures=[
       "Nonlinear Regression",
       "RC Circuit",
       "Animal Metabolism",
       "Nonlinear Regression Example 3",
       "Polynomial Regression Example",
+      ('Linear Interpolation, Westerink, University of Notre Dame (PDF)', 'readings/linear-interpolation-westerink.pdf'),
+      ('interp1() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/double.interp1.html'),
       "Linear Interpolation (1/2)",
       "Linear Interpolation (2/2)",
       "Steam Table Interpolation"],
@@ -454,9 +447,8 @@ LESSONS = {
         ],
   ),
   "bisection": dict(title="Root finding: graphical and bisection methods",
-    readings=[
-      young(5, "The Bisection Method and Locating Roots")],
-    lectures=[
+    steps=[
+      young(5, "The Bisection Method and Locating Roots"),
       "Root Finding Introduction",
       "Root Finding: Graphical Method",
       "Bisection Method",
@@ -465,34 +457,30 @@ LESSONS = {
       "Critical Channel Depth"],
   ),
   "newton": dict(title="Newton-Raphson method",
-    readings=[
+    steps=[
       young(3, "Newton's Method and Loops"),
-      young(4, "Controlling Error and Conditional Statements")],
-    lectures=[
       "Newton-Raphson Method",
       "Manual Iterations of the Newton-Raphson Method",
+      young(4, "Controlling Error and Conditional Statements"),
       "MATLAB Implementation of the Newton-Raphson Method",
       "ODE Fixed Points"],
   ),
   "fzero": dict(title="The fzero() function",
-    readings=[
-      ('fzero() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/fzero.html')],
-    lectures=[
+    steps=[
+      ('fzero() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/fzero.html'),
       "The fzero() Function",
       "Redlich–Kwong Equation",
       "Population Study"],
   ),
   "moody": dict(title="Moody diagram",
-    readings=[
-      ('Moody chart, Wikipedia (optional)', 'https://en.wikipedia.org/wiki/Moody_chart')],
-    lectures=[
+    steps=[
+      ('Moody chart, Wikipedia (optional)', 'https://en.wikipedia.org/wiki/Moody_chart'),
       "Moody Diagram (1/2)",
       "Moody Diagram (2/2)"],
   ),
   "differentiation": dict(title="Numerical differentiation",
-    readings=[
-      young(27, "Numerical Differentiation", ' (skip the "Partial Derivatives" section)')],
-    lectures=[
+    steps=[
+      young(27, "Numerical Differentiation", ' (skip the "Partial Derivatives" section)'),
       "Numerical Differentiation",
       "Stopping Distances",
       "Vehicle Pitch Rate (1/2)",
@@ -500,27 +488,26 @@ LESSONS = {
       "Numerical Differentiation: Step Size Exploration"],
   ),
   "pulse": dict(title="Unit pulse and delta functions",
-    lectures=[
+    steps=[
       "Integration Review",
       "Step/Delta Integrals",
       "Pulse Function (1/2)",
       "Pulse Function (2/2)"],
   ),
   "trapezoid": dict(title="Trapezoidal rule",
-    readings=[
+    steps=[
       young(21, "Integration: Left, Right and Trapezoid Rules"),
+      "Trapezoidal Rule Review",
       ('trapz() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/trapz.html'),
       ('cumtrapz() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/cumtrapz.html'),
-      ('integral() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/integral.html')],
-    lectures=[
-      "Trapezoidal Rule Review",
+      ('integral() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/integral.html'),
       "Trapezoidal Rule Demo",
       "Shear/Moment Diagrams",
       "Mechanical Work",
       "Space-Time Diagrams"],
   ),
   "ode_intro": dict(title="Introduction to ODEs",
-    lectures=[
+    steps=[
       "ODEs Introduction",
       "1st Order ODEs Overview",
       "Sketching Phase Portraits and Anticipated Solutions (1/3)",
@@ -528,11 +515,10 @@ LESSONS = {
       "Sketching Phase Portraits and Anticipated Solutions (3/3)"],
   ),
   "ode45": dict(title="Solving ODEs with ode45()",
-    readings=[
+    steps=[
       ('ode45() MATLAB documentation', 'https://www.mathworks.com/help/matlab/ref/ode45.html'),
-      ('Summary of ODE options, MATLAB documentation', 'https://www.mathworks.com/help/matlab/math/summary-of-ode-options.html')],
-    lectures=[
       "The ode45() Function",
+      ('Summary of ODE options, MATLAB documentation', 'https://www.mathworks.com/help/matlab/math/summary-of-ode-options.html'),
       "Skydiver (1/2)",
       "Skydiver (2/2)",
       "Population Model (1/2)",
@@ -541,16 +527,15 @@ LESSONS = {
       "Lumped Thermal Mass (2/2)"],
   ),
   "state_space": dict(title="Higher-order ODEs as first-order systems",
-    readings=[
+    steps=[
       young(29, "Reduction of Higher Order Equations to Systems"),
-      ('A brief introduction to using ode45 in MATLAB, PDF (optional)', 'readings/intro-to-ode45-berkeley.pdf')],
-    lectures=[
       "Converting 2nd-Order ODEs to 1st-Order Linear System (by Keith Wojciechowski)",
+      ('A brief introduction to using ode45 in MATLAB, PDF (optional)', 'readings/intro-to-ode45-berkeley.pdf'),
       "Converting 2nd-Order ODEs: Pendulum Example (1/2)",
       "Converting 2nd-Order ODEs: Pendulum Example (2/2)"],
   ),
   "applying": dict(title="Applying ODEs to engineering problems",
-    lectures=[
+    steps=[
       "Epidemic (1/2)",
       "Epidemic (2/2)",
       "Mass-Spring-Damper System (1/2)",
@@ -744,6 +729,12 @@ SEMESTER = [
   ),
 ]
 
+# Homework files for each week page, keyed by (format, week number). Example:
+#   ("6", 1): [("Homework 1 (PDF)", "homework/6-week/hw1.pdf")],
+# Put the files under docs/homework/. Weeks not listed show a placeholder.
+HOMEWORK = {
+}
+
 # The two formats: (label, page-name prefix, weeks)
 FORMATS = {
     "6": ("6-week", "week", WEEKS),
@@ -819,28 +810,26 @@ def week_lessons(w):
     return w["lessons"] if "lessons" in w else [n for d in w["days"] for n in d["lessons"]]
 
 def week_ids(w):
-    ids = []
-    for name in week_lessons(w):
-        ids += [reading_id(r) for r in LESSONS[name].get("readings", [])]
-        ids += [video_id(t) for t in LESSONS[name].get("lectures", [])]
-    return ids
+    return [reading_id(x) if isinstance(x, tuple) else video_id(x)
+            for name in week_lessons(w) for x in LESSONS[name].get("steps", [])]
 
 def runtime(titles):
     s = sum(DURATIONS[KNOWN[t]] for t in titles)
     return f"{s//3600}:{s%3600//60:02d}:{s%60:02d}" if s >= 3600 else f"{s//60}:{s%60:02d}"
 
 def render_reading(reading):
-    text, url = (reading, None) if isinstance(reading, str) else reading
-    body = f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(text)}</a>' if url else f'<span>{esc(text)}</span>'
-    return f'<li>{checkbox(reading_id(reading), text)}{body}</li>'
+    text, url = reading
+    return (f'<li class="reading">{checkbox(reading_id(reading), text)}'
+            f'<a href="{esc(url)}" target="_blank" rel="noopener">📖 {esc(text)}</a></li>')
 
-def render_video_list(titles):
-    items = []
-    for t in titles:
-        href, direct = video_link(t)
-        cls = "" if direct else " class=\"search\""
-        title_attr = "" if direct else ' title="Opens a search for this exact lecture title on the channel"'
-        items.append(f'<li>{checkbox(video_id(t), t)}<a href="{href}"{cls}{title_attr} target="_blank" rel="noopener">▶ {esc(t)}</a></li>')
+def render_video(t):
+    href, direct = video_link(t)
+    cls = "" if direct else " class=\"search\""
+    title_attr = "" if direct else ' title="Opens a search for this exact lecture title on the channel"'
+    return f'<li>{checkbox(video_id(t), t)}<a href="{href}"{cls}{title_attr} target="_blank" rel="noopener">▶ {esc(t)}</a></li>'
+
+def render_steps(steps):
+    items = [render_reading(x) if isinstance(x, tuple) else render_video(x) for x in steps]
     return "<ul class=\"videos\">\n" + "\n".join(items) + "\n</ul>"
 
 def render_files(groups):
@@ -856,7 +845,7 @@ def render_files(groups):
 
 def render_card(heading, lessons, note=None):
     """One card: a day in the 6-week format, or a lesson in the 15-week format."""
-    merged = {k: [x for l in lessons for x in l.get(k, [])] for k in ("files", "solutions", "readings", "lectures")}
+    merged = {k: [x for l in lessons for x in l.get(k, [])] for k in ("files", "solutions", "steps")}
     parts = ['<article class="day">', f'<h3>{esc(heading)}</h3>']
     if note:
         parts.append(f'<p class="note">{esc(note)}</p>')
@@ -866,16 +855,22 @@ def render_card(heading, lessons, note=None):
         parts.append('<details class="solutions"><summary>Show solutions</summary>')
         parts.append(render_files(merged["solutions"]))
         parts.append('</details>')
-    if merged["readings"]:
-        parts.append('<div class="col readings"><h4>📚 Readings</h4><ul>')
-        parts += [render_reading(r) for r in merged["readings"]]
-        parts.append('</ul></div>')
-    if merged["lectures"]:
-        parts.append(f'<div class="col lectures"><h4>🎬 Lectures <span class="dur">({runtime(merged["lectures"])})</span></h4>')
-        parts.append(render_video_list(merged["lectures"]))
+    if merged["steps"]:
+        videos = [x for x in merged["steps"] if isinstance(x, str)]
+        mixed = len(videos) < len(merged["steps"])
+        title = "📖 Read, then 🎬 watch" if mixed else "🎬 Lectures"
+        length = ("videos: " if mixed else "") + runtime(videos)
+        parts.append(f'<div class="col"><h4>{title} <span class="dur">({length})</span></h4>')
+        parts.append(render_steps(merged["steps"]))
         parts.append('</div>')
     parts.append('</article>')
     return "\n".join(parts)
+
+def render_homework(fmt, num):
+    files = HOMEWORK.get((fmt, num))
+    body = (render_files([("Downloads", files)]) if files
+            else '<p class="note">This week\'s homework has not been posted yet.</p>')
+    return f'<article class="day homework">\n<h3>📝 Week {num} Homework</h3>\n{body}\n</article>'
 
 def format_switch(fmt, w):
     """Links to the matching week in the other format."""
@@ -900,7 +895,7 @@ def render_week(fmt, w):
     else:
         cards = [render_card(LESSONS[n]["title"], [LESSONS[n]], w.get("notes", {}).get(n)) for n in w["lessons"]]
     progress = '<p class="progress" data-page-progress></p>' if week_ids(w) else ""
-    cards_html = "\n".join(cards)
+    cards_html = "\n".join(cards + [render_homework(fmt, num)])
     body = f"""
 <div class="weeknav">{prev}<h1>Week {num}</h1>{nextw}</div>
 {format_switch(fmt, w)}
@@ -931,21 +926,25 @@ def render_index():
         grids[key] = "".join(cards)
     body = f"""
 <section class="hero">
-  <h1>Numerical Methods Video Lectures</h1>
-  <p class="lede">This site provides an organized video guide for ME 2004: Engineering Analysis Using Numerical Methods at Virginia Tech.
-  Use the outline below to see the recommended viewing sequence and where each video fits within the progression of the course.
-
-The course is shown in two formats with the same videos and exams. The 6-week schedule reflects a summer session, and the 15-week schedule is based on Spring 2024. More recent versions of ME 2004 may use a different schedule, topic sequence, or set of materials, so current students should follow their instructor's guidance.</p>
-  <p>Every lecture links out to Jaisohn's YouTube channel,
+  <h1>Numerical Methods Course</h1>
+  <p class="lede">This is a free course in numerical methods with MATLAB, and anyone is welcome to take it.
+  It is derived from ME 2004: Engineering Analysis Using Numerical Methods, which I taught at Virginia Tech
+  from 2019 to 2024. The course comes in two formats with the same videos and exams: a 6-week schedule based
+  on a summer session and a 15-week schedule based on Spring 2024. Current Virginia Tech ME 2004 students may
+  use a different schedule, topic sequence, or set of materials, and should follow their instructor's guidance.</p>
+  <p>Every lecture links to my YouTube channel,
      <a href="{CHANNEL}" target="_blank" rel="noopener">@jaisohnkim</a>, which hosts the full video library
      of MATLAB and numerical-methods tutorials.</p>
+  <p>Interested in Simulink too? Try my
+     <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.</p>
 </section>
 
 <section>
-  <h2>How to use this site</h2>
+  <h2>How to Take This (Free) Course</h2>
   <ol class="howto">
-    <li>For each day, do the listed <strong>Readings</strong> first, then watch the <strong>lectures</strong>
-        in order. Most videos are split into short sequences.</li>
+    <li>Pick the <a href="#weeks-6">6-week</a> or <a href="#weeks-15">15-week</a> schedule.</li>
+    <li>Work down each list in order. Each <strong>reading</strong> (📖) comes just before the
+        <strong>lectures</strong> (▶) it prepares you for.</li>
     <li>The schedule is a suggestion, not a strict deadline. Pace yourself across the week.</li>
     <li>Check off each reading and video as you finish it. Your progress is saved in this browser only,
         so it does not follow you to another device.</li>
@@ -982,8 +981,8 @@ The course is shown in two formats with the same videos and exams. The 6-week sc
 
 """
     return page_shell("Home", "index.html", body,
-                       description="An unofficial mirror of the ME 2004 Numerical Methods Canvas course "
-                                    "shell, organized week by week with links to every lecture video.")
+                       description="A free numerical methods and MATLAB course, derived from Virginia Tech's "
+                                    "ME 2004, organized week by week with readings and lecture videos.")
 
 CSS = """
 :root{
@@ -1053,8 +1052,8 @@ nav a{min-width:1.4em;text-align:center;}
 .day .col h4{margin:0 0 6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);}
 .day .col h4 .dur{text-transform:none;letter-spacing:normal;font-weight:400;}
 .day ul{margin:0;padding-left:0;}
-.day .readings ul{list-style:none;padding:0;}
-.day .readings li{color:#333;}
+.day li.reading a{color:var(--ink);}
+.day.homework .note{margin:0;}
 .day li{display:flex;align-items:flex-start;gap:8px;}
 .day li input{margin:6px 0 0;width:1rem;height:1rem;flex:none;accent-color:var(--accent);cursor:pointer;}
 .day li.done a,.day li.done span{opacity:0.55;text-decoration:line-through;}
