@@ -6,6 +6,7 @@ from structured data transcribed from "Canvas Shell Su22.docx".
 Run: python build_site.py
 Outputs into ./docs (GitHub Pages can serve straight from /docs).
 """
+import math
 import os, re, html, json, sys, hashlib
 from urllib.parse import quote
 
@@ -461,13 +462,13 @@ LESSONS = {
     objectives=[
       "Apply the material covered up to Midterm Exam 1, both by hand and in MATLAB, under time limits"],
     files=[
-          ("📝 Start here", [
+          ("Start here", [
             ("Midterm Exam 1 Guidelines (PDF)", "exams/midterm/midterm-guidelines.pdf"),
             ("Study Guide (PDF)", "exams/midterm/midterm-study-guide.pdf")]),
-          ("📝 Practice exam (Sampler)", [
+          ("Practice exam (Sampler)", [
             ("Sampler, Parts 1 and 2 (PDF)", "exams/midterm/midterm-sampler.pdf"),
             ("SquarerootDriver_Lastname.m (starter code, Part 2 Problem 1)", "exams/midterm/SquarerootDriver_Lastname.m")]),
-          ("📝 Midterm Exam 1", [
+          ("Midterm Exam 1", [
             ("Part 1: pencil and paper, 50 minutes (PDF)", "exams/midterm/midterm-part-1.pdf"),
             ("Part 2: MATLAB, 75 minutes (PDF)", "exams/midterm/midterm-part-2.pdf"),
             ("Markov_Lastname.m (starter code, Part 2 Problem 1)", "exams/midterm/Markov_Lastname.m"),
@@ -610,16 +611,16 @@ LESSONS = {
     objectives=[
       "Apply the whole course, with emphasis on curve fitting through higher-order ODEs, by hand and in MATLAB"],
     files=[
-          ("📝 Start here", [
+          ("Start here", [
             ("Midterm Exam 2 Guidelines (PDF)", "exams/midterm2/midterm-2-guidelines.pdf"),
             ("Study Guide (PDF)", "exams/midterm2/midterm-2-study-guide.pdf")]),
-          ("📝 Practice exam (Sampler)", [
+          ("Practice exam (Sampler)", [
             ("Sampler, Parts 1 and 2 (PDF)", "exams/midterm2/midterm-2-sampler.pdf"),
             ("DroneData_F23.mat (Part 2 Problem 1; variables are named t_Jaisohn, t_Matt, v_Jaisohn, v_Matt)", "exams/midterm2/DroneData_F23.mat"),
             ("Arlington_Weather.mat (Part 2 Problem 4)", "exams/midterm2/Arlington_Weather.mat"),
             ("Data_FinalF23.mat (Part 2 Problem 5)", "exams/midterm2/Data_FinalF23.mat"),
             ("numericDerivatives.m (helper function)", "exams/midterm2/numericDerivatives.m")]),
-          ("📝 Midterm Exam 2", [
+          ("Midterm Exam 2", [
             ("Part 1: pencil and paper, 50 minutes (PDF)", "exams/midterm2/midterm-2-part-1.pdf"),
             ("Part 2: MATLAB, 50 minutes (PDF)", "exams/midterm2/midterm-2-part-2.pdf")]),
         ],
@@ -793,6 +794,19 @@ HOMEWORK.update({("15", w): _homework(f"15-week-hw{w}.pdf", [w]) for w in SETS})
 HOMEWORK.update({("6", n): _homework(f"6-week-hw{n}.pdf", weeks) for n, weeks in SUMMER.items()})
 
 # The two formats: (label, page-name prefix, weeks)
+# Short week names for the sidebar, cards, and page headings, with the drawing each one uses
+WEEK_NAMES = {
+    "6": [("MATLAB basics", "matrix"), ("Functions and modeling", "function"),
+          ("Linear systems and curve fitting", "fit"), ("Root finding", "newton"),
+          ("Differentiation and integration", "trapezoid"), ("Differential equations", "ode")],
+    "15": [("MATLAB basics", "matrix"), ("Flow control", "flow"), ("Functions", "function"),
+           ("Modeling and numerical errors", "step"), ("Linear systems", "lines"),
+           ("Matrix inverse and norms", "norms"), ("Curve fitting", "fit"), ("Midterm Exam 1", "exam"),
+           ("Root finding", "bisection"), ("Newton-Raphson method", "newton"),
+           ("Numerical differentiation", "tangent"), ("Numerical integration", "trapezoid"),
+           ("Solving ODEs", "ode"), ("Engineering ODEs", "phase"), ("Midterm Exam 2", "exam")],
+}
+
 FORMATS = {
     "6": ("6-week", "week", WEEKS),
     "15": ("15-week", "sem-week", SEMESTER),
@@ -803,25 +817,116 @@ FORMATS = {
 # ---------------------------------------------------------------------------
 def esc(s): return html.escape(s, quote=True)
 
-def nav_links(fmt, active):
+# ---------------------------------------------------------------------------
+# Drawings (maroon and orange line art; the graph-paper grid behind them is CSS)
+# ---------------------------------------------------------------------------
+def polyline(points, cls="m"):
+    return f'<polyline class="{cls}" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in points)}"/>'
+
+def dot(x, y, r=6):
+    return f'<circle class="dot" cx="{x:.0f}" cy="{y:.0f}" r="{r}"/>'
+
+def art_shapes(kind):
+    axes = '<path class="axis" d="M30 140H292M30 140V18"/>'
+    curve = lambda f, a=30, b=290, step=5: [(x, f(x)) for x in range(a, b + 1, step)]
+    if kind == "matrix":
+        return "".join(f'<rect class="{"of" if i % 4 == i // 4 else "mf"}" x="{69 + i % 4 * 47}" y="{20 + i // 4 * 42}" width="41" height="36" rx="3"/>'
+                       for i in range(12))
+    if kind == "flow":   # start, decision, and a loop back
+        return ('<rect class="mf" x="24" y="62" width="62" height="36" rx="18"/><path class="m" d="M86 80H122M206 80H238"/>'
+                '<path class="of" d="M164 42L206 80L164 118L122 80Z"/><rect class="mf" x="238" y="62" width="58" height="36" rx="3"/>'
+                '<path class="m" d="M267 62V24H104V74"/><path class="mf" d="M104 82L97 68H111Z"/>')
+    if kind == "function":
+        return ('<rect class="mf" x="110" y="38" width="100" height="84" rx="6"/><text class="fx" x="160" y="90">f(x)</text>'
+                '<path class="o" d="M28 60H98M28 100H98M210 80H282"/><path class="of" d="M110 60L96 52V68ZM110 100L96 92V108ZM296 80L280 71V89Z"/>')
+    if kind == "step":
+        return axes + polyline([(30, 112), (150, 112), (150, 45), (288, 45)], "o")
+    if kind == "lines":
+        return axes + polyline([(42, 126), (284, 32)]) + polyline([(42, 34), (284, 118)], "o") + dot(167, 77, 8)
+    if kind == "norms":   # unit circles of the 1-, 2-, and infinity-norms
+        return ('<path class="axis" d="M60 80H260M160 12V148"/><rect class="m" x="102" y="22" width="116" height="116"/>'
+                '<circle class="o" cx="160" cy="80" r="58"/><path class="m" d="M160 22L218 80L160 138L102 80Z"/>')
+    if kind == "fit":
+        return axes + polyline([(40, 130), (284, 35)]) + "".join(dot(x, 130 - (x - 40) * .39 + e) for x, e in
+            [(55, -9), (95, 10), (130, -12), (170, 8), (205, -6), (245, 11), (272, -8)])
+    if kind == "exam":
+        return ('<rect class="paper" x="108" y="14" width="104" height="134" rx="4"/>'
+                + "".join(f'<path class="m" d="M148 {y}H196"/><path class="o" d="M122 {y}L128 {y + 6}L138 {y - 7}"/>' for y in (44, 80, 116)))
+    if kind == "bisection":
+        f = lambda x: 122 - ((x - 30) / 258) ** 2 * 92
+        return ('<path class="axis" d="M30 85H292M30 140V18"/>' + polyline(curve(f, 30, 288, 6))
+                + "".join(f'<path class="o" d="M{a} {y}H{b}M{a} {y - 6}V{y + 6}M{b} {y - 6}V{y + 6}"/>'
+                          for a, b, y in [(80, 280, 104), (180, 280, 120), (180, 230, 136)]) + dot(193, 85))
+    if kind == "newton":
+        f = lambda x: 118 - .055 * ((x - 30) / 60) ** 3 * 24
+        out, x = '<path class="axis" d="M30 110H292M30 140V18"/>' + polyline(curve(f, 30, 290)), 282
+        for _ in range(2):
+            y = f(x); slope = -3 * .055 * 24 / 60 * ((x - 30) / 60) ** 2
+            new = x + (110 - y) / slope
+            out += f'<path class="o" d="M{x:.0f} {y:.0f}L{new:.0f} 110"/><path class="dash" d="M{new:.0f} 110V{f(new):.0f}"/>' + dot(x, y)
+            x = new
+        return out + dot(x, f(x))
+    if kind == "tangent":
+        f = lambda x: 128 - 88 * math.sin((x - 30) / 260 * 2.6)
+        slope = -88 * 2.6 / 260 * math.cos(80 / 260 * 2.6)
+        return axes + polyline(curve(f)) + polyline([(48, f(110) - 62 * slope), (182, f(110) + 72 * slope)], "o") + dot(110, f(110), 7)
+    if kind == "trapezoid":
+        q = [(48 + i * 38, 95 - 48 * math.sin(i * .55)) for i in range(7)]
+        return axes + "".join(f'<path class="slab" d="M{a:.0f} 140V{b:.0f}L{c:.0f} {d:.0f}V140Z"/>'
+                              for (a, b), (c, d) in zip(q, q[1:])) + polyline(q)
+    if kind == "ode":
+        return axes + polyline(curve(lambda x: 84 - 58 * math.exp(-(x - 30) / 110) * math.cos((x - 30) / 17), step=3), "o")
+    if kind == "phase":
+        spiral = lambda r, d, t0: [(160 + r * math.exp(-d * t / 10) * math.cos(t / 10 + t0) * 1.75,
+                                    80 - r * math.exp(-d * t / 10) * math.sin(t / 10 + t0)) for t in range(0, 220)]
+        return ('<path class="axis" d="M30 80H292M160 10V150"/>' + polyline(spiral(66, .13, 0), "o") + polyline(spiral(66, .13, math.pi)))
+    raise KeyError(kind)
+
+def art(kind):
+    return f'<svg class="art" viewBox="0 0 320 160" aria-hidden="true">{art_shapes(kind)}</svg>'
+
+def newton_figure():
+    """Large plot for the home page: three steps of Newton's method."""
+    f, slope = (lambda x: .055 * x ** 3 - .3), (lambda x: .165 * x * x)
+    px, py = (lambda x: 40 + x * 125), (lambda y: 330 - y * 68)
+    lines, marks, x = "", "", 4.2
+    for k in range(3):
+        new = x - f(x) / slope(x)
+        lines += (f'<path class="dash" d="M{px(x):.0f} {py(0)}V{py(f(x)):.0f}"/>'
+                  f'<path class="o" d="M{px(x):.0f} {py(f(x)):.0f}L{px(new):.0f} {py(0)}"/>')
+        marks += dot(px(x), py(f(x)), 7) + f'<text x="{px(x):.0f}" y="{py(0) + 27}">x<tspan dy="5" font-size="14">{k}</tspan></text>'
+        x = new
+    path = polyline([(px(i / 20), py(f(i / 20))) for i in range(0, 90)])
+    return ('<svg class="art plot" viewBox="0 0 640 400" role="img" aria-label="Newton\'s method: tangent lines stepping toward a root of a curve">'
+            f'<path class="axis" d="M0 {py(0)}H640"/>{lines}{path}{marks}</svg>')
+
+# ---------------------------------------------------------------------------
+# Page frame
+# ---------------------------------------------------------------------------
+def sidebar(fmt, active):
+    """Contents list with one collapsible group per format. The current format (or 6-week, on the home page) starts open."""
     def link(href, label):
-        return f'      <a href="{href}" class="{"active" if href == active else ""}">{label}</a>'
-    links = [link("index.html", "Home")]
-    if fmt:
-        _, prefix, weeks = FORMATS[fmt]
-        links.append('      <span class="navlabel">Week</span>')
-        links += [link(f"{prefix}{w['num']}.html", w["num"]) for w in weeks]
-    else:
-        links += [link("index.html#weeks-6", "6-week"), link("index.html#weeks-15", "15-week")]
-    return "\n".join(links)
+        return f'<a href="{href}"' + (' class="active" aria-current="page"' if href == active else "") + f'>{label}</a>'
+    groups = []
+    for key, (label, prefix, weeks) in FORMATS.items():
+        items = "\n".join(f'<li>{link(f"{prefix}{w["num"]}.html", f"<b>{w["num"]}</b> {esc(WEEK_NAMES[key][w["num"] - 1][0])}")}</li>' for w in weeks)
+        groups.append(f'<details{" open" if key == (fmt or "6") else ""}><summary>{label} schedule</summary>\n<ol>\n{items}\n</ol></details>')
+    return ('<nav class="sidebar" id="sidebar" aria-label="Course contents">\n' + link("index.html", "Course overview") + "\n"
+            + "\n".join(groups) + f'\n<a href="{CHANNEL}/videos" target="_blank" rel="noopener">YouTube channel</a>\n</nav>')
 
 def version(text):
     """Changes whenever the file does, so browsers never pair new pages with an old cached copy."""
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
 
 
+# A maroon tile with an orange curve through sample points
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+           "%3Crect width='32' height='32' rx='6' fill='%23861f41'/%3E"
+           "%3Cpath d='M5 23C12 23 13 9 27 9' fill='none' stroke='%23e5751f' stroke-width='3'/%3E"
+           "%3Cg fill='white'%3E%3Ccircle cx='6' cy='23' r='2.6'/%3E%3Ccircle cx='15.500' cy='16' r='2.6'/%3E"
+           "%3Ccircle cx='26' cy='9' r='2.6'/%3E%3C/g%3E%3C/svg%3E")
+
 def page_shell(title, active, body, description="", fmt=None):
-    nav_html = nav_links(fmt, active)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -829,21 +934,25 @@ def page_shell(title, active, body, description="", fmt=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)} · Numerical Methods</title>
 <meta name="description" content="{esc(description)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="assets/style.css?v={version(CSS)}">
-<link rel="icon" href="data:,">
+<link rel="icon" href="{FAVICON}">
+<meta name="theme-color" content="#861f41">
+<script>try{{if(localStorage.getItem("nm-sidebar")==="closed")document.documentElement.classList.add("nav-closed")}}catch(e){{}}</script>
 <script src="assets/progress.js?v={version(PROGRESS_JS)}" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
-    <nav>
-{nav_html}
-      <a href="{CHANNEL}/videos" target="_blank" rel="noopener">YouTube ↗</a>
-    </nav>
-  </div>
+  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg>Contents</button>
+  <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
 </header>
-<main class="wrap">
+<div class="frame">
+{sidebar(fmt, active)}
+<div class="content">
+<main id="main">
 {body}
 </main>
 <footer class="site-footer">
@@ -853,6 +962,8 @@ def page_shell(title, active, body, description="", fmt=None):
     <em>Engineering Analysis: Numerical Methods</em>, built so anyone can follow the lectures in order.</p>
   </div>
 </footer>
+</div>
+</div>
 </body>
 </html>
 """
@@ -882,13 +993,14 @@ def runtime(titles):
 def render_reading(reading):
     text, url = reading
     return (f'<li class="reading">{checkbox(reading_id(reading), text)}'
-            f'<a href="{esc(url)}" target="_blank" rel="noopener">📖 {esc(text)}</a></li>')
+            f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(text)}</a><span class="kind">Reading</span></li>')
 
 def render_video(t):
     href, direct = video_link(t)
     cls = "" if direct else " class=\"search\""
     title_attr = "" if direct else ' title="Opens a search for this exact lecture title on the channel"'
-    return f'<li>{checkbox(video_id(t), t)}<a href="{href}"{cls}{title_attr} target="_blank" rel="noopener">▶ {esc(t)}</a></li>'
+    length = f" {runtime([t])}" if direct else ""
+    return f'<li>{checkbox(video_id(t), t)}<a href="{href}"{cls}{title_attr} target="_blank" rel="noopener">{esc(t)}</a><span class="kind">Video{length}</span></li>'
 
 def render_steps(steps):
     items = [render_reading(x) if isinstance(x, tuple) else render_video(x) for x in steps]
@@ -896,20 +1008,26 @@ def render_steps(steps):
 
 def render_files(groups):
     """Headed lists of downloadable files. .m files download; PDFs open in a new tab."""
-    parts = []
+    parts = ['<div class="filegroups">']
     for heading, files in groups:
         parts.append(f'<div class="col files"><h4>{esc(heading)}</h4><ul>')
         for text, url in files:
             attrs = 'target="_blank" rel="noopener"' if url.endswith(".pdf") else "download"
             parts.append(f'<li><a href="{esc(url)}" {attrs}>{esc(text)}</a></li>')
         parts.append('</ul></div>')
+    parts.append('</div>')
     return "\n".join(parts)
+
+def card_head(label, topic, extra=""):
+    subtitle = f' <span class="topic">{esc(topic)}</span>' if topic else ""
+    return f'<header><h3><span class="dayname">{esc(label)}</span>{subtitle}</h3>{extra}</header>'
 
 def render_card(heading, lessons, note=None, topic=None):
     """One card: a day in the 6-week format, or a lesson in the 15-week format."""
     merged = {k: [x for l in lessons for x in l.get(k, [])] for k in ("files", "solutions", "steps")}
-    subtitle = f' <span class="topic">· {esc(topic)}</span>' if topic else ""
-    parts = ['<article class="day">', f'<h3>{esc(heading)}{subtitle}</h3>']
+    videos = [x for x in merged["steps"] if isinstance(x, str)]
+    length = f'<p class="dur">{runtime(videos)} of video</p>' if videos else ""
+    parts = ['<article class="day">', card_head(heading, topic, length)]
     if note:
         parts.append(f'<p class="note">{esc(note)}</p>')
     if merged["files"]:
@@ -919,13 +1037,7 @@ def render_card(heading, lessons, note=None, topic=None):
         parts.append(render_files(merged["solutions"]))
         parts.append('</details>')
     if merged["steps"]:
-        videos = [x for x in merged["steps"] if isinstance(x, str)]
-        mixed = len(videos) < len(merged["steps"])
-        title = "📖 Read, then 🎬 watch" if mixed else "🎬 Lectures"
-        length = ("videos: " if mixed else "") + runtime(videos)
-        parts.append(f'<div class="col"><h4>{title} <span class="dur">({length})</span></h4>')
         parts.append(render_steps(merged["steps"]))
-        parts.append('</div>')
     parts.append('</article>')
     return "\n".join(parts)
 
@@ -936,7 +1048,7 @@ def render_homework(fmt, num):
                 + render_files(hw["solutions"]) + '\n</details>')
     else:
         body = '<p class="note">No homework this week. Use the time to prepare for the exam.</p>'
-    return f'<article class="day homework">\n<h3>📝 Week {num} Homework</h3>\n{body}\n</article>'
+    return f'<article class="day homework">\n{card_head("Homework", f"Week {num} assignment" if hw else None)}\n{body}\n</article>'
 
 def split_days(names, count):
     """Split the lessons' steps into `count` days with similar workloads.
@@ -997,7 +1109,7 @@ def day_cards(w, daynames):
 def render_objectives(w):
     items = [o for name in week_lessons(w) for o in LESSONS[name]["objectives"]]
     lis = "\n".join(f"<li>{esc(o)}</li>" for o in items)
-    return ('<section class="objectives">\n<h2>🎯 Learning Objectives</h2>\n'
+    return ('<section class="objectives">\n<h2>Learning Objectives</h2>\n'
             f'<p>By the end of this week, you should be able to:</p>\n<ul>\n{lis}\n</ul>\n</section>')
 
 def format_switch(fmt, w):
@@ -1010,14 +1122,15 @@ def format_switch(fmt, w):
         else:
             match = next(x for x in weeks if first in week_lessons(x))
             out.append(f'<a href="{prefix}{match["num"]}.html">{label}</a>')
-    return f'<p class="formats">Format: {"".join(out)}</p>'
+    return f'<p class="formats" aria-label="Schedule format">{"".join(out)}</p>'
 
 def render_week(fmt, w):
     label, prefix, weeks = FORMATS[fmt]
     num, total = w["num"], len(weeks)
+    name, kind = WEEK_NAMES[fmt][num - 1]
     prev = f'<a href="{prefix}{num-1}.html" class="prevnext">← Week {num-1}</a>' if num > 1 else '<span></span>'
     nextw = f'<a href="{prefix}{num+1}.html" class="prevnext">Week {num+1} →</a>' if num < total else '<span></span>'
-    callout = f'<p class="callout">⚠️ {esc(w["callout"])}</p>' if w.get("callout") else ""
+    callout = f'<p class="callout">{esc(w["callout"])}</p>' if w.get("callout") else ""
     if "days" in w:
         cards = [render_card(d["date"], [LESSONS[n] for n in d["lessons"]], d.get("note"),
                              "; ".join(LESSONS[n]["title"] for n in d["lessons"])) for d in w["days"]]
@@ -1026,16 +1139,29 @@ def render_week(fmt, w):
     progress = '<p class="progress" data-page-progress></p>' if week_ids(w) else ""
     cards_html = "\n".join(cards + [render_homework(fmt, num)])
     body = f"""
-<div class="weeknav">{prev}<h1>Week {num}</h1>{nextw}</div>
+<div class="paper-band">
+<div class="wrap weekhead">
+<div class="card">
 {format_switch(fmt, w)}
+<h1>Week {num}: {esc(name)}</h1>
 <p class="blurb">{esc(w['blurb']).strip()}</p>
+</div>
+{art(kind)}
+</div>
+</div>
+<div class="wrap">
 {callout}
-{render_objectives(w)}
+<div class="weekbody">
+<aside>
 {progress}
+{render_objectives(w)}
+</aside>
 <div class="days">
 {cards_html}
 </div>
-<div class="weeknav bottom">{prev}{nextw}</div>
+</div>
+<div class="weeknav">{prev}{nextw}</div>
+</div>
 """
     return page_shell(f"Week {num} ({label})", f"{prefix}{num}.html", body,
                       description=f"Week {num} reading and lecture schedule for Numerical Methods, {label} format.", fmt=fmt)
@@ -1046,25 +1172,42 @@ def render_index():
         cards = []
         for w in weeks:
             ids = week_ids(w)
-            status = (f'<p class="progress" data-ids="{esc(json.dumps(ids))}"></p>' if ids
-                      else f'<p class="progress">{esc(LESSONS[week_lessons(w)[0]]["title"])}</p>')
+            status = f'<p class="progress" data-ids="{esc(json.dumps(ids))}"></p>' if ids else ""
+            topics = "; ".join(LESSONS[n]["title"] for n in week_lessons(w))
+            name, kind = WEEK_NAMES[key][w["num"] - 1]
+            topics = "" if topics == name else f'<p class="topics">{esc(topics)}</p>'
             cards.append(f"""
-        <a class="weekcard" href="{prefix}{w['num']}.html">
-          <h3>Week {w['num']}</h3>
-          {status}
-        </a>""")
+      <li><a href="{prefix}{w['num']}.html">
+        {art(kind)}
+        <h3><span>Week {w['num']}</span> {esc(name)}</h3>
+        {topics}
+        {status}
+      </a></li>""")
         grids[key] = "".join(cards)
     body = f"""
-<section class="hero">
-  <h1>Numerical Methods Course</h1>
-  <p class="lede">This is a free course in numerical methods with MATLAB, and anyone is welcome to take it.
-  It is derived from ME 2004: Engineering Analysis Using Numerical Methods, which I taught at Virginia Tech
+<section class="hero paper-band">
+  <div class="wrap">
+    <div class="card">
+      <h1>Numerical Methods Course</h1>
+      <p class="lede">This is a free course in numerical methods with MATLAB, and anyone is welcome to take it.</p>
+      <p class="actions"><a class="button" href="#weeks-6">6-week schedule</a>
+      <a class="button second" href="#weeks-15">15-week schedule</a></p>
+    </div>
+    {newton_figure()}
+  </div>
+</section>
+
+<div class="wrap home">
+<section>
+  <h2>About</h2>
+  <div>
+  <p>This course is derived from ME 2004: Engineering Analysis Using Numerical Methods, which I taught at Virginia Tech
   from 2019 to 2024. The course comes in two formats with the same videos and exams: a 6-week schedule based
   on a summer session and a 15-week schedule based on Spring 2024. Current Virginia Tech ME 2004 students may
   use a different schedule, topic sequence, or set of materials, and should follow their instructor's guidance.</p>
   <figure class="shot">
     <a href="https://www.youtube.com/watch?v=NxTFpE16Fzk" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/NxTFpE16Fzk/maxresdefault.jpg" width="1280" height="690"
+      <img src="https://i.ytimg.com/vi/NxTFpE16Fzk/maxresdefault.jpg" width="1280" height="690" loading="lazy"
            alt="A three-member truss diagram and its moment equations beside a MATLAB plot of the member and reaction forces"></a>
     <figcaption>From the lecture Truss (2/2): solving for the forces in a truss with linear algebra in MATLAB.</figcaption>
   </figure>
@@ -1073,31 +1216,37 @@ def render_index():
      of MATLAB and numerical-methods tutorials.</p>
   <p>Interested in Simulink too? Try my
      <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.</p>
+  </div>
 </section>
 
 <section>
   <h2>Audience</h2>
+  <div>
   <p>This course is intended for first- and second-year (freshman and sophomore) engineering students who have
   taken at least one semester of introductory MATLAB and linear algebra. Differential equations is a
   co-requisite, so you can take it alongside this course.</p>
+  </div>
 </section>
 
 <section>
   <h2>How to Take This (Free) Course</h2>
+  <div>
   <ol class="howto">
     <li>Pick the <a href="#weeks-6">6-week</a> or <a href="#weeks-15">15-week</a> schedule.</li>
-    <li>Work down each list in order. Each <strong>reading</strong> (📖) comes just before the
-        <strong>lectures</strong> (▶) it prepares you for.</li>
+    <li>Work down each list in order. Each <strong>reading</strong> comes just before the
+        <strong>lectures</strong> it prepares you for.</li>
     <li>After the readings and lectures, do that week's <strong>Homework</strong>, found at the bottom of
         each week's page.</li>
     <li>The schedule is a suggestion, not a strict deadline. Pace yourself across the week.</li>
     <li>Check off each reading and video as you finish it. Your progress is saved in this browser only,
         so it does not follow you to another device.</li>
   </ol>
+  </div>
 </section>
 
 <section>
   <h2>Textbooks</h2>
+  <div>
   <p>The textbook readings come from two free, openly licensed books. The copies here are unmodified.</p>
   <ul class="howto">
     <li><a href="https://open.oregonstate.education/matlab/" target="_blank" rel="noopener">Zero to MATLAB</a>
@@ -1108,22 +1257,27 @@ def render_index():
         licensed under
         <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</li>
   </ul>
+  </div>
 </section>
 
-<section>
-  <h2 id="weeks-6">6-week schedule</h2>
-  <div class="weekgrid">
-    {grids["6"]}
-  </div>
-  <h2 id="weeks-15">15-week schedule</h2>
-  <p>Checkmarks carry over between the two formats.</p>
-  <div class="weekgrid">
-    {grids["15"]}
-  </div>
+</div>
+
+<div class="schedules">
+<div class="wrap">
+  <section id="weeks-6">
+    <h2>6-week schedule</h2>
+    <ol class="weekcards">{grids["6"]}
+    </ol>
+  </section>
+  <section id="weeks-15">
+    <h2>15-week schedule</h2>
+    <p>Checkmarks carry over between the two formats.</p>
+    <ol class="weekcards">{grids["15"]}
+    </ol>
+  </section>
   <p><button type="button" id="reset-progress">Reset my progress</button></p>
-</section>
-
-
+</div>
+</div>
 """
     return page_shell("Home", "index.html", body,
                        description="A free numerical methods and MATLAB course, derived from Virginia Tech's "
@@ -1131,98 +1285,187 @@ def render_index():
 
 CSS = """
 :root{
-  --ink:#1c2430; --muted:#5b6672; --line:#e3e7ec; --bg:#fbfbfc; --panel:#ffffff;
-  --accent:#8b2f2f; --accent-ink:#6e2424; --focus:#2e5aac;
-  --radius:10px;
-  font-size:16px;
+  color-scheme:light;
+  --grid:#ecd3db; --head:56px; --maroon:#861f41; --maroon-deep:#641530; --orange:#e5751f; --rust:#a8480b;
+  --ink:#231f20; --muted:#5d5e62; --line:#dcdad8; --stone:#f4f3f2; --white:#fff;
+  --radius:6px;
 }
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
-body{
-  background:var(--bg); color:var(--ink);
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  line-height:1.6;
-}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px;}
-a{color:var(--accent-ink);}
-a:hover{color:var(--accent);}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--white);color:var(--ink);line-height:1.6;
+  font-family:"Red Hat Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+a{color:var(--maroon);text-underline-offset:0.18em;}
+a:hover{color:var(--maroon-deep);}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+h1,h2,h3{font-family:"Red Hat Display","Segoe UI",sans-serif;line-height:1.2;margin:0;text-wrap:balance;}
+h1{font-size:2.35rem;line-height:1.08;font-weight:800;color:var(--maroon);}
+h2{font-size:1.4rem;letter-spacing:-0.01em;}
 
-.site-header{border-bottom:1px solid var(--line); background:var(--panel);}
-.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 20px;gap:10px;}
-.brand{font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ink);}
-.brand span{font-weight:400;color:var(--muted);font-size:0.85rem;}
-nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.92rem;}
-nav a{text-decoration:none;color:var(--muted);padding:4px 2px;border-bottom:2px solid transparent;}
-nav a.active{color:var(--ink);border-bottom-color:var(--accent);font-weight:600;}
-nav a:hover{color:var(--ink);}
+/* Header, sidebar, and page frame */
+.skip{position:absolute;left:-999px;}
+.skip:focus{left:8px;top:8px;z-index:5;background:var(--white);padding:8px 14px;}
+.site-header{position:sticky;top:0;z-index:3;height:var(--head);display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--white);border-bottom:1px solid var(--grid);}
+.brand{font-family:"Red Hat Display","Segoe UI",sans-serif;font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--maroon);}
+#nav-toggle{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 14px;font:inherit;font-size:0.95rem;font-weight:600;color:var(--maroon);background:var(--white);border:1px solid var(--maroon);border-radius:var(--radius);cursor:pointer;}
+#nav-toggle:hover,#nav-toggle[aria-expanded=true]{background:#fbf3f5;}
+#nav-toggle svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.frame{display:flex;align-items:flex-start;}
+.content{flex:1;min-width:0;}
+main{container-type:inline-size;}
+.sidebar{position:sticky;top:var(--head);flex:0 0 284px;height:calc(100vh - var(--head));overflow-y:auto;padding:18px 14px 32px;background:#fbf3f5;border-right:1px solid var(--grid);font-size:0.95rem;}
+.nav-closed .sidebar{display:none;}
+.sidebar a{display:flex;gap:10px;padding:7px 12px;line-height:1.35;color:var(--ink);text-decoration:none;border-radius:var(--radius);}
+.sidebar a:hover{background:#f3dfe5;}
+.sidebar a.active{background:var(--maroon);color:#fff;font-weight:600;}
+.sidebar b{flex:0 0 1.4em;text-align:right;font-weight:600;color:var(--maroon);font-variant-numeric:tabular-nums;}
+.sidebar .active b{color:#fff;}
+.sidebar ol{list-style:none;margin:0 0 6px;padding:0;}
+.sidebar summary{padding:9px 12px;margin-top:6px;font-weight:700;cursor:pointer;border-radius:var(--radius);}
+.sidebar summary:hover{background:#f3dfe5;}
+.sidebar summary::marker{color:var(--orange);}
 
-main{padding:36px 20px 60px;}
+/* Graph paper and line drawings */
+.paper-band{background:var(--white) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;border-bottom:3px solid var(--maroon);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);}
+.card{background:var(--white);padding:28px;}
+.art{display:block;width:100%;height:auto;background-color:var(--white);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px;}
+.art *{vector-effect:non-scaling-stroke;}
+.art .m,.art .o,.art .axis,.art .dash{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.art .m{stroke:var(--maroon);}
+.art .o{stroke:var(--orange);}
+.art .axis{stroke:#6b5a60;stroke-width:1.5;}
+.art .dash{stroke:#6b5a60;stroke-width:1.5;stroke-dasharray:5 5;}
+.art .mf{fill:var(--maroon);}
+.art .of,.art .dot{fill:var(--orange);}
+.art .dot{stroke:var(--white);stroke-width:1.5;}
+.art .slab{fill:#f6c59d;stroke:var(--orange);stroke-width:1.5;}
+.art .paper{fill:var(--white);stroke:var(--maroon);stroke-width:2.5;}
+.art .fx{fill:#fff;font:italic 600 28px Georgia,serif;text-anchor:middle;}
+.plot{border:2px solid var(--maroon);}
+.plot .m{stroke-width:4.5;}
+.plot text{font-size:20px;text-anchor:middle;fill:var(--ink);}
+.plot .dot{fill:var(--maroon);}
 
-.hero h1{font-size:2rem;margin-bottom:0.4em;}
-.hero .lede{font-size:1.08rem;color:var(--ink);}
+/* Home page */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:44px;padding-bottom:44px;}
+.hero h1{font-size:clamp(2.2rem,5cqi,3.3rem);line-height:1.03;}
+.lede{font-size:1.2rem;line-height:1.45;margin:18px 0 24px;}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:0;}
+.button{display:inline-block;padding:11px 20px;font-weight:600;text-decoration:none;border:2px solid var(--maroon);border-radius:var(--radius);background:var(--maroon);color:#fff;}
+.button:hover{background:var(--maroon-deep);color:#fff;}
+.button.second{background:var(--white);color:var(--maroon);}
+.button.second:hover{background:#fbf3f5;}
 .shot{margin:1.4em 0;}
-.shot img{display:block;width:100%;height:auto;aspect-ratio:1280/690;object-fit:cover;object-position:top;
-  border:1px solid rgba(0,0,0,0.15);border-radius:8px;}
-.shot figcaption{font-size:0.9rem;opacity:0.75;margin-top:0.4em;}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1280/690;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:var(--radius);}
+.shot figcaption{font-size:0.9rem;line-height:1.45;color:var(--muted);margin-top:8px;}
+.home section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 40px;padding:36px 0;border-bottom:1px solid var(--line);}
+.home section:last-child{border-bottom:0;}
+.home section>div{max-width:70ch;}
+.home section>div>:first-child{margin-top:0;}
+.home section>div>:last-child{margin-bottom:0;}
+.howto{padding-left:1.3em;}
+.howto li{margin-bottom:0.45em;}
+.howto li::marker{color:var(--maroon);font-weight:600;}
+.schedules{background:#fbf3f5;border-top:1px solid var(--grid);padding:16px 0 48px;}
+.schedules section{padding-top:32px;scroll-margin-top:0;}
+.schedules section>p{margin:6px 0 0;color:var(--muted);}
+.weekcards{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;}
+.weekcards a{display:flex;flex-direction:column;height:100%;background:var(--white);border:1px solid #dfc3cc;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--ink);}
+.weekcards a:hover{border-color:var(--maroon);box-shadow:0 0 0 1px var(--maroon);}
+.weekcards .art{border-bottom:1px solid #dfc3cc;}
+.weekcards h3{padding:14px 18px 0;font-size:1.15rem;}
+.weekcards h3 span{display:block;font-size:0.95rem;color:var(--maroon);margin-bottom:2px;}
+.weekcards p{margin:6px 18px 0;}
+.weekcards .progress{margin-top:auto;padding-top:12px;}
+.weekcards a>:last-child{margin-bottom:18px;}
+.topics{font-size:0.95rem;line-height:1.45;color:var(--muted);}
+.progress{color:var(--muted);font-size:0.88rem;font-variant-numeric:tabular-nums;}
+.progress::after{content:"";display:block;height:5px;margin-top:5px;border-radius:3px;
+  background:linear-gradient(var(--orange),var(--orange)) 0 0/calc(var(--done,0)*100%) 100% no-repeat #e4e1df;}
+#reset-progress{font:inherit;font-size:0.95rem;padding:8px 16px;margin-top:16px;border:1px solid #a9a6a4;border-radius:var(--radius);background:var(--white);color:var(--ink);cursor:pointer;}
+#reset-progress:hover{border-color:var(--maroon);color:var(--maroon);}
 
-h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-0.01em;}
-h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:1.35rem;margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:0.3em;}
-h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+/* Week pages */
+.weekhead{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center;padding-top:32px;padding-bottom:32px;}
+.weekhead .card{padding:22px 26px;}
+.weekhead .art{border:2px solid var(--maroon);}
+.formats{display:inline-flex;margin:0 0 14px;border:1px solid var(--maroon);border-radius:var(--radius);overflow:hidden;font-size:0.9rem;font-weight:600;}
+.formats a,.formats span{padding:6px 16px;text-decoration:none;}
+.formats a:hover{background:#fbf5f7;}
+.formats a:focus-visible{outline-offset:-3px;}
+.formats .on{background:var(--maroon);color:#fff;}
+.blurb{max-width:75ch;margin:12px 0 0;}
+.callout{background:#fdf1e7;border:1px solid #f0c39d;border-radius:var(--radius);padding:12px 16px;margin:20px 0 0;}
+.weekbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;margin-top:32px;}
+.weekbody aside{order:2;background:#fbf3f5;border-radius:var(--radius);padding:22px 24px;}
+aside .progress{margin:0 0 22px;font-size:0.95rem;}
+.objectives h2{font-size:1.1rem;}
+.objectives p{margin:8px 0;color:var(--muted);font-size:0.95rem;}
+.objectives ul{margin:0;padding-left:1.1em;font-size:0.95rem;line-height:1.5;}
+.objectives li{margin-bottom:0.5em;}
+.objectives li::marker{color:var(--maroon);}
+.days{display:flex;flex-direction:column;gap:24px;}
+.day{border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;}
+.day header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px;}
+.day h3{font-size:1.18rem;}
+.dayname{display:block;color:var(--maroon);}
+.day h3 .topic{display:block;margin-top:4px;font-size:1rem;font-weight:400;line-height:1.4;color:var(--ink);}
+.dur{margin:0;color:var(--muted);font-size:0.9rem;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.day .note{color:var(--muted);margin:0 0 8px;}
+.day ul{list-style:none;margin:0;padding:0;}
+.videos li{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-top:1px solid #ebe9e7;}
+.videos li input{width:1.1rem;height:1.1rem;margin:0.24em 0 0;flex:none;accent-color:var(--maroon);cursor:pointer;}
+.videos li a{flex:1;min-width:0;text-decoration:none;}
+.videos li a:hover{text-decoration:underline;}
+.kind{flex:none;color:var(--muted);font-size:0.88rem;line-height:1.82;font-variant-numeric:tabular-nums;}
+.reading .kind{color:var(--rust);}
+.videos li.done a{color:var(--muted);text-decoration:line-through;}
+.videos li a.search::after{content:" (search)";font-size:0.8em;color:var(--muted);}
+.filegroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 24px;}
+.files h4{margin:0 0 4px;font-size:0.95rem;}
+.files li{padding:3px 0;overflow-wrap:anywhere;}
+.homework{background:#fbf3f5;}
+.solutions{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;}
+.solutions summary{cursor:pointer;color:var(--maroon);font-weight:600;padding:4px 0;}
+.solutions .filegroups{margin-top:10px;}
+.weeknav{display:flex;justify-content:space-between;gap:12px;margin:40px 0 56px;}
+.prevnext{padding:10px 18px;border:1px solid var(--maroon);border-radius:var(--radius);text-decoration:none;font-weight:600;}
+.prevnext:hover{background:var(--maroon);color:#fff;}
 
-.howto{padding-left:1.2em;}
-.howto li{margin-bottom:0.4em;}
+.site-footer{background:var(--maroon);color:#f3e4e9;font-size:0.9rem;padding:28px 0;}
+.site-footer p{margin:0;max-width:80ch;}
+.site-footer a{color:#fff;}
 
-.weekgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:1em;}
-.weekcard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s, transform .15s;}
-.weekcard:hover{border-color:var(--accent);transform:translateY(-1px);}
-.weekcard h3{margin:0;font-size:1.1rem;color:var(--accent-ink);}
-
-.navlabel{color:var(--muted);padding:4px 0;}
-nav a{min-width:1.4em;text-align:center;}
-.formats{text-align:center;margin:10px 0 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.9rem;color:var(--muted);}
-.formats a,.formats span{display:inline-block;margin-left:8px;padding:2px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;}
-.formats .on{background:var(--accent);border-color:var(--accent);color:#fff;}
-.weeknav{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;flex-wrap:wrap;}
-.weeknav h1{margin:0;font-size:1.6rem;flex:1;text-align:center;}
-.weeknav.bottom{margin-top:2.5em;padding-top:1em;border-top:1px solid var(--line);}
-.prevnext{text-decoration:none;font-weight:600;white-space:nowrap;}
-
-.blurb{margin-top:1.2em;}
-.callout{background:#fbeeea;border:1px solid #e7c6bc;color:var(--accent-ink);border-radius:var(--radius);padding:10px 14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.95rem;}
-
-.days{margin-top:1.5em;display:flex;flex-direction:column;gap:18px;}
-.day{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;}
-.day h3{margin:0 0 10px;font-size:1.1rem;color:var(--accent-ink);}
-.day .solutions{margin-top:14px;border-top:1px solid #e5e5e5;padding-top:10px;}
-.day .solutions summary{cursor:pointer;color:var(--accent-ink);font-weight:600;padding:6px 0;}
-.day .note{font-style:italic;color:var(--muted);margin:0.2em 0;}
-.day .col{margin-top:10px;}
-.day .col h4{margin:0 0 6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);}
-.day .col h4 .dur{text-transform:none;letter-spacing:normal;font-weight:400;}
-.day ul{margin:0;padding-left:0;}
-.day li.reading a{color:var(--ink);}
-.day.homework .note{margin:0;}
-.day h3 .topic{font-weight:400;color:var(--muted);font-size:0.95rem;}
-.objectives{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 20px;margin-top:1.2em;}
-.objectives h2{margin:0;border:0;padding:0;font-size:1.1rem;color:var(--accent-ink);}
-.objectives p{margin:6px 0;}
-.objectives ul{margin:0;padding-left:1.2em;}
-.day li{display:flex;align-items:flex-start;gap:8px;}
-.day li input{margin:6px 0 0;width:1rem;height:1rem;flex:none;accent-color:var(--accent);cursor:pointer;}
-.day li.done a,.day li.done span{opacity:0.55;text-decoration:line-through;}
-.progress{margin:6px 0 0;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.9rem;}
-.videos{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px;}
-.videos li a{text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.96rem;}
-.videos li a.search{color:var(--focus);}
-.videos li a.search::after{content:" (search)";font-size:0.78em;color:var(--muted);}
-
-.site-footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.85rem;}
-
-@media (max-width:600px){
-  .day li{gap:12px;padding:9px 0;}
-  .day li input{width:1.5rem;height:1.5rem;margin:1px 0 0;}
+@container (max-width:860px){
+  .hero .wrap,.home section,.weekbody{grid-template-columns:minmax(0,1fr);}
+  .weekhead{grid-template-columns:minmax(0,1fr) 220px;}
+  .home section{padding:28px 0;}
+  .weekbody{gap:24px;}
+  .weekbody aside{order:0;}
 }
+@container (max-width:640px){
+  .weekhead{grid-template-columns:minmax(0,1fr);gap:18px;}
+}
+@media (max-width:900px){
+  .sidebar,.nav-closed .sidebar{display:none;position:fixed;left:0;bottom:0;z-index:2;width:min(320px,86vw);height:auto;}
+  .nav-open .sidebar{display:block;box-shadow:0 0 0 100vmax rgba(35,20,26,.5);}
+  .sidebar a,.sidebar summary{padding-top:11px;padding-bottom:11px;}
+}
+@media (max-width:600px){
+  .wrap{padding-left:18px;padding-right:18px;}
+  h1{font-size:1.95rem;}
+  .site-header{padding:0 18px;gap:12px;}
+  .card,.weekhead .card{padding:20px 18px;}
+  .day{padding:18px 16px;}
+  .day header{flex-direction:column;align-items:flex-start;gap:4px;}
+  .videos li{padding:12px 0;}
+  .videos li input{width:1.5rem;height:1.5rem;margin:1px 0 0;}
+  .files li{padding:7px 0;}
+}
+@media (max-width:350px){.brand{font-size:1rem;}#nav-toggle{padding:0 10px;}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 """
 
 PROGRESS_JS = """(function () {
@@ -1240,6 +1483,7 @@ PROGRESS_JS = """(function () {
   function count(el, ids, done) {
     var n = ids.filter(function (id) { return done.indexOf(id) !== -1; }).length;
     el.textContent = n + " of " + ids.length + " completed";
+    el.style.setProperty("--done", ids.length ? n / ids.length : 0);
   }
   function render() {
     var done = load();
@@ -1263,6 +1507,30 @@ PROGRESS_JS = """(function () {
   if (reset) reset.addEventListener("click", function () {
     if (confirm("Clear all your checkmarks?")) { save([]); render(); }
   });
+  // Contents sidebar: open by default on wide screens (choice remembered), a drawer on small ones
+  var root = document.documentElement, toggle = document.getElementById("nav-toggle"), side = document.getElementById("sidebar");
+  var small = window.matchMedia("(max-width:900px)");
+  function isOpen() { return small.matches ? root.classList.contains("nav-open") : !root.classList.contains("nav-closed"); }
+  function sync() { toggle.setAttribute("aria-expanded", String(isOpen())); }
+  function setOpen(open) {
+    if (small.matches) root.classList.toggle("nav-open", open);
+    else {
+      root.classList.toggle("nav-closed", !open);
+      try { localStorage.setItem("nm-sidebar", open ? "open" : "closed"); } catch (e) {}
+    }
+    sync();
+  }
+  toggle.addEventListener("click", function () { setOpen(!isOpen()); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && small.matches && isOpen()) { setOpen(false); toggle.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (small.matches && isOpen() && !side.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
+  small.addEventListener("change", function () { root.classList.remove("nav-open"); sync(); });
+  var here = side.querySelector(".active");
+  if (here && here.offsetTop > side.clientHeight - 60) side.scrollTop = here.offsetTop - side.clientHeight / 2;
+  sync();
   window.addEventListener("pageshow", render);
   window.addEventListener("storage", render);
   render();

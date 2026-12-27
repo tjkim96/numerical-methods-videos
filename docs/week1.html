@@ -5,35 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 1 (6-week) · Numerical Methods</title>
 <meta name="description" content="Week 1 reading and lecture schedule for Numerical Methods, 6-week format.">
-<link rel="stylesheet" href="assets/style.css?v=29034f6c">
-<link rel="icon" href="data:,">
-<script src="assets/progress.js?v=aef7ea78" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css?v=0725a615">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23861f41'/%3E%3Cpath d='M5 23C12 23 13 9 27 9' fill='none' stroke='%23e5751f' stroke-width='3'/%3E%3Cg fill='white'%3E%3Ccircle cx='6' cy='23' r='2.6'/%3E%3Ccircle cx='15.500' cy='16' r='2.6'/%3E%3Ccircle cx='26' cy='9' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#861f41">
+<script>try{if(localStorage.getItem("nm-sidebar")==="closed")document.documentElement.classList.add("nav-closed")}catch(e){}</script>
+<script src="assets/progress.js?v=8c1419dd" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
-    <nav>
-      <a href="index.html" class="">Home</a>
-      <span class="navlabel">Week</span>
-      <a href="week1.html" class="active">1</a>
-      <a href="week2.html" class="">2</a>
-      <a href="week3.html" class="">3</a>
-      <a href="week4.html" class="">4</a>
-      <a href="week5.html" class="">5</a>
-      <a href="week6.html" class="">6</a>
-      <a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube ↗</a>
-    </nav>
-  </div>
+  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg>Contents</button>
+  <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
 </header>
-<main class="wrap">
+<div class="frame">
+<nav class="sidebar" id="sidebar" aria-label="Course contents">
+<a href="index.html">Course overview</a>
+<details open><summary>6-week schedule</summary>
+<ol>
+<li><a href="week1.html" class="active" aria-current="page"><b>1</b> MATLAB basics</a></li>
+<li><a href="week2.html"><b>2</b> Functions and modeling</a></li>
+<li><a href="week3.html"><b>3</b> Linear systems and curve fitting</a></li>
+<li><a href="week4.html"><b>4</b> Root finding</a></li>
+<li><a href="week5.html"><b>5</b> Differentiation and integration</a></li>
+<li><a href="week6.html"><b>6</b> Differential equations</a></li>
+</ol></details>
+<details><summary>15-week schedule</summary>
+<ol>
+<li><a href="sem-week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="sem-week2.html"><b>2</b> Flow control</a></li>
+<li><a href="sem-week3.html"><b>3</b> Functions</a></li>
+<li><a href="sem-week4.html"><b>4</b> Modeling and numerical errors</a></li>
+<li><a href="sem-week5.html"><b>5</b> Linear systems</a></li>
+<li><a href="sem-week6.html"><b>6</b> Matrix inverse and norms</a></li>
+<li><a href="sem-week7.html"><b>7</b> Curve fitting</a></li>
+<li><a href="sem-week8.html"><b>8</b> Midterm Exam 1</a></li>
+<li><a href="sem-week9.html"><b>9</b> Root finding</a></li>
+<li><a href="sem-week10.html"><b>10</b> Newton-Raphson method</a></li>
+<li><a href="sem-week11.html"><b>11</b> Numerical differentiation</a></li>
+<li><a href="sem-week12.html"><b>12</b> Numerical integration</a></li>
+<li><a href="sem-week13.html"><b>13</b> Solving ODEs</a></li>
+<li><a href="sem-week14.html"><b>14</b> Engineering ODEs</a></li>
+<li><a href="sem-week15.html"><b>15</b> Midterm Exam 2</a></li>
+</ol></details>
+<a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube channel</a>
+</nav>
+<div class="content">
+<main id="main">
 
-<div class="weeknav"><span></span><h1>Week 1</h1><a href="week2.html" class="prevnext">Week 2 →</a></div>
-<p class="formats">Format: <span class="on">6-week</span><a href="sem-week1.html">15-week</a></p>
+<div class="paper-band">
+<div class="wrap weekhead">
+<div class="card">
+<p class="formats" aria-label="Schedule format"><span class="on">6-week</span><a href="sem-week1.html">15-week</a></p>
+<h1>Week 1: MATLAB basics</h1>
 <p class="blurb">Welcome to the course, which begins by building the MATLAB foundation that everything else rests on. This week you set up the environment, work with vectors and plots, and control the flow of a program with logic and loops. Next week you will package those skills into functions and start applying them to engineering models, so the habits you build now will be used in every week that follows.</p>
+</div>
+<svg class="art" viewBox="0 0 320 160" aria-hidden="true"><rect class="of" x="69" y="20" width="41" height="36" rx="3"/><rect class="mf" x="116" y="20" width="41" height="36" rx="3"/><rect class="mf" x="163" y="20" width="41" height="36" rx="3"/><rect class="mf" x="210" y="20" width="41" height="36" rx="3"/><rect class="mf" x="69" y="62" width="41" height="36" rx="3"/><rect class="of" x="116" y="62" width="41" height="36" rx="3"/><rect class="mf" x="163" y="62" width="41" height="36" rx="3"/><rect class="mf" x="210" y="62" width="41" height="36" rx="3"/><rect class="mf" x="69" y="104" width="41" height="36" rx="3"/><rect class="mf" x="116" y="104" width="41" height="36" rx="3"/><rect class="of" x="163" y="104" width="41" height="36" rx="3"/><rect class="mf" x="210" y="104" width="41" height="36" rx="3"/></svg>
+</div>
+</div>
+<div class="wrap">
 
+<div class="weekbody">
+<aside>
+<p class="progress" data-page-progress></p>
 <section class="objectives">
-<h2>🎯 Learning Objectives</h2>
+<h2>Learning Objectives</h2>
 <p>By the end of this week, you should be able to:</p>
 <ul>
 <li>Set up the MATLAB environment, write a script file, and publish it</li>
@@ -44,77 +82,68 @@
 <li>Repeat calculations with for and while loops, and choose the right one for a problem</li>
 </ul>
 </section>
-<p class="progress" data-page-progress></p>
+</aside>
 <div class="days">
 <article class="day">
-<h3>Monday <span class="topic">· Course introduction</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 35:08)</span></h4>
+<header><h3><span class="dayname">Monday</span> <span class="topic">Course introduction</span></h3><p class="dur">35:08 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:xTyHBlfpBPI" aria-label="Completed: Tips for Success"><a href="https://www.youtube.com/watch?v=xTyHBlfpBPI" target="_blank" rel="noopener">▶ Tips for Success</a></li>
-<li><input type="checkbox" data-id="v:2wmRbFlLDec" aria-label="Completed: What is ME 2004?"><a href="https://www.youtube.com/watch?v=2wmRbFlLDec" target="_blank" rel="noopener">▶ What is ME 2004?</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Crimes Against Matrices (PDF)" aria-label="Completed: Crimes Against Matrices (PDF)"><a href="readings/crimes-against-matrices.pdf" target="_blank" rel="noopener">📖 Crimes Against Matrices (PDF)</a></li>
-<li><input type="checkbox" data-id="v:OwTsm3aCQMY" aria-label="Completed: Matrix Terminology Review"><a href="https://www.youtube.com/watch?v=OwTsm3aCQMY" target="_blank" rel="noopener">▶ Matrix Terminology Review</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Ch 2–3: The Basics, Algorithms I (pp. 9–38)" aria-label="Completed: Zero to MATLAB, Ch 2–3: The Basics, Algorithms I (pp. 9–38)"><a href="readings/zero-to-matlab.pdf#page=9" target="_blank" rel="noopener">📖 Zero to MATLAB, Ch 2–3: The Basics, Algorithms I (pp. 9–38)</a></li>
-<li><input type="checkbox" data-id="v:qx6NQAIx7-Y" aria-label="Completed: MATLAB Environment, Script Files, and Publishing"><a href="https://www.youtube.com/watch?v=qx6NQAIx7-Y" target="_blank" rel="noopener">▶ MATLAB Environment, Script Files, and Publishing</a></li>
+<li><input type="checkbox" data-id="v:xTyHBlfpBPI" aria-label="Completed: Tips for Success"><a href="https://www.youtube.com/watch?v=xTyHBlfpBPI" target="_blank" rel="noopener">Tips for Success</a><span class="kind">Video 12:15</span></li>
+<li><input type="checkbox" data-id="v:2wmRbFlLDec" aria-label="Completed: What is ME 2004?"><a href="https://www.youtube.com/watch?v=2wmRbFlLDec" target="_blank" rel="noopener">What is ME 2004?</a><span class="kind">Video 9:20</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Crimes Against Matrices (PDF)" aria-label="Completed: Crimes Against Matrices (PDF)"><a href="readings/crimes-against-matrices.pdf" target="_blank" rel="noopener">Crimes Against Matrices (PDF)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:OwTsm3aCQMY" aria-label="Completed: Matrix Terminology Review"><a href="https://www.youtube.com/watch?v=OwTsm3aCQMY" target="_blank" rel="noopener">Matrix Terminology Review</a><span class="kind">Video 7:11</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Ch 2–3: The Basics, Algorithms I (pp. 9–38)" aria-label="Completed: Zero to MATLAB, Ch 2–3: The Basics, Algorithms I (pp. 9–38)"><a href="readings/zero-to-matlab.pdf#page=9" target="_blank" rel="noopener">Zero to MATLAB, Ch 2–3: The Basics, Algorithms I (pp. 9–38)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:qx6NQAIx7-Y" aria-label="Completed: MATLAB Environment, Script Files, and Publishing"><a href="https://www.youtube.com/watch?v=qx6NQAIx7-Y" target="_blank" rel="noopener">MATLAB Environment, Script Files, and Publishing</a><span class="kind">Video 6:22</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Tuesday <span class="topic">· MATLAB basics</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 24:40)</span></h4>
+<header><h3><span class="dayname">Tuesday</span> <span class="topic">MATLAB basics</span></h3><p class="dur">24:40 of video</p></header>
 <ul class="videos">
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 4.2–4.5: Arrays, Indexing, and the Colon Operator (pp. 40–45)" aria-label="Completed: Zero to MATLAB, Sec 4.2–4.5: Arrays, Indexing, and the Colon Operator (pp. 40–45)"><a href="readings/zero-to-matlab.pdf#page=40" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 4.2–4.5: Arrays, Indexing, and the Colon Operator (pp. 40–45)</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75–76)" aria-label="Completed: Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75–76)"><a href="readings/zero-to-matlab.pdf#page=75" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75–76)</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 10.1–10.4: Array Operations (pp. 109–111)" aria-label="Completed: Zero to MATLAB, Sec 10.1–10.4: Array Operations (pp. 109–111)"><a href="readings/zero-to-matlab.pdf#page=109" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 10.1–10.4: Array Operations (pp. 109–111)</a></li>
-<li><input type="checkbox" data-id="v:mw-zAnGnEsM" aria-label="Completed: MATLAB Basics"><a href="https://www.youtube.com/watch?v=mw-zAnGnEsM" target="_blank" rel="noopener">▶ MATLAB Basics</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 7.1–7.2: Strings and fprintf (pp. 85–91)" aria-label="Completed: Zero to MATLAB, Sec 7.1–7.2: Strings and fprintf (pp. 85–91)"><a href="readings/zero-to-matlab.pdf#page=85" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 7.1–7.2: Strings and fprintf (pp. 85–91)</a></li>
-<li><input type="checkbox" data-id="v:P0X3iDqHYRw" aria-label="Completed: The fprintf() Command"><a href="https://www.youtube.com/watch?v=P0X3iDqHYRw" target="_blank" rel="noopener">▶ The fprintf() Command</a></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 4.2–4.5: Arrays, Indexing, and the Colon Operator (pp. 40–45)" aria-label="Completed: Zero to MATLAB, Sec 4.2–4.5: Arrays, Indexing, and the Colon Operator (pp. 40–45)"><a href="readings/zero-to-matlab.pdf#page=40" target="_blank" rel="noopener">Zero to MATLAB, Sec 4.2–4.5: Arrays, Indexing, and the Colon Operator (pp. 40–45)</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75–76)" aria-label="Completed: Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75–76)"><a href="readings/zero-to-matlab.pdf#page=75" target="_blank" rel="noopener">Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75–76)</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 10.1–10.4: Array Operations (pp. 109–111)" aria-label="Completed: Zero to MATLAB, Sec 10.1–10.4: Array Operations (pp. 109–111)"><a href="readings/zero-to-matlab.pdf#page=109" target="_blank" rel="noopener">Zero to MATLAB, Sec 10.1–10.4: Array Operations (pp. 109–111)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:mw-zAnGnEsM" aria-label="Completed: MATLAB Basics"><a href="https://www.youtube.com/watch?v=mw-zAnGnEsM" target="_blank" rel="noopener">MATLAB Basics</a><span class="kind">Video 10:43</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 7.1–7.2: Strings and fprintf (pp. 85–91)" aria-label="Completed: Zero to MATLAB, Sec 7.1–7.2: Strings and fprintf (pp. 85–91)"><a href="readings/zero-to-matlab.pdf#page=85" target="_blank" rel="noopener">Zero to MATLAB, Sec 7.1–7.2: Strings and fprintf (pp. 85–91)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:P0X3iDqHYRw" aria-label="Completed: The fprintf() Command"><a href="https://www.youtube.com/watch?v=P0X3iDqHYRw" target="_blank" rel="noopener">The fprintf() Command</a><span class="kind">Video 13:57</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Wednesday <span class="topic">· MATLAB basics (continued)</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 37:52)</span></h4>
+<header><h3><span class="dayname">Wednesday</span> <span class="topic">MATLAB basics (continued)</span></h3><p class="dur">37:52 of video</p></header>
 <ul class="videos">
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54–56)" aria-label="Completed: Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54–56)"><a href="readings/zero-to-matlab.pdf#page=54" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54–56)</a></li>
-<li><input type="checkbox" data-id="v:1bgfMs_44NE" aria-label="Completed: Plotting"><a href="https://www.youtube.com/watch?v=1bgfMs_44NE" target="_blank" rel="noopener">▶ Plotting</a></li>
-<li><input type="checkbox" data-id="v:mWJWb-uBwaU" aria-label="Completed: Bell Curve"><a href="https://www.youtube.com/watch?v=mWJWb-uBwaU" target="_blank" rel="noopener">▶ Bell Curve</a></li>
-<li><input type="checkbox" data-id="v:1RgVqHmqwZo" aria-label="Completed: Hookian Springs"><a href="https://www.youtube.com/watch?v=1RgVqHmqwZo" target="_blank" rel="noopener">▶ Hookian Springs</a></li>
-<li><input type="checkbox" data-id="v:X4wmyrQUi-8" aria-label="Completed: RLC Circuit"><a href="https://www.youtube.com/watch?v=X4wmyrQUi-8" target="_blank" rel="noopener">▶ RLC Circuit</a></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54–56)" aria-label="Completed: Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54–56)"><a href="readings/zero-to-matlab.pdf#page=54" target="_blank" rel="noopener">Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54–56)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:1bgfMs_44NE" aria-label="Completed: Plotting"><a href="https://www.youtube.com/watch?v=1bgfMs_44NE" target="_blank" rel="noopener">Plotting</a><span class="kind">Video 15:09</span></li>
+<li><input type="checkbox" data-id="v:mWJWb-uBwaU" aria-label="Completed: Bell Curve"><a href="https://www.youtube.com/watch?v=mWJWb-uBwaU" target="_blank" rel="noopener">Bell Curve</a><span class="kind">Video 8:39</span></li>
+<li><input type="checkbox" data-id="v:1RgVqHmqwZo" aria-label="Completed: Hookian Springs"><a href="https://www.youtube.com/watch?v=1RgVqHmqwZo" target="_blank" rel="noopener">Hookian Springs</a><span class="kind">Video 6:27</span></li>
+<li><input type="checkbox" data-id="v:X4wmyrQUi-8" aria-label="Completed: RLC Circuit"><a href="https://www.youtube.com/watch?v=X4wmyrQUi-8" target="_blank" rel="noopener">RLC Circuit</a><span class="kind">Video 7:37</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Thursday <span class="topic">· MATLAB basics (continued); Flow control</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 36:39)</span></h4>
+<header><h3><span class="dayname">Thursday</span> <span class="topic">MATLAB basics (continued); Flow control</span></h3><p class="dur">36:39 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:Q2Qkd1mnGAc" aria-label="Completed: Manning&#x27;s Equation"><a href="https://www.youtube.com/watch?v=Q2Qkd1mnGAc" target="_blank" rel="noopener">▶ Manning&#x27;s Equation</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Ch 5: Logical Operations (pp. 61–73)" aria-label="Completed: Zero to MATLAB, Ch 5: Logical Operations (pp. 61–73)"><a href="readings/zero-to-matlab.pdf#page=61" target="_blank" rel="noopener">📖 Zero to MATLAB, Ch 5: Logical Operations (pp. 61–73)</a></li>
-<li><input type="checkbox" data-id="v:_RPRt4Dxlm8" aria-label="Completed: Relational Operators (1/2)"><a href="https://www.youtube.com/watch?v=_RPRt4Dxlm8" target="_blank" rel="noopener">▶ Relational Operators (1/2)</a></li>
-<li><input type="checkbox" data-id="v:Z_kzlvlARck" aria-label="Completed: Relational Operators (2/2)"><a href="https://www.youtube.com/watch?v=Z_kzlvlARck" target="_blank" rel="noopener">▶ Relational Operators (2/2)</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111–112)" aria-label="Completed: Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111–112)"><a href="readings/zero-to-matlab.pdf#page=111" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111–112)</a></li>
-<li><input type="checkbox" data-id="v:lLunlQi5QA8" aria-label="Completed: Logical Operators (1/2)"><a href="https://www.youtube.com/watch?v=lLunlQi5QA8" target="_blank" rel="noopener">▶ Logical Operators (1/2)</a></li>
-<li><input type="checkbox" data-id="v:2IUnjWjjw1o" aria-label="Completed: Logical Operators (2/2)"><a href="https://www.youtube.com/watch?v=2IUnjWjjw1o" target="_blank" rel="noopener">▶ Logical Operators (2/2)</a></li>
-<li><input type="checkbox" data-id="v:nhtbycofPCc" aria-label="Completed: If Statements"><a href="https://www.youtube.com/watch?v=nhtbycofPCc" target="_blank" rel="noopener">▶ If Statements</a></li>
+<li><input type="checkbox" data-id="v:Q2Qkd1mnGAc" aria-label="Completed: Manning&#x27;s Equation"><a href="https://www.youtube.com/watch?v=Q2Qkd1mnGAc" target="_blank" rel="noopener">Manning&#x27;s Equation</a><span class="kind">Video 9:13</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Ch 5: Logical Operations (pp. 61–73)" aria-label="Completed: Zero to MATLAB, Ch 5: Logical Operations (pp. 61–73)"><a href="readings/zero-to-matlab.pdf#page=61" target="_blank" rel="noopener">Zero to MATLAB, Ch 5: Logical Operations (pp. 61–73)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:_RPRt4Dxlm8" aria-label="Completed: Relational Operators (1/2)"><a href="https://www.youtube.com/watch?v=_RPRt4Dxlm8" target="_blank" rel="noopener">Relational Operators (1/2)</a><span class="kind">Video 4:27</span></li>
+<li><input type="checkbox" data-id="v:Z_kzlvlARck" aria-label="Completed: Relational Operators (2/2)"><a href="https://www.youtube.com/watch?v=Z_kzlvlARck" target="_blank" rel="noopener">Relational Operators (2/2)</a><span class="kind">Video 5:03</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111–112)" aria-label="Completed: Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111–112)"><a href="readings/zero-to-matlab.pdf#page=111" target="_blank" rel="noopener">Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111–112)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:lLunlQi5QA8" aria-label="Completed: Logical Operators (1/2)"><a href="https://www.youtube.com/watch?v=lLunlQi5QA8" target="_blank" rel="noopener">Logical Operators (1/2)</a><span class="kind">Video 3:57</span></li>
+<li><input type="checkbox" data-id="v:2IUnjWjjw1o" aria-label="Completed: Logical Operators (2/2)"><a href="https://www.youtube.com/watch?v=2IUnjWjjw1o" target="_blank" rel="noopener">Logical Operators (2/2)</a><span class="kind">Video 4:32</span></li>
+<li><input type="checkbox" data-id="v:nhtbycofPCc" aria-label="Completed: If Statements"><a href="https://www.youtube.com/watch?v=nhtbycofPCc" target="_blank" rel="noopener">If Statements</a><span class="kind">Video 9:27</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Friday <span class="topic">· Flow control (continued)</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 35:41)</span></h4>
+<header><h3><span class="dayname">Friday</span> <span class="topic">Flow control (continued)</span></h3><p class="dur">35:41 of video</p></header>
 <ul class="videos">
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 4.1 and 4.6–4.10: for Loops (pp. 39–40 and 45–54)" aria-label="Completed: Zero to MATLAB, Sec 4.1 and 4.6–4.10: for Loops (pp. 39–40 and 45–54)"><a href="readings/zero-to-matlab.pdf#page=39" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 4.1 and 4.6–4.10: for Loops (pp. 39–40 and 45–54)</a></li>
-<li class="reading"><input type="checkbox" data-id="r:while loop, MATLAB documentation" aria-label="Completed: while loop, MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/ref/while.html" target="_blank" rel="noopener">📖 while loop, MATLAB documentation</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 6.2–6.5: Nested Loops (pp. 76–84)" aria-label="Completed: Zero to MATLAB, Sec 6.2–6.5: Nested Loops (pp. 76–84)"><a href="readings/zero-to-matlab.pdf#page=76" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 6.2–6.5: Nested Loops (pp. 76–84)</a></li>
-<li><input type="checkbox" data-id="v:B4xDHuwgyvs" aria-label="Completed: Repetition Structures (1/3)"><a href="https://www.youtube.com/watch?v=B4xDHuwgyvs" target="_blank" rel="noopener">▶ Repetition Structures (1/3)</a></li>
-<li><input type="checkbox" data-id="v:1Nbu6rU4VEQ" aria-label="Completed: Repetition Structures (2/3)"><a href="https://www.youtube.com/watch?v=1Nbu6rU4VEQ" target="_blank" rel="noopener">▶ Repetition Structures (2/3)</a></li>
-<li><input type="checkbox" data-id="v:YUBkeC8fchw" aria-label="Completed: Repetition Structures (3/3)"><a href="https://www.youtube.com/watch?v=YUBkeC8fchw" target="_blank" rel="noopener">▶ Repetition Structures (3/3)</a></li>
-<li><input type="checkbox" data-id="v:WHYLlmw4wO8" aria-label="Completed: MATLAB Grader Overview"><a href="https://www.youtube.com/watch?v=WHYLlmw4wO8" target="_blank" rel="noopener">▶ MATLAB Grader Overview</a></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 4.1 and 4.6–4.10: for Loops (pp. 39–40 and 45–54)" aria-label="Completed: Zero to MATLAB, Sec 4.1 and 4.6–4.10: for Loops (pp. 39–40 and 45–54)"><a href="readings/zero-to-matlab.pdf#page=39" target="_blank" rel="noopener">Zero to MATLAB, Sec 4.1 and 4.6–4.10: for Loops (pp. 39–40 and 45–54)</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:while loop, MATLAB documentation" aria-label="Completed: while loop, MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/ref/while.html" target="_blank" rel="noopener">while loop, MATLAB documentation</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 6.2–6.5: Nested Loops (pp. 76–84)" aria-label="Completed: Zero to MATLAB, Sec 6.2–6.5: Nested Loops (pp. 76–84)"><a href="readings/zero-to-matlab.pdf#page=76" target="_blank" rel="noopener">Zero to MATLAB, Sec 6.2–6.5: Nested Loops (pp. 76–84)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:B4xDHuwgyvs" aria-label="Completed: Repetition Structures (1/3)"><a href="https://www.youtube.com/watch?v=B4xDHuwgyvs" target="_blank" rel="noopener">Repetition Structures (1/3)</a><span class="kind">Video 8:55</span></li>
+<li><input type="checkbox" data-id="v:1Nbu6rU4VEQ" aria-label="Completed: Repetition Structures (2/3)"><a href="https://www.youtube.com/watch?v=1Nbu6rU4VEQ" target="_blank" rel="noopener">Repetition Structures (2/3)</a><span class="kind">Video 12:16</span></li>
+<li><input type="checkbox" data-id="v:YUBkeC8fchw" aria-label="Completed: Repetition Structures (3/3)"><a href="https://www.youtube.com/watch?v=YUBkeC8fchw" target="_blank" rel="noopener">Repetition Structures (3/3)</a><span class="kind">Video 3:56</span></li>
+<li><input type="checkbox" data-id="v:WHYLlmw4wO8" aria-label="Completed: MATLAB Grader Overview"><a href="https://www.youtube.com/watch?v=WHYLlmw4wO8" target="_blank" rel="noopener">MATLAB Grader Overview</a><span class="kind">Video 10:34</span></li>
 </ul>
-</div>
 </article>
 <article class="day homework">
-<h3>📝 Week 1 Homework</h3>
+<header><h3><span class="dayname">Homework</span> <span class="topic">Week 1 assignment</span></h3></header>
+<div class="filegroups">
 <div class="col files"><h4>Assignment</h4><ul>
 <li><a href="homework/6-week-hw1.pdf" target="_blank" rel="noopener">Assignment sheet (PDF)</a></li>
 </ul></div>
@@ -126,7 +155,9 @@
 <li><a href="homework/BatteryDischarge_Template.m" download>BatteryDischarge_Template.m</a></li>
 <li><a href="homework/BatteryData.mat" download>BatteryData.mat</a></li>
 </ul></div>
+</div>
 <details class="solutions"><summary>Show solutions</summary>
+<div class="filegroups">
 <div class="col files"><h4>Homework solutions</h4><ul>
 <li><a href="homework/solutions/MatrixBasics_Solution.m" download>MatrixBasics_Solution.m</a></li>
 <li><a href="homework/solutions/DailyEnergy_Solution.m" download>DailyEnergy_Solution.m</a></li>
@@ -134,10 +165,13 @@
 <li><a href="homework/solutions/Nilakantha_Solution.m" download>Nilakantha_Solution.m</a></li>
 <li><a href="homework/solutions/BatteryDischarge_Solution.m" download>BatteryDischarge_Solution.m</a></li>
 </ul></div>
+</div>
 </details>
 </article>
 </div>
-<div class="weeknav bottom"><span></span><a href="week2.html" class="prevnext">Week 2 →</a></div>
+</div>
+<div class="weeknav"><span></span><a href="week2.html" class="prevnext">Week 2 →</a></div>
+</div>
 
 </main>
 <footer class="site-footer">
@@ -147,5 +181,7 @@
     <em>Engineering Analysis: Numerical Methods</em>, built so anyone can follow the lectures in order.</p>
   </div>
 </footer>
+</div>
+</div>
 </body>
 </html>

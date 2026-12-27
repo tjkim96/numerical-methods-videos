@@ -5,44 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 9 (15-week) · Numerical Methods</title>
 <meta name="description" content="Week 9 reading and lecture schedule for Numerical Methods, 15-week format.">
-<link rel="stylesheet" href="assets/style.css?v=29034f6c">
-<link rel="icon" href="data:,">
-<script src="assets/progress.js?v=aef7ea78" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css?v=0725a615">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23861f41'/%3E%3Cpath d='M5 23C12 23 13 9 27 9' fill='none' stroke='%23e5751f' stroke-width='3'/%3E%3Cg fill='white'%3E%3Ccircle cx='6' cy='23' r='2.6'/%3E%3Ccircle cx='15.500' cy='16' r='2.6'/%3E%3Ccircle cx='26' cy='9' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#861f41">
+<script>try{if(localStorage.getItem("nm-sidebar")==="closed")document.documentElement.classList.add("nav-closed")}catch(e){}</script>
+<script src="assets/progress.js?v=8c1419dd" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
-    <nav>
-      <a href="index.html" class="">Home</a>
-      <span class="navlabel">Week</span>
-      <a href="sem-week1.html" class="">1</a>
-      <a href="sem-week2.html" class="">2</a>
-      <a href="sem-week3.html" class="">3</a>
-      <a href="sem-week4.html" class="">4</a>
-      <a href="sem-week5.html" class="">5</a>
-      <a href="sem-week6.html" class="">6</a>
-      <a href="sem-week7.html" class="">7</a>
-      <a href="sem-week8.html" class="">8</a>
-      <a href="sem-week9.html" class="active">9</a>
-      <a href="sem-week10.html" class="">10</a>
-      <a href="sem-week11.html" class="">11</a>
-      <a href="sem-week12.html" class="">12</a>
-      <a href="sem-week13.html" class="">13</a>
-      <a href="sem-week14.html" class="">14</a>
-      <a href="sem-week15.html" class="">15</a>
-      <a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube ↗</a>
-    </nav>
-  </div>
+  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg>Contents</button>
+  <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
 </header>
-<main class="wrap">
+<div class="frame">
+<nav class="sidebar" id="sidebar" aria-label="Course contents">
+<a href="index.html">Course overview</a>
+<details><summary>6-week schedule</summary>
+<ol>
+<li><a href="week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="week2.html"><b>2</b> Functions and modeling</a></li>
+<li><a href="week3.html"><b>3</b> Linear systems and curve fitting</a></li>
+<li><a href="week4.html"><b>4</b> Root finding</a></li>
+<li><a href="week5.html"><b>5</b> Differentiation and integration</a></li>
+<li><a href="week6.html"><b>6</b> Differential equations</a></li>
+</ol></details>
+<details open><summary>15-week schedule</summary>
+<ol>
+<li><a href="sem-week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="sem-week2.html"><b>2</b> Flow control</a></li>
+<li><a href="sem-week3.html"><b>3</b> Functions</a></li>
+<li><a href="sem-week4.html"><b>4</b> Modeling and numerical errors</a></li>
+<li><a href="sem-week5.html"><b>5</b> Linear systems</a></li>
+<li><a href="sem-week6.html"><b>6</b> Matrix inverse and norms</a></li>
+<li><a href="sem-week7.html"><b>7</b> Curve fitting</a></li>
+<li><a href="sem-week8.html"><b>8</b> Midterm Exam 1</a></li>
+<li><a href="sem-week9.html" class="active" aria-current="page"><b>9</b> Root finding</a></li>
+<li><a href="sem-week10.html"><b>10</b> Newton-Raphson method</a></li>
+<li><a href="sem-week11.html"><b>11</b> Numerical differentiation</a></li>
+<li><a href="sem-week12.html"><b>12</b> Numerical integration</a></li>
+<li><a href="sem-week13.html"><b>13</b> Solving ODEs</a></li>
+<li><a href="sem-week14.html"><b>14</b> Engineering ODEs</a></li>
+<li><a href="sem-week15.html"><b>15</b> Midterm Exam 2</a></li>
+</ol></details>
+<a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube channel</a>
+</nav>
+<div class="content">
+<main id="main">
 
-<div class="weeknav"><a href="sem-week8.html" class="prevnext">← Week 8</a><h1>Week 9</h1><a href="sem-week10.html" class="prevnext">Week 10 →</a></div>
-<p class="formats">Format: <a href="week2.html">6-week</a><span class="on">15-week</span></p>
+<div class="paper-band">
+<div class="wrap weekhead">
+<div class="card">
+<p class="formats" aria-label="Schedule format"><a href="week2.html">6-week</a><span class="on">15-week</span></p>
+<h1>Week 9: Root finding</h1>
 <p class="blurb">The first half of the course ended with linear problems that could be solved directly. Many engineering equations are nonlinear, so this week introduces anonymous functions as a compact way to describe them, then finds their roots graphically and by bisection. Next week improves on bisection with faster methods.</p>
+</div>
+<svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 85H292M30 140V18"/><polyline class="m" points="30.0,122.0 36.0,122.0 42.0,121.8 48.0,121.6 54.0,121.2 60.0,120.8 66.0,120.2 72.0,119.6 78.0,118.8 84.0,118.0 90.0,117.0 96.0,116.0 102.0,114.8 108.0,113.6 114.0,112.2 120.0,110.8 126.0,109.3 132.0,107.6 138.0,105.9 144.0,104.0 150.0,102.1 156.0,100.1 162.0,97.9 168.0,95.7 174.0,93.3 180.0,90.9 186.0,88.4 192.0,85.7 198.0,83.0 204.0,80.2 210.0,77.2 216.0,74.2 222.0,71.0 228.0,67.8 234.0,64.5 240.0,61.0 246.0,57.5 252.0,53.9 258.0,50.2 264.0,46.3 270.0,42.4 276.0,38.4 282.0,34.2 288.0,30.0"/><path class="o" d="M80 104H280M80 98V110M280 98V110"/><path class="o" d="M180 120H280M180 114V126M280 114V126"/><path class="o" d="M180 136H230M180 130V142M230 130V142"/><circle class="dot" cx="193" cy="85" r="6"/></svg>
+</div>
+</div>
+<div class="wrap">
 
+<div class="weekbody">
+<aside>
+<p class="progress" data-page-progress></p>
 <section class="objectives">
-<h2>🎯 Learning Objectives</h2>
+<h2>Learning Objectives</h2>
 <p>By the end of this week, you should be able to:</p>
 <ul>
 <li>Define and use anonymous functions, and know when they are preferable to a function file</li>
@@ -50,56 +79,56 @@
 <li>Apply the bisection method by hand and in MATLAB, using absolute or relative tolerances</li>
 </ul>
 </section>
-<p class="progress" data-page-progress></p>
+</aside>
 <div class="days">
 <article class="day">
-<h3>Monday <span class="topic">· Anonymous functions</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 12:25)</span></h4>
+<header><h3><span class="dayname">Monday</span> <span class="topic">Anonymous functions</span></h3><p class="dur">12:25 of video</p></header>
 <ul class="videos">
-<li class="reading"><input type="checkbox" data-id="r:Anonymous functions, MATLAB documentation" aria-label="Completed: Anonymous functions, MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/matlab_prog/anonymous-functions.html" target="_blank" rel="noopener">📖 Anonymous functions, MATLAB documentation</a></li>
-<li><input type="checkbox" data-id="v:qHTfGIqK04k" aria-label="Completed: Anonymous Functions (1/2)"><a href="https://www.youtube.com/watch?v=qHTfGIqK04k" target="_blank" rel="noopener">▶ Anonymous Functions (1/2)</a></li>
-<li><input type="checkbox" data-id="v:KRb4Oetbkq4" aria-label="Completed: Anonymous Functions (2/2)"><a href="https://www.youtube.com/watch?v=KRb4Oetbkq4" target="_blank" rel="noopener">▶ Anonymous Functions (2/2)</a></li>
+<li class="reading"><input type="checkbox" data-id="r:Anonymous functions, MATLAB documentation" aria-label="Completed: Anonymous functions, MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/matlab_prog/anonymous-functions.html" target="_blank" rel="noopener">Anonymous functions, MATLAB documentation</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:qHTfGIqK04k" aria-label="Completed: Anonymous Functions (1/2)"><a href="https://www.youtube.com/watch?v=qHTfGIqK04k" target="_blank" rel="noopener">Anonymous Functions (1/2)</a><span class="kind">Video 6:47</span></li>
+<li><input type="checkbox" data-id="v:KRb4Oetbkq4" aria-label="Completed: Anonymous Functions (2/2)"><a href="https://www.youtube.com/watch?v=KRb4Oetbkq4" target="_blank" rel="noopener">Anonymous Functions (2/2)</a><span class="kind">Video 5:38</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Wednesday <span class="topic">· Root finding: graphical and bisection methods</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 21:16)</span></h4>
+<header><h3><span class="dayname">Wednesday</span> <span class="topic">Root finding: graphical and bisection methods</span></h3><p class="dur">21:16 of video</p></header>
 <ul class="videos">
-<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots"><a href="readings/young-mohlenkamp-lecture5.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots</a></li>
-<li><input type="checkbox" data-id="v:UovsP6ACfJQ" aria-label="Completed: Root Finding Introduction"><a href="https://www.youtube.com/watch?v=UovsP6ACfJQ" target="_blank" rel="noopener">▶ Root Finding Introduction</a></li>
-<li><input type="checkbox" data-id="v:wGakH9DmmZU" aria-label="Completed: Root Finding: Graphical Method"><a href="https://www.youtube.com/watch?v=wGakH9DmmZU" target="_blank" rel="noopener">▶ Root Finding: Graphical Method</a></li>
-<li><input type="checkbox" data-id="v:Njyro3rv0XE" aria-label="Completed: Bisection Method"><a href="https://www.youtube.com/watch?v=Njyro3rv0XE" target="_blank" rel="noopener">▶ Bisection Method</a></li>
+<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots"><a href="readings/young-mohlenkamp-lecture5.pdf" target="_blank" rel="noopener">Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:UovsP6ACfJQ" aria-label="Completed: Root Finding Introduction"><a href="https://www.youtube.com/watch?v=UovsP6ACfJQ" target="_blank" rel="noopener">Root Finding Introduction</a><span class="kind">Video 5:35</span></li>
+<li><input type="checkbox" data-id="v:wGakH9DmmZU" aria-label="Completed: Root Finding: Graphical Method"><a href="https://www.youtube.com/watch?v=wGakH9DmmZU" target="_blank" rel="noopener">Root Finding: Graphical Method</a><span class="kind">Video 6:58</span></li>
+<li><input type="checkbox" data-id="v:Njyro3rv0XE" aria-label="Completed: Bisection Method"><a href="https://www.youtube.com/watch?v=Njyro3rv0XE" target="_blank" rel="noopener">Bisection Method</a><span class="kind">Video 8:43</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Friday <span class="topic">· Root finding: graphical and bisection methods (continued)</span></h3>
-<div class="col"><h4>🎬 Lectures <span class="dur">(21:28)</span></h4>
+<header><h3><span class="dayname">Friday</span> <span class="topic">Root finding: graphical and bisection methods (continued)</span></h3><p class="dur">21:28 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:2Va6bcNQ-6A" aria-label="Completed: Manual Iterations of the Bisection Method"><a href="https://www.youtube.com/watch?v=2Va6bcNQ-6A" target="_blank" rel="noopener">▶ Manual Iterations of the Bisection Method</a></li>
-<li><input type="checkbox" data-id="v:qBZoadV3v2o" aria-label="Completed: MATLAB Implementation of the Bisection Method"><a href="https://www.youtube.com/watch?v=qBZoadV3v2o" target="_blank" rel="noopener">▶ MATLAB Implementation of the Bisection Method</a></li>
-<li><input type="checkbox" data-id="v:Zq-jTyxsWqc" aria-label="Completed: Critical Channel Depth"><a href="https://www.youtube.com/watch?v=Zq-jTyxsWqc" target="_blank" rel="noopener">▶ Critical Channel Depth</a></li>
+<li><input type="checkbox" data-id="v:2Va6bcNQ-6A" aria-label="Completed: Manual Iterations of the Bisection Method"><a href="https://www.youtube.com/watch?v=2Va6bcNQ-6A" target="_blank" rel="noopener">Manual Iterations of the Bisection Method</a><span class="kind">Video 8:32</span></li>
+<li><input type="checkbox" data-id="v:qBZoadV3v2o" aria-label="Completed: MATLAB Implementation of the Bisection Method"><a href="https://www.youtube.com/watch?v=qBZoadV3v2o" target="_blank" rel="noopener">MATLAB Implementation of the Bisection Method</a><span class="kind">Video 6:07</span></li>
+<li><input type="checkbox" data-id="v:Zq-jTyxsWqc" aria-label="Completed: Critical Channel Depth"><a href="https://www.youtube.com/watch?v=Zq-jTyxsWqc" target="_blank" rel="noopener">Critical Channel Depth</a><span class="kind">Video 6:49</span></li>
 </ul>
-</div>
 </article>
 <article class="day homework">
-<h3>📝 Week 9 Homework</h3>
+<header><h3><span class="dayname">Homework</span> <span class="topic">Week 9 assignment</span></h3></header>
+<div class="filegroups">
 <div class="col files"><h4>Assignment</h4><ul>
 <li><a href="homework/15-week-hw9.pdf" target="_blank" rel="noopener">Assignment sheet (PDF)</a></li>
 </ul></div>
 <div class="col files"><h4>Starter templates and data</h4><ul>
 <li><a href="homework/DiodeCircuit_Template.m" download>DiodeCircuit_Template.m</a></li>
 </ul></div>
+</div>
 <details class="solutions"><summary>Show solutions</summary>
+<div class="filegroups">
 <div class="col files"><h4>Homework solutions</h4><ul>
 <li><a href="homework/solutions/CosRoot_Solution.m" download>CosRoot_Solution.m</a></li>
 <li><a href="homework/solutions/DiodeCircuit_Solution.m" download>DiodeCircuit_Solution.m</a></li>
 </ul></div>
+</div>
 </details>
 </article>
 </div>
-<div class="weeknav bottom"><a href="sem-week8.html" class="prevnext">← Week 8</a><a href="sem-week10.html" class="prevnext">Week 10 →</a></div>
+</div>
+<div class="weeknav"><a href="sem-week8.html" class="prevnext">← Week 8</a><a href="sem-week10.html" class="prevnext">Week 10 →</a></div>
+</div>
 
 </main>
 <footer class="site-footer">
@@ -109,5 +138,7 @@
     <em>Engineering Analysis: Numerical Methods</em>, built so anyone can follow the lectures in order.</p>
   </div>
 </footer>
+</div>
+</div>
 </body>
 </html>

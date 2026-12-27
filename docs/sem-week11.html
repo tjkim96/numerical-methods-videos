@@ -5,44 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 11 (15-week) · Numerical Methods</title>
 <meta name="description" content="Week 11 reading and lecture schedule for Numerical Methods, 15-week format.">
-<link rel="stylesheet" href="assets/style.css?v=29034f6c">
-<link rel="icon" href="data:,">
-<script src="assets/progress.js?v=aef7ea78" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css?v=0725a615">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23861f41'/%3E%3Cpath d='M5 23C12 23 13 9 27 9' fill='none' stroke='%23e5751f' stroke-width='3'/%3E%3Cg fill='white'%3E%3Ccircle cx='6' cy='23' r='2.6'/%3E%3Ccircle cx='15.500' cy='16' r='2.6'/%3E%3Ccircle cx='26' cy='9' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#861f41">
+<script>try{if(localStorage.getItem("nm-sidebar")==="closed")document.documentElement.classList.add("nav-closed")}catch(e){}</script>
+<script src="assets/progress.js?v=8c1419dd" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
-    <nav>
-      <a href="index.html" class="">Home</a>
-      <span class="navlabel">Week</span>
-      <a href="sem-week1.html" class="">1</a>
-      <a href="sem-week2.html" class="">2</a>
-      <a href="sem-week3.html" class="">3</a>
-      <a href="sem-week4.html" class="">4</a>
-      <a href="sem-week5.html" class="">5</a>
-      <a href="sem-week6.html" class="">6</a>
-      <a href="sem-week7.html" class="">7</a>
-      <a href="sem-week8.html" class="">8</a>
-      <a href="sem-week9.html" class="">9</a>
-      <a href="sem-week10.html" class="">10</a>
-      <a href="sem-week11.html" class="active">11</a>
-      <a href="sem-week12.html" class="">12</a>
-      <a href="sem-week13.html" class="">13</a>
-      <a href="sem-week14.html" class="">14</a>
-      <a href="sem-week15.html" class="">15</a>
-      <a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube ↗</a>
-    </nav>
-  </div>
+  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg>Contents</button>
+  <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
 </header>
-<main class="wrap">
+<div class="frame">
+<nav class="sidebar" id="sidebar" aria-label="Course contents">
+<a href="index.html">Course overview</a>
+<details><summary>6-week schedule</summary>
+<ol>
+<li><a href="week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="week2.html"><b>2</b> Functions and modeling</a></li>
+<li><a href="week3.html"><b>3</b> Linear systems and curve fitting</a></li>
+<li><a href="week4.html"><b>4</b> Root finding</a></li>
+<li><a href="week5.html"><b>5</b> Differentiation and integration</a></li>
+<li><a href="week6.html"><b>6</b> Differential equations</a></li>
+</ol></details>
+<details open><summary>15-week schedule</summary>
+<ol>
+<li><a href="sem-week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="sem-week2.html"><b>2</b> Flow control</a></li>
+<li><a href="sem-week3.html"><b>3</b> Functions</a></li>
+<li><a href="sem-week4.html"><b>4</b> Modeling and numerical errors</a></li>
+<li><a href="sem-week5.html"><b>5</b> Linear systems</a></li>
+<li><a href="sem-week6.html"><b>6</b> Matrix inverse and norms</a></li>
+<li><a href="sem-week7.html"><b>7</b> Curve fitting</a></li>
+<li><a href="sem-week8.html"><b>8</b> Midterm Exam 1</a></li>
+<li><a href="sem-week9.html"><b>9</b> Root finding</a></li>
+<li><a href="sem-week10.html"><b>10</b> Newton-Raphson method</a></li>
+<li><a href="sem-week11.html" class="active" aria-current="page"><b>11</b> Numerical differentiation</a></li>
+<li><a href="sem-week12.html"><b>12</b> Numerical integration</a></li>
+<li><a href="sem-week13.html"><b>13</b> Solving ODEs</a></li>
+<li><a href="sem-week14.html"><b>14</b> Engineering ODEs</a></li>
+<li><a href="sem-week15.html"><b>15</b> Midterm Exam 2</a></li>
+</ol></details>
+<a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube channel</a>
+</nav>
+<div class="content">
+<main id="main">
 
-<div class="weeknav"><a href="sem-week10.html" class="prevnext">← Week 10</a><h1>Week 11</h1><a href="sem-week12.html" class="prevnext">Week 12 →</a></div>
-<p class="formats">Format: <a href="week5.html">6-week</a><span class="on">15-week</span></p>
+<div class="paper-band">
+<div class="wrap weekhead">
+<div class="card">
+<p class="formats" aria-label="Schedule format"><a href="week5.html">6-week</a><span class="on">15-week</span></p>
+<h1>Week 11: Numerical differentiation</h1>
 <p class="blurb">Root finding showed that a computer can reach accurate answers through careful approximation. This week applies that thinking to derivatives, using finite differences, and revisits the unit step function to build pulses and delta functions that prepare you for integration. Next week completes numerical calculus with the trapezoidal rule and opens the topic of differential equations.</p>
+</div>
+<svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><polyline class="m" points="30.0,128.0 35.0,123.6 40.0,119.2 45.0,114.8 50.0,110.5 55.0,106.2 60.0,102.0 65.0,97.8 70.0,93.7 75.0,89.7 80.0,85.8 85.0,82.0 90.0,78.3 95.0,74.7 100.0,71.3 105.0,68.0 110.0,64.9 115.0,61.9 120.0,59.1 125.0,56.4 130.0,54.0 135.0,51.7 140.0,49.6 145.0,47.7 150.0,46.0 155.0,44.5 160.0,43.2 165.0,42.1 170.0,41.3 175.0,40.6 180.0,40.2 185.0,40.0 190.0,40.0 195.0,40.3 200.0,40.7 205.0,41.4 210.0,42.3 215.0,43.4 220.0,44.7 225.0,46.3 230.0,48.0 235.0,49.9 240.0,52.0 245.0,54.4 250.0,56.9 255.0,59.5 260.0,62.4 265.0,65.4 270.0,68.6 275.0,71.9 280.0,75.3 285.0,78.9 290.0,82.6"/><polyline class="o" points="48.0,102.9 182.0,20.7"/><circle class="dot" cx="110" cy="65" r="7"/></svg>
+</div>
+</div>
+<div class="wrap">
 
+<div class="weekbody">
+<aside>
+<p class="progress" data-page-progress></p>
 <section class="objectives">
-<h2>🎯 Learning Objectives</h2>
+<h2>Learning Objectives</h2>
 <p>By the end of this week, you should be able to:</p>
 <ul>
 <li>Estimate derivatives with forward, backward, and central differences</li>
@@ -50,41 +79,36 @@
 <li>Build unit pulse and delta functions from the unit step function and integrate them</li>
 </ul>
 </section>
-<p class="progress" data-page-progress></p>
+</aside>
 <div class="days">
 <article class="day">
-<h3>Monday <span class="topic">· Numerical differentiation</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 39:40)</span></h4>
+<header><h3><span class="dayname">Monday</span> <span class="topic">Numerical differentiation</span></h3><p class="dur">39:40 of video</p></header>
 <ul class="videos">
-<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the &quot;Partial Derivatives&quot; section)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the &quot;Partial Derivatives&quot; section)"><a href="readings/young-mohlenkamp-lecture27.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the &quot;Partial Derivatives&quot; section)</a></li>
-<li><input type="checkbox" data-id="v:CcDY8I9z2us" aria-label="Completed: Numerical Differentiation"><a href="https://www.youtube.com/watch?v=CcDY8I9z2us" target="_blank" rel="noopener">▶ Numerical Differentiation</a></li>
-<li><input type="checkbox" data-id="v:-2GGYsdim1A" aria-label="Completed: Stopping Distances"><a href="https://www.youtube.com/watch?v=-2GGYsdim1A" target="_blank" rel="noopener">▶ Stopping Distances</a></li>
-<li><input type="checkbox" data-id="v:IMYsqbV4CEg" aria-label="Completed: Vehicle Pitch Rate (1/2)"><a href="https://www.youtube.com/watch?v=IMYsqbV4CEg" target="_blank" rel="noopener">▶ Vehicle Pitch Rate (1/2)</a></li>
-<li><input type="checkbox" data-id="v:JHtjmvLTGR4" aria-label="Completed: Vehicle Pitch Rate (2/2)"><a href="https://www.youtube.com/watch?v=JHtjmvLTGR4" target="_blank" rel="noopener">▶ Vehicle Pitch Rate (2/2)</a></li>
+<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the &quot;Partial Derivatives&quot; section)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the &quot;Partial Derivatives&quot; section)"><a href="readings/young-mohlenkamp-lecture27.pdf" target="_blank" rel="noopener">Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the &quot;Partial Derivatives&quot; section)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:CcDY8I9z2us" aria-label="Completed: Numerical Differentiation"><a href="https://www.youtube.com/watch?v=CcDY8I9z2us" target="_blank" rel="noopener">Numerical Differentiation</a><span class="kind">Video 19:38</span></li>
+<li><input type="checkbox" data-id="v:-2GGYsdim1A" aria-label="Completed: Stopping Distances"><a href="https://www.youtube.com/watch?v=-2GGYsdim1A" target="_blank" rel="noopener">Stopping Distances</a><span class="kind">Video 5:49</span></li>
+<li><input type="checkbox" data-id="v:IMYsqbV4CEg" aria-label="Completed: Vehicle Pitch Rate (1/2)"><a href="https://www.youtube.com/watch?v=IMYsqbV4CEg" target="_blank" rel="noopener">Vehicle Pitch Rate (1/2)</a><span class="kind">Video 4:35</span></li>
+<li><input type="checkbox" data-id="v:JHtjmvLTGR4" aria-label="Completed: Vehicle Pitch Rate (2/2)"><a href="https://www.youtube.com/watch?v=JHtjmvLTGR4" target="_blank" rel="noopener">Vehicle Pitch Rate (2/2)</a><span class="kind">Video 9:38</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Wednesday <span class="topic">· Numerical differentiation (continued); Unit pulse and delta functions</span></h3>
-<div class="col"><h4>🎬 Lectures <span class="dur">(44:57)</span></h4>
+<header><h3><span class="dayname">Wednesday</span> <span class="topic">Numerical differentiation (continued); Unit pulse and delta functions</span></h3><p class="dur">44:57 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:e5JsPcfEC9s" aria-label="Completed: Numerical Differentiation: Step Size Exploration"><a href="https://www.youtube.com/watch?v=e5JsPcfEC9s" target="_blank" rel="noopener">▶ Numerical Differentiation: Step Size Exploration</a></li>
-<li><input type="checkbox" data-id="v:eeW88rkKBD0" aria-label="Completed: Integration Review"><a href="https://www.youtube.com/watch?v=eeW88rkKBD0" target="_blank" rel="noopener">▶ Integration Review</a></li>
+<li><input type="checkbox" data-id="v:e5JsPcfEC9s" aria-label="Completed: Numerical Differentiation: Step Size Exploration"><a href="https://www.youtube.com/watch?v=e5JsPcfEC9s" target="_blank" rel="noopener">Numerical Differentiation: Step Size Exploration</a><span class="kind">Video 12:19</span></li>
+<li><input type="checkbox" data-id="v:eeW88rkKBD0" aria-label="Completed: Integration Review"><a href="https://www.youtube.com/watch?v=eeW88rkKBD0" target="_blank" rel="noopener">Integration Review</a><span class="kind">Video 32:38</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Friday <span class="topic">· Unit pulse and delta functions (continued)</span></h3>
-<div class="col"><h4>🎬 Lectures <span class="dur">(25:28)</span></h4>
+<header><h3><span class="dayname">Friday</span> <span class="topic">Unit pulse and delta functions (continued)</span></h3><p class="dur">25:28 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:bneVK6GBBxE" aria-label="Completed: Step/Delta Integrals"><a href="https://www.youtube.com/watch?v=bneVK6GBBxE" target="_blank" rel="noopener">▶ Step/Delta Integrals</a></li>
-<li><input type="checkbox" data-id="v:PFDM-bwjq-s" aria-label="Completed: Pulse Function (1/2)"><a href="https://www.youtube.com/watch?v=PFDM-bwjq-s" target="_blank" rel="noopener">▶ Pulse Function (1/2)</a></li>
-<li><input type="checkbox" data-id="v:Ta_LFoBSrQ0" aria-label="Completed: Pulse Function (2/2)"><a href="https://www.youtube.com/watch?v=Ta_LFoBSrQ0" target="_blank" rel="noopener">▶ Pulse Function (2/2)</a></li>
+<li><input type="checkbox" data-id="v:bneVK6GBBxE" aria-label="Completed: Step/Delta Integrals"><a href="https://www.youtube.com/watch?v=bneVK6GBBxE" target="_blank" rel="noopener">Step/Delta Integrals</a><span class="kind">Video 11:14</span></li>
+<li><input type="checkbox" data-id="v:PFDM-bwjq-s" aria-label="Completed: Pulse Function (1/2)"><a href="https://www.youtube.com/watch?v=PFDM-bwjq-s" target="_blank" rel="noopener">Pulse Function (1/2)</a><span class="kind">Video 8:40</span></li>
+<li><input type="checkbox" data-id="v:Ta_LFoBSrQ0" aria-label="Completed: Pulse Function (2/2)"><a href="https://www.youtube.com/watch?v=Ta_LFoBSrQ0" target="_blank" rel="noopener">Pulse Function (2/2)</a><span class="kind">Video 5:34</span></li>
 </ul>
-</div>
 </article>
 <article class="day homework">
-<h3>📝 Week 11 Homework</h3>
+<header><h3><span class="dayname">Homework</span> <span class="topic">Week 11 assignment</span></h3></header>
+<div class="filegroups">
 <div class="col files"><h4>Assignment</h4><ul>
 <li><a href="homework/15-week-hw11.pdf" target="_blank" rel="noopener">Assignment sheet (PDF)</a></li>
 </ul></div>
@@ -93,16 +117,21 @@
 <li><a href="homework/Elevator_Template.m" download>Elevator_Template.m</a></li>
 <li><a href="homework/elevator.csv" download>elevator.csv</a></li>
 </ul></div>
+</div>
 <details class="solutions"><summary>Show solutions</summary>
+<div class="filegroups">
 <div class="col files"><h4>Homework solutions</h4><ul>
 <li><a href="homework/solutions/StepSize_Solution.m" download>StepSize_Solution.m</a></li>
 <li><a href="homework/solutions/Elevator_Solution.m" download>Elevator_Solution.m</a></li>
 <li><a href="homework/solutions/PulseIntegral_Solution.m" download>PulseIntegral_Solution.m</a></li>
 </ul></div>
+</div>
 </details>
 </article>
 </div>
-<div class="weeknav bottom"><a href="sem-week10.html" class="prevnext">← Week 10</a><a href="sem-week12.html" class="prevnext">Week 12 →</a></div>
+</div>
+<div class="weeknav"><a href="sem-week10.html" class="prevnext">← Week 10</a><a href="sem-week12.html" class="prevnext">Week 12 →</a></div>
+</div>
 
 </main>
 <footer class="site-footer">
@@ -112,5 +141,7 @@
     <em>Engineering Analysis: Numerical Methods</em>, built so anyone can follow the lectures in order.</p>
   </div>
 </footer>
+</div>
+</div>
 </body>
 </html>

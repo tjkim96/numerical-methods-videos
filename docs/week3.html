@@ -5,35 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 3 (6-week) · Numerical Methods</title>
 <meta name="description" content="Week 3 reading and lecture schedule for Numerical Methods, 6-week format.">
-<link rel="stylesheet" href="assets/style.css?v=29034f6c">
-<link rel="icon" href="data:,">
-<script src="assets/progress.js?v=aef7ea78" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css?v=0725a615">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23861f41'/%3E%3Cpath d='M5 23C12 23 13 9 27 9' fill='none' stroke='%23e5751f' stroke-width='3'/%3E%3Cg fill='white'%3E%3Ccircle cx='6' cy='23' r='2.6'/%3E%3Ccircle cx='15.500' cy='16' r='2.6'/%3E%3Ccircle cx='26' cy='9' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#861f41">
+<script>try{if(localStorage.getItem("nm-sidebar")==="closed")document.documentElement.classList.add("nav-closed")}catch(e){}</script>
+<script src="assets/progress.js?v=8c1419dd" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
-    <nav>
-      <a href="index.html" class="">Home</a>
-      <span class="navlabel">Week</span>
-      <a href="week1.html" class="">1</a>
-      <a href="week2.html" class="">2</a>
-      <a href="week3.html" class="active">3</a>
-      <a href="week4.html" class="">4</a>
-      <a href="week5.html" class="">5</a>
-      <a href="week6.html" class="">6</a>
-      <a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube ↗</a>
-    </nav>
-  </div>
+  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg>Contents</button>
+  <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
 </header>
-<main class="wrap">
+<div class="frame">
+<nav class="sidebar" id="sidebar" aria-label="Course contents">
+<a href="index.html">Course overview</a>
+<details open><summary>6-week schedule</summary>
+<ol>
+<li><a href="week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="week2.html"><b>2</b> Functions and modeling</a></li>
+<li><a href="week3.html" class="active" aria-current="page"><b>3</b> Linear systems and curve fitting</a></li>
+<li><a href="week4.html"><b>4</b> Root finding</a></li>
+<li><a href="week5.html"><b>5</b> Differentiation and integration</a></li>
+<li><a href="week6.html"><b>6</b> Differential equations</a></li>
+</ol></details>
+<details><summary>15-week schedule</summary>
+<ol>
+<li><a href="sem-week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="sem-week2.html"><b>2</b> Flow control</a></li>
+<li><a href="sem-week3.html"><b>3</b> Functions</a></li>
+<li><a href="sem-week4.html"><b>4</b> Modeling and numerical errors</a></li>
+<li><a href="sem-week5.html"><b>5</b> Linear systems</a></li>
+<li><a href="sem-week6.html"><b>6</b> Matrix inverse and norms</a></li>
+<li><a href="sem-week7.html"><b>7</b> Curve fitting</a></li>
+<li><a href="sem-week8.html"><b>8</b> Midterm Exam 1</a></li>
+<li><a href="sem-week9.html"><b>9</b> Root finding</a></li>
+<li><a href="sem-week10.html"><b>10</b> Newton-Raphson method</a></li>
+<li><a href="sem-week11.html"><b>11</b> Numerical differentiation</a></li>
+<li><a href="sem-week12.html"><b>12</b> Numerical integration</a></li>
+<li><a href="sem-week13.html"><b>13</b> Solving ODEs</a></li>
+<li><a href="sem-week14.html"><b>14</b> Engineering ODEs</a></li>
+<li><a href="sem-week15.html"><b>15</b> Midterm Exam 2</a></li>
+</ol></details>
+<a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube channel</a>
+</nav>
+<div class="content">
+<main id="main">
 
-<div class="weeknav"><a href="week2.html" class="prevnext">← Week 2</a><h1>Week 3</h1><a href="week4.html" class="prevnext">Week 4 →</a></div>
-<p class="formats">Format: <span class="on">6-week</span><a href="sem-week5.html">15-week</a></p>
+<div class="paper-band">
+<div class="wrap weekhead">
+<div class="card">
+<p class="formats" aria-label="Schedule format"><span class="on">6-week</span><a href="sem-week5.html">15-week</a></p>
+<h1>Week 3: Linear systems and curve fitting</h1>
 <p class="blurb">With programming, modeling, and error concepts in place, you are ready for your first major numerical method. This week you solve systems of linear equations, examine the matrix inverse and norms, and then use linear algebra to fit curves to data and interpolate between points. Next week you take Midterm Exam 1 and move from linear equations to nonlinear ones, which cannot be solved in a single step.</p>
-<p class="callout">⚠️ Midterm Exam 1 is the following Monday — it covers everything from the first day of class up to and including this Friday&#x27;s class.</p>
+</div>
+<svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><polyline class="m" points="40.0,130.0 284.0,35.0"/><circle class="dot" cx="55" cy="115" r="6"/><circle class="dot" cx="95" cy="119" r="6"/><circle class="dot" cx="130" cy="83" r="6"/><circle class="dot" cx="170" cy="87" r="6"/><circle class="dot" cx="205" cy="60" r="6"/><circle class="dot" cx="245" cy="61" r="6"/><circle class="dot" cx="272" cy="32" r="6"/></svg>
+</div>
+</div>
+<div class="wrap">
+<p class="callout">Midterm Exam 1 is the following Monday — it covers everything from the first day of class up to and including this Friday&#x27;s class.</p>
+<div class="weekbody">
+<aside>
+<p class="progress" data-page-progress></p>
 <section class="objectives">
-<h2>🎯 Learning Objectives</h2>
+<h2>Learning Objectives</h2>
 <p>By the end of this week, you should be able to:</p>
 <ul>
 <li>Write an engineering system as A x = b and identify its forcing, parameters, and response</li>
@@ -46,80 +84,71 @@
 <li>Interpolate with interp1() and explain how interpolation differs from curve fitting</li>
 </ul>
 </section>
-<p class="progress" data-page-progress></p>
+</aside>
 <div class="days">
 <article class="day">
-<h3>Monday <span class="topic">· Linear algebra and solving linear systems</span></h3>
-<div class="col"><h4>🎬 Lectures <span class="dur">(42:15)</span></h4>
+<header><h3><span class="dayname">Monday</span> <span class="topic">Linear algebra and solving linear systems</span></h3><p class="dur">42:15 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:JJgJZzDawNo" aria-label="Completed: Linear Algebra Intro"><a href="https://www.youtube.com/watch?v=JJgJZzDawNo" target="_blank" rel="noopener">▶ Linear Algebra Intro</a></li>
-<li><input type="checkbox" data-id="v:P1NyusxiLEY" aria-label="Completed: Solving Linear Algebra Problems in MATLAB"><a href="https://www.youtube.com/watch?v=P1NyusxiLEY" target="_blank" rel="noopener">▶ Solving Linear Algebra Problems in MATLAB</a></li>
-<li><input type="checkbox" data-id="v:lI9g9rwwRtg" aria-label="Completed: Existence and Uniqueness of Solutions"><a href="https://www.youtube.com/watch?v=lI9g9rwwRtg" target="_blank" rel="noopener">▶ Existence and Uniqueness of Solutions</a></li>
-<li><input type="checkbox" data-id="v:MRPWcAlhHAs" aria-label="Completed: Rope Tension (1/2)"><a href="https://www.youtube.com/watch?v=MRPWcAlhHAs" target="_blank" rel="noopener">▶ Rope Tension (1/2)</a></li>
-<li><input type="checkbox" data-id="v:9IkSMr9ivPc" aria-label="Completed: Rope Tension (2/2)"><a href="https://www.youtube.com/watch?v=9IkSMr9ivPc" target="_blank" rel="noopener">▶ Rope Tension (2/2)</a></li>
+<li><input type="checkbox" data-id="v:JJgJZzDawNo" aria-label="Completed: Linear Algebra Intro"><a href="https://www.youtube.com/watch?v=JJgJZzDawNo" target="_blank" rel="noopener">Linear Algebra Intro</a><span class="kind">Video 13:39</span></li>
+<li><input type="checkbox" data-id="v:P1NyusxiLEY" aria-label="Completed: Solving Linear Algebra Problems in MATLAB"><a href="https://www.youtube.com/watch?v=P1NyusxiLEY" target="_blank" rel="noopener">Solving Linear Algebra Problems in MATLAB</a><span class="kind">Video 5:45</span></li>
+<li><input type="checkbox" data-id="v:lI9g9rwwRtg" aria-label="Completed: Existence and Uniqueness of Solutions"><a href="https://www.youtube.com/watch?v=lI9g9rwwRtg" target="_blank" rel="noopener">Existence and Uniqueness of Solutions</a><span class="kind">Video 10:43</span></li>
+<li><input type="checkbox" data-id="v:MRPWcAlhHAs" aria-label="Completed: Rope Tension (1/2)"><a href="https://www.youtube.com/watch?v=MRPWcAlhHAs" target="_blank" rel="noopener">Rope Tension (1/2)</a><span class="kind">Video 5:06</span></li>
+<li><input type="checkbox" data-id="v:9IkSMr9ivPc" aria-label="Completed: Rope Tension (2/2)"><a href="https://www.youtube.com/watch?v=9IkSMr9ivPc" target="_blank" rel="noopener">Rope Tension (2/2)</a><span class="kind">Video 7:02</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Tuesday <span class="topic">· Linear systems examples</span></h3>
-<div class="col"><h4>🎬 Lectures <span class="dur">(59:01)</span></h4>
+<header><h3><span class="dayname">Tuesday</span> <span class="topic">Linear systems examples</span></h3><p class="dur">59:01 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:THIdS9IW714" aria-label="Completed: Wheatstone Bridge (1/2)"><a href="https://www.youtube.com/watch?v=THIdS9IW714" target="_blank" rel="noopener">▶ Wheatstone Bridge (1/2)</a></li>
-<li><input type="checkbox" data-id="v:nZOg15CLsWk" aria-label="Completed: Wheatstone Bridge (2/2)"><a href="https://www.youtube.com/watch?v=nZOg15CLsWk" target="_blank" rel="noopener">▶ Wheatstone Bridge (2/2)</a></li>
-<li><input type="checkbox" data-id="v:Ys1DgXpQgd4" aria-label="Completed: Column Elongation"><a href="https://www.youtube.com/watch?v=Ys1DgXpQgd4" target="_blank" rel="noopener">▶ Column Elongation</a></li>
-<li><input type="checkbox" data-id="v:HgdSAe8tqNs" aria-label="Completed: Traffic Network (1/2)"><a href="https://www.youtube.com/watch?v=HgdSAe8tqNs" target="_blank" rel="noopener">▶ Traffic Network (1/2)</a></li>
-<li><input type="checkbox" data-id="v:A5AvITOu5jE" aria-label="Completed: Traffic Network (2/2)"><a href="https://www.youtube.com/watch?v=A5AvITOu5jE" target="_blank" rel="noopener">▶ Traffic Network (2/2)</a></li>
+<li><input type="checkbox" data-id="v:THIdS9IW714" aria-label="Completed: Wheatstone Bridge (1/2)"><a href="https://www.youtube.com/watch?v=THIdS9IW714" target="_blank" rel="noopener">Wheatstone Bridge (1/2)</a><span class="kind">Video 11:19</span></li>
+<li><input type="checkbox" data-id="v:nZOg15CLsWk" aria-label="Completed: Wheatstone Bridge (2/2)"><a href="https://www.youtube.com/watch?v=nZOg15CLsWk" target="_blank" rel="noopener">Wheatstone Bridge (2/2)</a><span class="kind">Video 16:20</span></li>
+<li><input type="checkbox" data-id="v:Ys1DgXpQgd4" aria-label="Completed: Column Elongation"><a href="https://www.youtube.com/watch?v=Ys1DgXpQgd4" target="_blank" rel="noopener">Column Elongation</a><span class="kind">Video 14:03</span></li>
+<li><input type="checkbox" data-id="v:HgdSAe8tqNs" aria-label="Completed: Traffic Network (1/2)"><a href="https://www.youtube.com/watch?v=HgdSAe8tqNs" target="_blank" rel="noopener">Traffic Network (1/2)</a><span class="kind">Video 9:16</span></li>
+<li><input type="checkbox" data-id="v:A5AvITOu5jE" aria-label="Completed: Traffic Network (2/2)"><a href="https://www.youtube.com/watch?v=A5AvITOu5jE" target="_blank" rel="noopener">Traffic Network (2/2)</a><span class="kind">Video 8:03</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Wednesday <span class="topic">· Matrix inverse and norms</span></h3>
-<div class="col"><h4>🎬 Lectures <span class="dur">(54:26)</span></h4>
+<header><h3><span class="dayname">Wednesday</span> <span class="topic">Matrix inverse and norms</span></h3><p class="dur">54:26 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:xN8TOBw2nGg" aria-label="Completed: Matrix Inverse"><a href="https://www.youtube.com/watch?v=xN8TOBw2nGg" target="_blank" rel="noopener">▶ Matrix Inverse</a></li>
-<li><input type="checkbox" data-id="v:y0AjJeeWoNM" aria-label="Completed: Vector/Matrix Norms"><a href="https://www.youtube.com/watch?v=y0AjJeeWoNM" target="_blank" rel="noopener">▶ Vector/Matrix Norms</a></li>
-<li><input type="checkbox" data-id="v:OvQBZ7JB49c" aria-label="Completed: Reactor Concentrations"><a href="https://www.youtube.com/watch?v=OvQBZ7JB49c" target="_blank" rel="noopener">▶ Reactor Concentrations</a></li>
-<li><input type="checkbox" data-id="v:qlB3zagYYR8" aria-label="Completed: Truss (1/2)"><a href="https://www.youtube.com/watch?v=qlB3zagYYR8" target="_blank" rel="noopener">▶ Truss (1/2)</a></li>
-<li><input type="checkbox" data-id="v:NxTFpE16Fzk" aria-label="Completed: Truss (2/2)"><a href="https://www.youtube.com/watch?v=NxTFpE16Fzk" target="_blank" rel="noopener">▶ Truss (2/2)</a></li>
+<li><input type="checkbox" data-id="v:xN8TOBw2nGg" aria-label="Completed: Matrix Inverse"><a href="https://www.youtube.com/watch?v=xN8TOBw2nGg" target="_blank" rel="noopener">Matrix Inverse</a><span class="kind">Video 11:57</span></li>
+<li><input type="checkbox" data-id="v:y0AjJeeWoNM" aria-label="Completed: Vector/Matrix Norms"><a href="https://www.youtube.com/watch?v=y0AjJeeWoNM" target="_blank" rel="noopener">Vector/Matrix Norms</a><span class="kind">Video 10:56</span></li>
+<li><input type="checkbox" data-id="v:OvQBZ7JB49c" aria-label="Completed: Reactor Concentrations"><a href="https://www.youtube.com/watch?v=OvQBZ7JB49c" target="_blank" rel="noopener">Reactor Concentrations</a><span class="kind">Video 10:39</span></li>
+<li><input type="checkbox" data-id="v:qlB3zagYYR8" aria-label="Completed: Truss (1/2)"><a href="https://www.youtube.com/watch?v=qlB3zagYYR8" target="_blank" rel="noopener">Truss (1/2)</a><span class="kind">Video 8:40</span></li>
+<li><input type="checkbox" data-id="v:NxTFpE16Fzk" aria-label="Completed: Truss (2/2)"><a href="https://www.youtube.com/watch?v=NxTFpE16Fzk" target="_blank" rel="noopener">Truss (2/2)</a><span class="kind">Video 12:14</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Thursday <span class="topic">· Curve fitting</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 1:15:32)</span></h4>
+<header><h3><span class="dayname">Thursday</span> <span class="topic">Curve fitting</span></h3><p class="dur">1:15:32 of video</p></header>
 <ul class="videos">
-<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)"><a href="readings/young-mohlenkamp-lecture20.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)" aria-label="Completed: Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)"><a href="readings/zero-to-matlab.pdf#page=113" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)</a></li>
-<li><input type="checkbox" data-id="v:nBqCxq3Kp3g" aria-label="Completed: Curve Fitting (1/2)"><a href="https://www.youtube.com/watch?v=nBqCxq3Kp3g" target="_blank" rel="noopener">▶ Curve Fitting (1/2)</a></li>
-<li class="reading"><input type="checkbox" data-id="r:fit() MATLAB documentation" aria-label="Completed: fit() MATLAB documentation"><a href="https://www.mathworks.com/help/curvefit/fit.html" target="_blank" rel="noopener">📖 fit() MATLAB documentation</a></li>
-<li class="reading"><input type="checkbox" data-id="r:fit() postprocessing (read coeffvalues() and plot() docs)" aria-label="Completed: fit() postprocessing (read coeffvalues() and plot() docs)"><a href="https://www.mathworks.com/help/curvefit/fit-postprocessing.html" target="_blank" rel="noopener">📖 fit() postprocessing (read coeffvalues() and plot() docs)</a></li>
-<li><input type="checkbox" data-id="v:7oa-XQ5IK6I" aria-label="Completed: Curve Fitting (2/2)"><a href="https://www.youtube.com/watch?v=7oa-XQ5IK6I" target="_blank" rel="noopener">▶ Curve Fitting (2/2)</a></li>
-<li><input type="checkbox" data-id="v:ZG2EIxMLyzY" aria-label="Completed: Charles&#x27;s Law"><a href="https://www.youtube.com/watch?v=ZG2EIxMLyzY" target="_blank" rel="noopener">▶ Charles&#x27;s Law</a></li>
+<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)"><a href="readings/young-mohlenkamp-lecture20.pdf" target="_blank" rel="noopener">Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the &quot;Drag coefficients&quot; section)</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)" aria-label="Completed: Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)"><a href="readings/zero-to-matlab.pdf#page=113" target="_blank" rel="noopener">Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113–114)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:nBqCxq3Kp3g" aria-label="Completed: Curve Fitting (1/2)"><a href="https://www.youtube.com/watch?v=nBqCxq3Kp3g" target="_blank" rel="noopener">Curve Fitting (1/2)</a><span class="kind">Video 59:33</span></li>
+<li class="reading"><input type="checkbox" data-id="r:fit() MATLAB documentation" aria-label="Completed: fit() MATLAB documentation"><a href="https://www.mathworks.com/help/curvefit/fit.html" target="_blank" rel="noopener">fit() MATLAB documentation</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:fit() postprocessing (read coeffvalues() and plot() docs)" aria-label="Completed: fit() postprocessing (read coeffvalues() and plot() docs)"><a href="https://www.mathworks.com/help/curvefit/fit-postprocessing.html" target="_blank" rel="noopener">fit() postprocessing (read coeffvalues() and plot() docs)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:7oa-XQ5IK6I" aria-label="Completed: Curve Fitting (2/2)"><a href="https://www.youtube.com/watch?v=7oa-XQ5IK6I" target="_blank" rel="noopener">Curve Fitting (2/2)</a><span class="kind">Video 7:55</span></li>
+<li><input type="checkbox" data-id="v:ZG2EIxMLyzY" aria-label="Completed: Charles&#x27;s Law"><a href="https://www.youtube.com/watch?v=ZG2EIxMLyzY" target="_blank" rel="noopener">Charles&#x27;s Law</a><span class="kind">Video 8:04</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Friday <span class="topic">· Nonlinear regression and interpolation</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 53:48)</span></h4>
+<header><h3><span class="dayname">Friday</span> <span class="topic">Nonlinear regression and interpolation</span></h3><p class="dur">53:48 of video</p></header>
 <ul class="videos">
-<li class="reading"><input type="checkbox" data-id="r:List of library models for curve/surface fitting" aria-label="Completed: List of library models for curve/surface fitting"><a href="https://www.mathworks.com/help/curvefit/list-of-library-models-for-curve-and-surface-fitting.html" target="_blank" rel="noopener">📖 List of library models for curve/surface fitting</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)"><a href="readings/young-mohlenkamp-lecture20.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)" aria-label="Completed: Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)"><a href="readings/zero-to-matlab.pdf#page=115" target="_blank" rel="noopener">📖 Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)</a></li>
-<li><input type="checkbox" data-id="v:NE4zAVloQPI" aria-label="Completed: Nonlinear Regression"><a href="https://www.youtube.com/watch?v=NE4zAVloQPI" target="_blank" rel="noopener">▶ Nonlinear Regression</a></li>
-<li><input type="checkbox" data-id="v:pPDnvHlziQM" aria-label="Completed: RC Circuit"><a href="https://www.youtube.com/watch?v=pPDnvHlziQM" target="_blank" rel="noopener">▶ RC Circuit</a></li>
-<li><input type="checkbox" data-id="v:m5b-xEbpuiI" aria-label="Completed: Animal Metabolism"><a href="https://www.youtube.com/watch?v=m5b-xEbpuiI" target="_blank" rel="noopener">▶ Animal Metabolism</a></li>
-<li><input type="checkbox" data-id="v:zeHw9t_uHh4" aria-label="Completed: Nonlinear Regression Example 3"><a href="https://www.youtube.com/watch?v=zeHw9t_uHh4" target="_blank" rel="noopener">▶ Nonlinear Regression Example 3</a></li>
-<li><input type="checkbox" data-id="v:LOUYI84mog0" aria-label="Completed: Polynomial Regression Example"><a href="https://www.youtube.com/watch?v=LOUYI84mog0" target="_blank" rel="noopener">▶ Polynomial Regression Example</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Linear Interpolation, Westerink, University of Notre Dame (PDF)" aria-label="Completed: Linear Interpolation, Westerink, University of Notre Dame (PDF)"><a href="readings/linear-interpolation-westerink.pdf" target="_blank" rel="noopener">📖 Linear Interpolation, Westerink, University of Notre Dame (PDF)</a></li>
-<li class="reading"><input type="checkbox" data-id="r:interp1() MATLAB documentation" aria-label="Completed: interp1() MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/ref/double.interp1.html" target="_blank" rel="noopener">📖 interp1() MATLAB documentation</a></li>
-<li><input type="checkbox" data-id="v:Yrvch1CEEtk" aria-label="Completed: Linear Interpolation (1/2)"><a href="https://www.youtube.com/watch?v=Yrvch1CEEtk" target="_blank" rel="noopener">▶ Linear Interpolation (1/2)</a></li>
-<li><input type="checkbox" data-id="v:eV_JDYaW9Jo" aria-label="Completed: Linear Interpolation (2/2)"><a href="https://www.youtube.com/watch?v=eV_JDYaW9Jo" target="_blank" rel="noopener">▶ Linear Interpolation (2/2)</a></li>
-<li><input type="checkbox" data-id="v:pY11wvM5i3o" aria-label="Completed: Steam Table Interpolation"><a href="https://www.youtube.com/watch?v=pY11wvM5i3o" target="_blank" rel="noopener">▶ Steam Table Interpolation</a></li>
+<li class="reading"><input type="checkbox" data-id="r:List of library models for curve/surface fitting" aria-label="Completed: List of library models for curve/surface fitting"><a href="https://www.mathworks.com/help/curvefit/list-of-library-models-for-curve-and-surface-fitting.html" target="_blank" rel="noopener">List of library models for curve/surface fitting</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)"><a href="readings/young-mohlenkamp-lecture20.pdf" target="_blank" rel="noopener">Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (&quot;Drag coefficients&quot; section and Exercise 20.2)</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)" aria-label="Completed: Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)"><a href="readings/zero-to-matlab.pdf#page=115" target="_blank" rel="noopener">Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:NE4zAVloQPI" aria-label="Completed: Nonlinear Regression"><a href="https://www.youtube.com/watch?v=NE4zAVloQPI" target="_blank" rel="noopener">Nonlinear Regression</a><span class="kind">Video 8:14</span></li>
+<li><input type="checkbox" data-id="v:pPDnvHlziQM" aria-label="Completed: RC Circuit"><a href="https://www.youtube.com/watch?v=pPDnvHlziQM" target="_blank" rel="noopener">RC Circuit</a><span class="kind">Video 8:02</span></li>
+<li><input type="checkbox" data-id="v:m5b-xEbpuiI" aria-label="Completed: Animal Metabolism"><a href="https://www.youtube.com/watch?v=m5b-xEbpuiI" target="_blank" rel="noopener">Animal Metabolism</a><span class="kind">Video 9:56</span></li>
+<li><input type="checkbox" data-id="v:zeHw9t_uHh4" aria-label="Completed: Nonlinear Regression Example 3"><a href="https://www.youtube.com/watch?v=zeHw9t_uHh4" target="_blank" rel="noopener">Nonlinear Regression Example 3</a><span class="kind">Video 7:26</span></li>
+<li><input type="checkbox" data-id="v:LOUYI84mog0" aria-label="Completed: Polynomial Regression Example"><a href="https://www.youtube.com/watch?v=LOUYI84mog0" target="_blank" rel="noopener">Polynomial Regression Example</a><span class="kind">Video 5:23</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Linear Interpolation, Westerink, University of Notre Dame (PDF)" aria-label="Completed: Linear Interpolation, Westerink, University of Notre Dame (PDF)"><a href="readings/linear-interpolation-westerink.pdf" target="_blank" rel="noopener">Linear Interpolation, Westerink, University of Notre Dame (PDF)</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:interp1() MATLAB documentation" aria-label="Completed: interp1() MATLAB documentation"><a href="https://www.mathworks.com/help/matlab/ref/double.interp1.html" target="_blank" rel="noopener">interp1() MATLAB documentation</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:Yrvch1CEEtk" aria-label="Completed: Linear Interpolation (1/2)"><a href="https://www.youtube.com/watch?v=Yrvch1CEEtk" target="_blank" rel="noopener">Linear Interpolation (1/2)</a><span class="kind">Video 4:31</span></li>
+<li><input type="checkbox" data-id="v:eV_JDYaW9Jo" aria-label="Completed: Linear Interpolation (2/2)"><a href="https://www.youtube.com/watch?v=eV_JDYaW9Jo" target="_blank" rel="noopener">Linear Interpolation (2/2)</a><span class="kind">Video 5:23</span></li>
+<li><input type="checkbox" data-id="v:pY11wvM5i3o" aria-label="Completed: Steam Table Interpolation"><a href="https://www.youtube.com/watch?v=pY11wvM5i3o" target="_blank" rel="noopener">Steam Table Interpolation</a><span class="kind">Video 4:53</span></li>
 </ul>
-</div>
 </article>
 <article class="day homework">
-<h3>📝 Week 3 Homework</h3>
+<header><h3><span class="dayname">Homework</span> <span class="topic">Week 3 assignment</span></h3></header>
+<div class="filegroups">
 <div class="col files"><h4>Assignment</h4><ul>
 <li><a href="homework/6-week-hw3.pdf" target="_blank" rel="noopener">Assignment sheet (PDF)</a></li>
 </ul></div>
@@ -131,7 +160,9 @@
 <li><a href="homework/CapacitorData.mat" download>CapacitorData.mat</a></li>
 <li><a href="homework/SteamInterp_Template.m" download>SteamInterp_Template.m</a></li>
 </ul></div>
+</div>
 <details class="solutions"><summary>Show solutions</summary>
+<div class="filegroups">
 <div class="col files"><h4>Homework solutions</h4><ul>
 <li><a href="homework/solutions/RankCases_Solution.m" download>RankCases_Solution.m</a></li>
 <li><a href="homework/solutions/LadderCircuit_Solution.m" download>LadderCircuit_Solution.m</a></li>
@@ -141,10 +172,13 @@
 <li><a href="homework/solutions/CapacitorFit_Solution.m" download>CapacitorFit_Solution.m</a></li>
 <li><a href="homework/solutions/SteamInterp_Solution.m" download>SteamInterp_Solution.m</a></li>
 </ul></div>
+</div>
 </details>
 </article>
 </div>
-<div class="weeknav bottom"><a href="week2.html" class="prevnext">← Week 2</a><a href="week4.html" class="prevnext">Week 4 →</a></div>
+</div>
+<div class="weeknav"><a href="week2.html" class="prevnext">← Week 2</a><a href="week4.html" class="prevnext">Week 4 →</a></div>
+</div>
 
 </main>
 <footer class="site-footer">
@@ -154,5 +188,7 @@
     <em>Engineering Analysis: Numerical Methods</em>, built so anyone can follow the lectures in order.</p>
   </div>
 </footer>
+</div>
+</div>
 </body>
 </html>

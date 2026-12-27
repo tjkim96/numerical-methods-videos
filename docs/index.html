@@ -5,34 +5,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Home · Numerical Methods</title>
 <meta name="description" content="A free numerical methods and MATLAB course, derived from Virginia Tech&#x27;s Numerical Methods, organized week by week with readings and lecture videos.">
-<link rel="stylesheet" href="assets/style.css?v=29034f6c">
-<link rel="icon" href="data:,">
-<script src="assets/progress.js?v=aef7ea78" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css?v=0725a615">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23861f41'/%3E%3Cpath d='M5 23C12 23 13 9 27 9' fill='none' stroke='%23e5751f' stroke-width='3'/%3E%3Cg fill='white'%3E%3Ccircle cx='6' cy='23' r='2.6'/%3E%3Ccircle cx='15.500' cy='16' r='2.6'/%3E%3Ccircle cx='26' cy='9' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#861f41">
+<script>try{if(localStorage.getItem("nm-sidebar")==="closed")document.documentElement.classList.add("nav-closed")}catch(e){}</script>
+<script src="assets/progress.js?v=8c1419dd" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
-    <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="index.html#weeks-6" class="">6-week</a>
-      <a href="index.html#weeks-15" class="">15-week</a>
-      <a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube ↗</a>
-    </nav>
-  </div>
+  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg>Contents</button>
+  <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
 </header>
-<main class="wrap">
+<div class="frame">
+<nav class="sidebar" id="sidebar" aria-label="Course contents">
+<a href="index.html" class="active" aria-current="page">Course overview</a>
+<details open><summary>6-week schedule</summary>
+<ol>
+<li><a href="week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="week2.html"><b>2</b> Functions and modeling</a></li>
+<li><a href="week3.html"><b>3</b> Linear systems and curve fitting</a></li>
+<li><a href="week4.html"><b>4</b> Root finding</a></li>
+<li><a href="week5.html"><b>5</b> Differentiation and integration</a></li>
+<li><a href="week6.html"><b>6</b> Differential equations</a></li>
+</ol></details>
+<details><summary>15-week schedule</summary>
+<ol>
+<li><a href="sem-week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="sem-week2.html"><b>2</b> Flow control</a></li>
+<li><a href="sem-week3.html"><b>3</b> Functions</a></li>
+<li><a href="sem-week4.html"><b>4</b> Modeling and numerical errors</a></li>
+<li><a href="sem-week5.html"><b>5</b> Linear systems</a></li>
+<li><a href="sem-week6.html"><b>6</b> Matrix inverse and norms</a></li>
+<li><a href="sem-week7.html"><b>7</b> Curve fitting</a></li>
+<li><a href="sem-week8.html"><b>8</b> Midterm Exam 1</a></li>
+<li><a href="sem-week9.html"><b>9</b> Root finding</a></li>
+<li><a href="sem-week10.html"><b>10</b> Newton-Raphson method</a></li>
+<li><a href="sem-week11.html"><b>11</b> Numerical differentiation</a></li>
+<li><a href="sem-week12.html"><b>12</b> Numerical integration</a></li>
+<li><a href="sem-week13.html"><b>13</b> Solving ODEs</a></li>
+<li><a href="sem-week14.html"><b>14</b> Engineering ODEs</a></li>
+<li><a href="sem-week15.html"><b>15</b> Midterm Exam 2</a></li>
+</ol></details>
+<a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube channel</a>
+</nav>
+<div class="content">
+<main id="main">
 
-<section class="hero">
-  <h1>Numerical Methods Course</h1>
-  <p class="lede">This is a free course in numerical methods with MATLAB, and anyone is welcome to take it.
-  It is derived from ME 2004: Engineering Analysis Using Numerical Methods, which I taught at Virginia Tech
+<section class="hero paper-band">
+  <div class="wrap">
+    <div class="card">
+      <h1>Numerical Methods Course</h1>
+      <p class="lede">This is a free course in numerical methods with MATLAB, and anyone is welcome to take it.</p>
+      <p class="actions"><a class="button" href="#weeks-6">6-week schedule</a>
+      <a class="button second" href="#weeks-15">15-week schedule</a></p>
+    </div>
+    <svg class="art plot" viewBox="0 0 640 400" role="img" aria-label="Newton's method: tangent lines stepping toward a root of a curve"><path class="axis" d="M0 330H640"/><path class="dash" d="M565 330V73"/><path class="o" d="M565 73L403 330"/><path class="dash" d="M403 330V259"/><path class="o" d="M403 259L309 330"/><path class="dash" d="M309 330V313"/><path class="o" d="M309 313L268 330"/><polyline class="m" points="40.0,350.4 46.2,350.4 52.5,350.4 58.8,350.4 65.0,350.4 71.2,350.3 77.5,350.3 83.8,350.2 90.0,350.2 96.2,350.1 102.5,349.9 108.8,349.8 115.0,349.6 121.2,349.4 127.5,349.1 133.8,348.8 140.0,348.5 146.2,348.1 152.5,347.7 158.8,347.2 165.0,346.7 171.2,346.1 177.5,345.4 183.8,344.7 190.0,343.9 196.2,343.1 202.5,342.2 208.8,341.2 215.0,340.1 221.2,339.0 227.5,337.8 233.8,336.5 240.0,335.1 246.2,333.6 252.5,332.0 258.8,330.4 265.0,328.6 271.2,326.7 277.5,324.7 283.8,322.7 290.0,320.5 296.2,318.2 302.5,315.8 308.8,313.2 315.0,310.6 321.2,307.8 327.5,304.9 333.8,301.9 340.0,298.7 346.2,295.4 352.5,292.0 358.8,288.4 365.0,284.7 371.2,280.8 377.5,276.8 383.8,272.6 390.0,268.3 396.2,263.8 402.5,259.2 408.8,254.4 415.0,249.4 421.2,244.3 427.5,239.0 433.8,233.5 440.0,227.8 446.2,222.0 452.5,216.0 458.8,209.8 465.0,203.4 471.2,196.8 477.5,190.0 483.8,183.1 490.0,175.9 496.2,168.5 502.5,161.0 508.8,153.2 515.0,145.2 521.2,137.0 527.5,128.5 533.8,119.9 540.0,111.0 546.2,102.0 552.5,92.6 558.8,83.1 565.0,73.3 571.2,63.3 577.5,53.0 583.8,42.5 590.0,31.8 596.2,20.8"/><circle class="dot" cx="565" cy="73" r="7"/><text x="565" y="357">x<tspan dy="5" font-size="14">0</tspan></text><circle class="dot" cx="403" cy="259" r="7"/><text x="403" y="357">x<tspan dy="5" font-size="14">1</tspan></text><circle class="dot" cx="309" cy="313" r="7"/><text x="309" y="357">x<tspan dy="5" font-size="14">2</tspan></text></svg>
+  </div>
+</section>
+
+<div class="wrap home">
+<section>
+  <h2>About</h2>
+  <div>
+  <p>This course is derived from ME 2004: Engineering Analysis Using Numerical Methods, which I taught at Virginia Tech
   from 2019 to 2024. The course comes in two formats with the same videos and exams: a 6-week schedule based
   on a summer session and a 15-week schedule based on Spring 2024. Current Virginia Tech ME 2004 students may
   use a different schedule, topic sequence, or set of materials, and should follow their instructor's guidance.</p>
   <figure class="shot">
     <a href="https://www.youtube.com/watch?v=NxTFpE16Fzk" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/NxTFpE16Fzk/maxresdefault.jpg" width="1280" height="690"
+      <img src="https://i.ytimg.com/vi/NxTFpE16Fzk/maxresdefault.jpg" width="1280" height="690" loading="lazy"
            alt="A three-member truss diagram and its moment equations beside a MATLAB plot of the member and reaction forces"></a>
     <figcaption>From the lecture Truss (2/2): solving for the forces in a truss with linear algebra in MATLAB.</figcaption>
   </figure>
@@ -41,31 +86,37 @@
      of MATLAB and numerical-methods tutorials.</p>
   <p>Interested in Simulink too? Try my
      <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.</p>
+  </div>
 </section>
 
 <section>
   <h2>Audience</h2>
+  <div>
   <p>This course is intended for first- and second-year (freshman and sophomore) engineering students who have
   taken at least one semester of introductory MATLAB and linear algebra. Differential equations is a
   co-requisite, so you can take it alongside this course.</p>
+  </div>
 </section>
 
 <section>
   <h2>How to Take This (Free) Course</h2>
+  <div>
   <ol class="howto">
     <li>Pick the <a href="#weeks-6">6-week</a> or <a href="#weeks-15">15-week</a> schedule.</li>
-    <li>Work down each list in order. Each <strong>reading</strong> (📖) comes just before the
-        <strong>lectures</strong> (▶) it prepares you for.</li>
+    <li>Work down each list in order. Each <strong>reading</strong> comes just before the
+        <strong>lectures</strong> it prepares you for.</li>
     <li>After the readings and lectures, do that week's <strong>Homework</strong>, found at the bottom of
         each week's page.</li>
     <li>The schedule is a suggestion, not a strict deadline. Pace yourself across the week.</li>
     <li>Check off each reading and video as you finish it. Your progress is saved in this browser only,
         so it does not follow you to another device.</li>
   </ol>
+  </div>
 </section>
 
 <section>
   <h2>Textbooks</h2>
+  <div>
   <p>The textbook readings come from two free, openly licensed books. The copies here are unmodified.</p>
   <ul class="howto">
     <li><a href="https://open.oregonstate.education/matlab/" target="_blank" rel="noopener">Zero to MATLAB</a>
@@ -76,106 +127,153 @@
         licensed under
         <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</li>
   </ul>
+  </div>
 </section>
 
-<section>
-  <h2 id="weeks-6">6-week schedule</h2>
-  <div class="weekgrid">
-    
-        <a class="weekcard" href="week1.html">
-          <h3>Week 1</h3>
-          <p class="progress" data-ids="[&quot;v:xTyHBlfpBPI&quot;, &quot;v:2wmRbFlLDec&quot;, &quot;r:Crimes Against Matrices (PDF)&quot;, &quot;v:OwTsm3aCQMY&quot;, &quot;r:Zero to MATLAB, Ch 2\u20133: The Basics, Algorithms I (pp. 9\u201338)&quot;, &quot;v:qx6NQAIx7-Y&quot;, &quot;r:Zero to MATLAB, Sec 4.2\u20134.5: Arrays, Indexing, and the Colon Operator (pp. 40\u201345)&quot;, &quot;r:Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75\u201376)&quot;, &quot;r:Zero to MATLAB, Sec 10.1\u201310.4: Array Operations (pp. 109\u2013111)&quot;, &quot;v:mw-zAnGnEsM&quot;, &quot;r:Zero to MATLAB, Sec 7.1\u20137.2: Strings and fprintf (pp. 85\u201391)&quot;, &quot;v:P0X3iDqHYRw&quot;, &quot;r:Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54\u201356)&quot;, &quot;v:1bgfMs_44NE&quot;, &quot;v:mWJWb-uBwaU&quot;, &quot;v:1RgVqHmqwZo&quot;, &quot;v:X4wmyrQUi-8&quot;, &quot;v:Q2Qkd1mnGAc&quot;, &quot;r:Zero to MATLAB, Ch 5: Logical Operations (pp. 61\u201373)&quot;, &quot;v:_RPRt4Dxlm8&quot;, &quot;v:Z_kzlvlARck&quot;, &quot;r:Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111\u2013112)&quot;, &quot;v:lLunlQi5QA8&quot;, &quot;v:2IUnjWjjw1o&quot;, &quot;v:nhtbycofPCc&quot;, &quot;r:Zero to MATLAB, Sec 4.1 and 4.6\u20134.10: for Loops (pp. 39\u201340 and 45\u201354)&quot;, &quot;r:while loop, MATLAB documentation&quot;, &quot;r:Zero to MATLAB, Sec 6.2\u20136.5: Nested Loops (pp. 76\u201384)&quot;, &quot;v:B4xDHuwgyvs&quot;, &quot;v:1Nbu6rU4VEQ&quot;, &quot;v:YUBkeC8fchw&quot;, &quot;v:WHYLlmw4wO8&quot;]"></p>
-        </a>
-        <a class="weekcard" href="week2.html">
-          <h3>Week 2</h3>
-          <p class="progress" data-ids="[&quot;r:Zero to MATLAB, Ch 8: Functions (pp. 93\u201399)&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 2: Matlab Programs&quot;, &quot;v:uLVJNrlBW5Y&quot;, &quot;v:dxRRl6Yh8-c&quot;, &quot;r:Anonymous functions, MATLAB documentation&quot;, &quot;v:qHTfGIqK04k&quot;, &quot;v:KRb4Oetbkq4&quot;, &quot;v:9mIsWGLMF4Y&quot;, &quot;v:3m1gJ-L7dHo&quot;, &quot;v:qY0aqMuFT3c&quot;, &quot;v:pFCVttATL50&quot;, &quot;v:pZDU1fHA4OA&quot;, &quot;v:OWD5sttUU88&quot;, &quot;v:OAiG-dX6dcQ&quot;, &quot;v:dzzYXya9s64&quot;, &quot;v:PMoi8QR-fDs&quot;, &quot;r:heaviside() MATLAB documentation&quot;, &quot;r:Heaviside/Unit Step Function, Wikipedia (optional)&quot;, &quot;v:G3txcntNZWQ&quot;, &quot;v:U5Jx2N0ezG4&quot;, &quot;v:QiqcFKPIwWQ&quot;, &quot;v:LXTBGlS3KBM&quot;, &quot;r:Zero to MATLAB, Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)&quot;, &quot;r:Techniques for Debugging MATLAB M-files, PDF (optional)&quot;, &quot;v:bHg7_d_D0_8&quot;, &quot;v:b1CFNSR3f40&quot;, &quot;v:03Lg60MTSdM&quot;]"></p>
-        </a>
-        <a class="weekcard" href="week3.html">
-          <h3>Week 3</h3>
-          <p class="progress" data-ids="[&quot;v:JJgJZzDawNo&quot;, &quot;v:P1NyusxiLEY&quot;, &quot;v:lI9g9rwwRtg&quot;, &quot;v:MRPWcAlhHAs&quot;, &quot;v:9IkSMr9ivPc&quot;, &quot;v:THIdS9IW714&quot;, &quot;v:nZOg15CLsWk&quot;, &quot;v:Ys1DgXpQgd4&quot;, &quot;v:HgdSAe8tqNs&quot;, &quot;v:A5AvITOu5jE&quot;, &quot;v:xN8TOBw2nGg&quot;, &quot;v:y0AjJeeWoNM&quot;, &quot;v:OvQBZ7JB49c&quot;, &quot;v:qlB3zagYYR8&quot;, &quot;v:NxTFpE16Fzk&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the \&quot;Drag coefficients\&quot; section)&quot;, &quot;r:Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113\u2013114)&quot;, &quot;v:nBqCxq3Kp3g&quot;, &quot;r:fit() MATLAB documentation&quot;, &quot;r:fit() postprocessing (read coeffvalues() and plot() docs)&quot;, &quot;v:7oa-XQ5IK6I&quot;, &quot;v:ZG2EIxMLyzY&quot;, &quot;r:List of library models for curve/surface fitting&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (\&quot;Drag coefficients\&quot; section and Exercise 20.2)&quot;, &quot;r:Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)&quot;, &quot;v:NE4zAVloQPI&quot;, &quot;v:pPDnvHlziQM&quot;, &quot;v:m5b-xEbpuiI&quot;, &quot;v:zeHw9t_uHh4&quot;, &quot;v:LOUYI84mog0&quot;, &quot;r:Linear Interpolation, Westerink, University of Notre Dame (PDF)&quot;, &quot;r:interp1() MATLAB documentation&quot;, &quot;v:Yrvch1CEEtk&quot;, &quot;v:eV_JDYaW9Jo&quot;, &quot;v:pY11wvM5i3o&quot;]"></p>
-        </a>
-        <a class="weekcard" href="week4.html">
-          <h3>Week 4</h3>
-          <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots&quot;, &quot;v:UovsP6ACfJQ&quot;, &quot;v:wGakH9DmmZU&quot;, &quot;v:Njyro3rv0XE&quot;, &quot;v:2Va6bcNQ-6A&quot;, &quot;v:qBZoadV3v2o&quot;, &quot;v:Zq-jTyxsWqc&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 3: Newton&#x27;s Method and Loops&quot;, &quot;v:Cavm4RduP80&quot;, &quot;v:MOineRasURA&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 4: Controlling Error and Conditional Statements&quot;, &quot;v:nW6tkLhBiIQ&quot;, &quot;v:DbZYXtFMV50&quot;, &quot;r:fzero() MATLAB documentation&quot;, &quot;v:e9SRGH-u_2g&quot;, &quot;v:2pnTsHo2qSM&quot;, &quot;v:aGTYUodsz0g&quot;, &quot;r:Moody chart, Wikipedia (optional)&quot;, &quot;v:B5aHPHHZWbE&quot;, &quot;v:SOq6UllvA1c&quot;]"></p>
-        </a>
-        <a class="weekcard" href="week5.html">
-          <h3>Week 5</h3>
-          <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the \&quot;Partial Derivatives\&quot; section)&quot;, &quot;v:CcDY8I9z2us&quot;, &quot;v:-2GGYsdim1A&quot;, &quot;v:IMYsqbV4CEg&quot;, &quot;v:JHtjmvLTGR4&quot;, &quot;v:e5JsPcfEC9s&quot;, &quot;v:eeW88rkKBD0&quot;, &quot;v:bneVK6GBBxE&quot;, &quot;v:PFDM-bwjq-s&quot;, &quot;v:Ta_LFoBSrQ0&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 21: Integration: Left, Right and Trapezoid Rules&quot;, &quot;v:OuvMKQGCIBc&quot;, &quot;r:trapz() MATLAB documentation&quot;, &quot;r:cumtrapz() MATLAB documentation&quot;, &quot;r:integral() MATLAB documentation&quot;, &quot;v:q9FxdW0tIDE&quot;, &quot;v:FV_fAFvwKwk&quot;, &quot;v:C-6f8klg_n8&quot;, &quot;v:CgSjAtgx_Lk&quot;, &quot;v:obpHjzM4vxs&quot;, &quot;v:gA7WfmAiyX0&quot;, &quot;v:dnmNhx7sJ5g&quot;, &quot;v:lSVQUod8QOU&quot;, &quot;v:UGHyO2brTcw&quot;]"></p>
-        </a>
-        <a class="weekcard" href="week6.html">
-          <h3>Week 6</h3>
-          <p class="progress" data-ids="[&quot;r:ode45() MATLAB documentation&quot;, &quot;v:2kaERUM27NM&quot;, &quot;r:Summary of ODE options, MATLAB documentation&quot;, &quot;v:HkWPMrqjsBU&quot;, &quot;v:IIth5JFIlHs&quot;, &quot;v:KVDGSkkPTMs&quot;, &quot;v:cmMDewgmtwM&quot;, &quot;v:Nn76G7HN3v0&quot;, &quot;v:EeeNJ5rEYdE&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 29: Reduction of Higher Order Equations to Systems&quot;, &quot;v:l_YND1hSUmY&quot;, &quot;r:A brief introduction to using ode45 in MATLAB, PDF (optional)&quot;, &quot;v:nPsOjOWotgQ&quot;, &quot;v:6g2PMZPU_jk&quot;, &quot;v:2b0MdaWBJtM&quot;, &quot;v:MqRgJBaJKII&quot;, &quot;v:6GgOQdrIRCk&quot;, &quot;v:6BqsahuUvFc&quot;, &quot;v:7v6fwxHKBcc&quot;, &quot;v:N8qKdETa3mw&quot;]"></p>
-        </a>
-  </div>
-  <h2 id="weeks-15">15-week schedule</h2>
-  <p>Checkmarks carry over between the two formats.</p>
-  <div class="weekgrid">
-    
-        <a class="weekcard" href="sem-week1.html">
-          <h3>Week 1</h3>
-          <p class="progress" data-ids="[&quot;v:xTyHBlfpBPI&quot;, &quot;v:2wmRbFlLDec&quot;, &quot;r:Crimes Against Matrices (PDF)&quot;, &quot;v:OwTsm3aCQMY&quot;, &quot;r:Zero to MATLAB, Ch 2\u20133: The Basics, Algorithms I (pp. 9\u201338)&quot;, &quot;v:qx6NQAIx7-Y&quot;, &quot;r:Zero to MATLAB, Sec 4.2\u20134.5: Arrays, Indexing, and the Colon Operator (pp. 40\u201345)&quot;, &quot;r:Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75\u201376)&quot;, &quot;r:Zero to MATLAB, Sec 10.1\u201310.4: Array Operations (pp. 109\u2013111)&quot;, &quot;v:mw-zAnGnEsM&quot;, &quot;r:Zero to MATLAB, Sec 7.1\u20137.2: Strings and fprintf (pp. 85\u201391)&quot;, &quot;v:P0X3iDqHYRw&quot;, &quot;r:Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54\u201356)&quot;, &quot;v:1bgfMs_44NE&quot;, &quot;v:mWJWb-uBwaU&quot;, &quot;v:1RgVqHmqwZo&quot;, &quot;v:X4wmyrQUi-8&quot;, &quot;v:Q2Qkd1mnGAc&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week2.html">
-          <h3>Week 2</h3>
-          <p class="progress" data-ids="[&quot;r:Zero to MATLAB, Ch 5: Logical Operations (pp. 61\u201373)&quot;, &quot;v:_RPRt4Dxlm8&quot;, &quot;v:Z_kzlvlARck&quot;, &quot;r:Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111\u2013112)&quot;, &quot;v:lLunlQi5QA8&quot;, &quot;v:2IUnjWjjw1o&quot;, &quot;v:nhtbycofPCc&quot;, &quot;r:Zero to MATLAB, Sec 4.1 and 4.6\u20134.10: for Loops (pp. 39\u201340 and 45\u201354)&quot;, &quot;r:while loop, MATLAB documentation&quot;, &quot;r:Zero to MATLAB, Sec 6.2\u20136.5: Nested Loops (pp. 76\u201384)&quot;, &quot;v:B4xDHuwgyvs&quot;, &quot;v:1Nbu6rU4VEQ&quot;, &quot;v:YUBkeC8fchw&quot;, &quot;v:WHYLlmw4wO8&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week3.html">
-          <h3>Week 3</h3>
-          <p class="progress" data-ids="[&quot;r:Zero to MATLAB, Ch 8: Functions (pp. 93\u201399)&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 2: Matlab Programs&quot;, &quot;v:uLVJNrlBW5Y&quot;, &quot;v:dxRRl6Yh8-c&quot;, &quot;v:9mIsWGLMF4Y&quot;, &quot;v:3m1gJ-L7dHo&quot;, &quot;v:qY0aqMuFT3c&quot;, &quot;v:pFCVttATL50&quot;, &quot;v:pZDU1fHA4OA&quot;, &quot;v:OWD5sttUU88&quot;, &quot;v:OAiG-dX6dcQ&quot;, &quot;v:dzzYXya9s64&quot;, &quot;v:PMoi8QR-fDs&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week4.html">
-          <h3>Week 4</h3>
-          <p class="progress" data-ids="[&quot;r:heaviside() MATLAB documentation&quot;, &quot;r:Heaviside/Unit Step Function, Wikipedia (optional)&quot;, &quot;v:G3txcntNZWQ&quot;, &quot;v:U5Jx2N0ezG4&quot;, &quot;v:QiqcFKPIwWQ&quot;, &quot;v:LXTBGlS3KBM&quot;, &quot;r:Zero to MATLAB, Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)&quot;, &quot;r:Techniques for Debugging MATLAB M-files, PDF (optional)&quot;, &quot;v:bHg7_d_D0_8&quot;, &quot;v:b1CFNSR3f40&quot;, &quot;v:03Lg60MTSdM&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week5.html">
-          <h3>Week 5</h3>
-          <p class="progress" data-ids="[&quot;v:JJgJZzDawNo&quot;, &quot;v:P1NyusxiLEY&quot;, &quot;v:lI9g9rwwRtg&quot;, &quot;v:MRPWcAlhHAs&quot;, &quot;v:9IkSMr9ivPc&quot;, &quot;v:THIdS9IW714&quot;, &quot;v:nZOg15CLsWk&quot;, &quot;v:Ys1DgXpQgd4&quot;, &quot;v:HgdSAe8tqNs&quot;, &quot;v:A5AvITOu5jE&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week6.html">
-          <h3>Week 6</h3>
-          <p class="progress" data-ids="[&quot;v:xN8TOBw2nGg&quot;, &quot;v:y0AjJeeWoNM&quot;, &quot;v:OvQBZ7JB49c&quot;, &quot;v:qlB3zagYYR8&quot;, &quot;v:NxTFpE16Fzk&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week7.html">
-          <h3>Week 7</h3>
-          <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the \&quot;Drag coefficients\&quot; section)&quot;, &quot;r:Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113\u2013114)&quot;, &quot;v:nBqCxq3Kp3g&quot;, &quot;r:fit() MATLAB documentation&quot;, &quot;r:fit() postprocessing (read coeffvalues() and plot() docs)&quot;, &quot;v:7oa-XQ5IK6I&quot;, &quot;v:ZG2EIxMLyzY&quot;, &quot;r:List of library models for curve/surface fitting&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (\&quot;Drag coefficients\&quot; section and Exercise 20.2)&quot;, &quot;r:Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)&quot;, &quot;v:NE4zAVloQPI&quot;, &quot;v:pPDnvHlziQM&quot;, &quot;v:m5b-xEbpuiI&quot;, &quot;v:zeHw9t_uHh4&quot;, &quot;v:LOUYI84mog0&quot;, &quot;r:Linear Interpolation, Westerink, University of Notre Dame (PDF)&quot;, &quot;r:interp1() MATLAB documentation&quot;, &quot;v:Yrvch1CEEtk&quot;, &quot;v:eV_JDYaW9Jo&quot;, &quot;v:pY11wvM5i3o&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week8.html">
-          <h3>Week 8</h3>
-          <p class="progress">Midterm Exam 1</p>
-        </a>
-        <a class="weekcard" href="sem-week9.html">
-          <h3>Week 9</h3>
-          <p class="progress" data-ids="[&quot;r:Anonymous functions, MATLAB documentation&quot;, &quot;v:qHTfGIqK04k&quot;, &quot;v:KRb4Oetbkq4&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots&quot;, &quot;v:UovsP6ACfJQ&quot;, &quot;v:wGakH9DmmZU&quot;, &quot;v:Njyro3rv0XE&quot;, &quot;v:2Va6bcNQ-6A&quot;, &quot;v:qBZoadV3v2o&quot;, &quot;v:Zq-jTyxsWqc&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week10.html">
-          <h3>Week 10</h3>
-          <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 3: Newton&#x27;s Method and Loops&quot;, &quot;v:Cavm4RduP80&quot;, &quot;v:MOineRasURA&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 4: Controlling Error and Conditional Statements&quot;, &quot;v:nW6tkLhBiIQ&quot;, &quot;v:DbZYXtFMV50&quot;, &quot;r:fzero() MATLAB documentation&quot;, &quot;v:e9SRGH-u_2g&quot;, &quot;v:2pnTsHo2qSM&quot;, &quot;v:aGTYUodsz0g&quot;, &quot;r:Moody chart, Wikipedia (optional)&quot;, &quot;v:B5aHPHHZWbE&quot;, &quot;v:SOq6UllvA1c&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week11.html">
-          <h3>Week 11</h3>
-          <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the \&quot;Partial Derivatives\&quot; section)&quot;, &quot;v:CcDY8I9z2us&quot;, &quot;v:-2GGYsdim1A&quot;, &quot;v:IMYsqbV4CEg&quot;, &quot;v:JHtjmvLTGR4&quot;, &quot;v:e5JsPcfEC9s&quot;, &quot;v:eeW88rkKBD0&quot;, &quot;v:bneVK6GBBxE&quot;, &quot;v:PFDM-bwjq-s&quot;, &quot;v:Ta_LFoBSrQ0&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week12.html">
-          <h3>Week 12</h3>
-          <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 21: Integration: Left, Right and Trapezoid Rules&quot;, &quot;v:OuvMKQGCIBc&quot;, &quot;r:trapz() MATLAB documentation&quot;, &quot;r:cumtrapz() MATLAB documentation&quot;, &quot;r:integral() MATLAB documentation&quot;, &quot;v:q9FxdW0tIDE&quot;, &quot;v:FV_fAFvwKwk&quot;, &quot;v:C-6f8klg_n8&quot;, &quot;v:CgSjAtgx_Lk&quot;, &quot;v:obpHjzM4vxs&quot;, &quot;v:gA7WfmAiyX0&quot;, &quot;v:dnmNhx7sJ5g&quot;, &quot;v:lSVQUod8QOU&quot;, &quot;v:UGHyO2brTcw&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week13.html">
-          <h3>Week 13</h3>
-          <p class="progress" data-ids="[&quot;r:ode45() MATLAB documentation&quot;, &quot;v:2kaERUM27NM&quot;, &quot;r:Summary of ODE options, MATLAB documentation&quot;, &quot;v:HkWPMrqjsBU&quot;, &quot;v:IIth5JFIlHs&quot;, &quot;v:KVDGSkkPTMs&quot;, &quot;v:cmMDewgmtwM&quot;, &quot;v:Nn76G7HN3v0&quot;, &quot;v:EeeNJ5rEYdE&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 29: Reduction of Higher Order Equations to Systems&quot;, &quot;v:l_YND1hSUmY&quot;, &quot;r:A brief introduction to using ode45 in MATLAB, PDF (optional)&quot;, &quot;v:nPsOjOWotgQ&quot;, &quot;v:6g2PMZPU_jk&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week14.html">
-          <h3>Week 14</h3>
-          <p class="progress" data-ids="[&quot;v:2b0MdaWBJtM&quot;, &quot;v:MqRgJBaJKII&quot;, &quot;v:6GgOQdrIRCk&quot;, &quot;v:6BqsahuUvFc&quot;, &quot;v:7v6fwxHKBcc&quot;, &quot;v:N8qKdETa3mw&quot;]"></p>
-        </a>
-        <a class="weekcard" href="sem-week15.html">
-          <h3>Week 15</h3>
-          <p class="progress">Midterm Exam 2</p>
-        </a>
-  </div>
+</div>
+
+<div class="schedules">
+<div class="wrap">
+  <section id="weeks-6">
+    <h2>6-week schedule</h2>
+    <ol class="weekcards">
+      <li><a href="week1.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><rect class="of" x="69" y="20" width="41" height="36" rx="3"/><rect class="mf" x="116" y="20" width="41" height="36" rx="3"/><rect class="mf" x="163" y="20" width="41" height="36" rx="3"/><rect class="mf" x="210" y="20" width="41" height="36" rx="3"/><rect class="mf" x="69" y="62" width="41" height="36" rx="3"/><rect class="of" x="116" y="62" width="41" height="36" rx="3"/><rect class="mf" x="163" y="62" width="41" height="36" rx="3"/><rect class="mf" x="210" y="62" width="41" height="36" rx="3"/><rect class="mf" x="69" y="104" width="41" height="36" rx="3"/><rect class="mf" x="116" y="104" width="41" height="36" rx="3"/><rect class="of" x="163" y="104" width="41" height="36" rx="3"/><rect class="mf" x="210" y="104" width="41" height="36" rx="3"/></svg>
+        <h3><span>Week 1</span> MATLAB basics</h3>
+        <p class="topics">Course introduction; MATLAB basics; Flow control</p>
+        <p class="progress" data-ids="[&quot;v:xTyHBlfpBPI&quot;, &quot;v:2wmRbFlLDec&quot;, &quot;r:Crimes Against Matrices (PDF)&quot;, &quot;v:OwTsm3aCQMY&quot;, &quot;r:Zero to MATLAB, Ch 2\u20133: The Basics, Algorithms I (pp. 9\u201338)&quot;, &quot;v:qx6NQAIx7-Y&quot;, &quot;r:Zero to MATLAB, Sec 4.2\u20134.5: Arrays, Indexing, and the Colon Operator (pp. 40\u201345)&quot;, &quot;r:Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75\u201376)&quot;, &quot;r:Zero to MATLAB, Sec 10.1\u201310.4: Array Operations (pp. 109\u2013111)&quot;, &quot;v:mw-zAnGnEsM&quot;, &quot;r:Zero to MATLAB, Sec 7.1\u20137.2: Strings and fprintf (pp. 85\u201391)&quot;, &quot;v:P0X3iDqHYRw&quot;, &quot;r:Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54\u201356)&quot;, &quot;v:1bgfMs_44NE&quot;, &quot;v:mWJWb-uBwaU&quot;, &quot;v:1RgVqHmqwZo&quot;, &quot;v:X4wmyrQUi-8&quot;, &quot;v:Q2Qkd1mnGAc&quot;, &quot;r:Zero to MATLAB, Ch 5: Logical Operations (pp. 61\u201373)&quot;, &quot;v:_RPRt4Dxlm8&quot;, &quot;v:Z_kzlvlARck&quot;, &quot;r:Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111\u2013112)&quot;, &quot;v:lLunlQi5QA8&quot;, &quot;v:2IUnjWjjw1o&quot;, &quot;v:nhtbycofPCc&quot;, &quot;r:Zero to MATLAB, Sec 4.1 and 4.6\u20134.10: for Loops (pp. 39\u201340 and 45\u201354)&quot;, &quot;r:while loop, MATLAB documentation&quot;, &quot;r:Zero to MATLAB, Sec 6.2\u20136.5: Nested Loops (pp. 76\u201384)&quot;, &quot;v:B4xDHuwgyvs&quot;, &quot;v:1Nbu6rU4VEQ&quot;, &quot;v:YUBkeC8fchw&quot;, &quot;v:WHYLlmw4wO8&quot;]"></p>
+      </a></li>
+      <li><a href="week2.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><rect class="mf" x="110" y="38" width="100" height="84" rx="6"/><text class="fx" x="160" y="90">f(x)</text><path class="o" d="M28 60H98M28 100H98M210 80H282"/><path class="of" d="M110 60L96 52V68ZM110 100L96 92V108ZM296 80L280 71V89Z"/></svg>
+        <h3><span>Week 2</span> Functions and modeling</h3>
+        <p class="topics">Function .m files; Anonymous functions; Software development; Programming examples; Unit step function; Mathematical modeling and debugging; Numerical errors</p>
+        <p class="progress" data-ids="[&quot;r:Zero to MATLAB, Ch 8: Functions (pp. 93\u201399)&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 2: Matlab Programs&quot;, &quot;v:uLVJNrlBW5Y&quot;, &quot;v:dxRRl6Yh8-c&quot;, &quot;r:Anonymous functions, MATLAB documentation&quot;, &quot;v:qHTfGIqK04k&quot;, &quot;v:KRb4Oetbkq4&quot;, &quot;v:9mIsWGLMF4Y&quot;, &quot;v:3m1gJ-L7dHo&quot;, &quot;v:qY0aqMuFT3c&quot;, &quot;v:pFCVttATL50&quot;, &quot;v:pZDU1fHA4OA&quot;, &quot;v:OWD5sttUU88&quot;, &quot;v:OAiG-dX6dcQ&quot;, &quot;v:dzzYXya9s64&quot;, &quot;v:PMoi8QR-fDs&quot;, &quot;r:heaviside() MATLAB documentation&quot;, &quot;r:Heaviside/Unit Step Function, Wikipedia (optional)&quot;, &quot;v:G3txcntNZWQ&quot;, &quot;v:U5Jx2N0ezG4&quot;, &quot;v:QiqcFKPIwWQ&quot;, &quot;v:LXTBGlS3KBM&quot;, &quot;r:Zero to MATLAB, Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)&quot;, &quot;r:Techniques for Debugging MATLAB M-files, PDF (optional)&quot;, &quot;v:bHg7_d_D0_8&quot;, &quot;v:b1CFNSR3f40&quot;, &quot;v:03Lg60MTSdM&quot;]"></p>
+      </a></li>
+      <li><a href="week3.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><polyline class="m" points="40.0,130.0 284.0,35.0"/><circle class="dot" cx="55" cy="115" r="6"/><circle class="dot" cx="95" cy="119" r="6"/><circle class="dot" cx="130" cy="83" r="6"/><circle class="dot" cx="170" cy="87" r="6"/><circle class="dot" cx="205" cy="60" r="6"/><circle class="dot" cx="245" cy="61" r="6"/><circle class="dot" cx="272" cy="32" r="6"/></svg>
+        <h3><span>Week 3</span> Linear systems and curve fitting</h3>
+        <p class="topics">Linear algebra and solving linear systems; Linear systems examples; Matrix inverse and norms; Curve fitting; Nonlinear regression and interpolation</p>
+        <p class="progress" data-ids="[&quot;v:JJgJZzDawNo&quot;, &quot;v:P1NyusxiLEY&quot;, &quot;v:lI9g9rwwRtg&quot;, &quot;v:MRPWcAlhHAs&quot;, &quot;v:9IkSMr9ivPc&quot;, &quot;v:THIdS9IW714&quot;, &quot;v:nZOg15CLsWk&quot;, &quot;v:Ys1DgXpQgd4&quot;, &quot;v:HgdSAe8tqNs&quot;, &quot;v:A5AvITOu5jE&quot;, &quot;v:xN8TOBw2nGg&quot;, &quot;v:y0AjJeeWoNM&quot;, &quot;v:OvQBZ7JB49c&quot;, &quot;v:qlB3zagYYR8&quot;, &quot;v:NxTFpE16Fzk&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the \&quot;Drag coefficients\&quot; section)&quot;, &quot;r:Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113\u2013114)&quot;, &quot;v:nBqCxq3Kp3g&quot;, &quot;r:fit() MATLAB documentation&quot;, &quot;r:fit() postprocessing (read coeffvalues() and plot() docs)&quot;, &quot;v:7oa-XQ5IK6I&quot;, &quot;v:ZG2EIxMLyzY&quot;, &quot;r:List of library models for curve/surface fitting&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (\&quot;Drag coefficients\&quot; section and Exercise 20.2)&quot;, &quot;r:Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)&quot;, &quot;v:NE4zAVloQPI&quot;, &quot;v:pPDnvHlziQM&quot;, &quot;v:m5b-xEbpuiI&quot;, &quot;v:zeHw9t_uHh4&quot;, &quot;v:LOUYI84mog0&quot;, &quot;r:Linear Interpolation, Westerink, University of Notre Dame (PDF)&quot;, &quot;r:interp1() MATLAB documentation&quot;, &quot;v:Yrvch1CEEtk&quot;, &quot;v:eV_JDYaW9Jo&quot;, &quot;v:pY11wvM5i3o&quot;]"></p>
+      </a></li>
+      <li><a href="week4.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 110H292M30 140V18"/><polyline class="m" points="30.0,118.0 35.0,118.0 40.0,118.0 45.0,118.0 50.0,118.0 55.0,117.9 60.0,117.8 65.0,117.7 70.0,117.6 75.0,117.4 80.0,117.2 85.0,117.0 90.0,116.7 95.0,116.3 100.0,115.9 105.0,115.4 110.0,114.9 115.0,114.2 120.0,113.5 125.0,112.8 130.0,111.9 135.0,110.9 140.0,109.9 145.0,108.7 150.0,107.4 155.0,106.1 160.0,104.6 165.0,103.0 170.0,101.2 175.0,99.4 180.0,97.4 185.0,95.2 190.0,93.0 195.0,90.5 200.0,88.0 205.0,85.2 210.0,82.4 215.0,79.3 220.0,76.1 225.0,72.7 230.0,69.1 235.0,65.4 240.0,61.4 245.0,57.3 250.0,52.9 255.0,48.4 260.0,43.6 265.0,38.7 270.0,33.5 275.0,28.1 280.0,22.5 285.0,16.7 290.0,10.6"/><path class="o" d="M282 20L205 110"/><path class="dash" d="M205 110V85"/><circle class="dot" cx="282" cy="20" r="6"/><path class="o" d="M205 85L161 110"/><path class="dash" d="M161 110V104"/><circle class="dot" cx="205" cy="85" r="6"/><circle class="dot" cx="161" cy="104" r="6"/></svg>
+        <h3><span>Week 4</span> Root finding</h3>
+        <p class="topics">Midterm Exam 1; Root finding: graphical and bisection methods; Newton-Raphson method; The fzero() function; Moody diagram</p>
+        <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots&quot;, &quot;v:UovsP6ACfJQ&quot;, &quot;v:wGakH9DmmZU&quot;, &quot;v:Njyro3rv0XE&quot;, &quot;v:2Va6bcNQ-6A&quot;, &quot;v:qBZoadV3v2o&quot;, &quot;v:Zq-jTyxsWqc&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 3: Newton&#x27;s Method and Loops&quot;, &quot;v:Cavm4RduP80&quot;, &quot;v:MOineRasURA&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 4: Controlling Error and Conditional Statements&quot;, &quot;v:nW6tkLhBiIQ&quot;, &quot;v:DbZYXtFMV50&quot;, &quot;r:fzero() MATLAB documentation&quot;, &quot;v:e9SRGH-u_2g&quot;, &quot;v:2pnTsHo2qSM&quot;, &quot;v:aGTYUodsz0g&quot;, &quot;r:Moody chart, Wikipedia (optional)&quot;, &quot;v:B5aHPHHZWbE&quot;, &quot;v:SOq6UllvA1c&quot;]"></p>
+      </a></li>
+      <li><a href="week5.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><path class="slab" d="M48 140V95L86 70V140Z"/><path class="slab" d="M86 140V70L124 52V140Z"/><path class="slab" d="M124 140V52L162 47V140Z"/><path class="slab" d="M162 140V47L200 56V140Z"/><path class="slab" d="M200 140V56L238 77V140Z"/><path class="slab" d="M238 140V77L276 103V140Z"/><polyline class="m" points="48.0,95.0 86.0,69.9 124.0,52.2 162.0,47.2 200.0,56.2 238.0,76.7 276.0,102.6"/></svg>
+        <h3><span>Week 5</span> Differentiation and integration</h3>
+        <p class="topics">Numerical differentiation; Unit pulse and delta functions; Trapezoidal rule; Introduction to ODEs</p>
+        <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the \&quot;Partial Derivatives\&quot; section)&quot;, &quot;v:CcDY8I9z2us&quot;, &quot;v:-2GGYsdim1A&quot;, &quot;v:IMYsqbV4CEg&quot;, &quot;v:JHtjmvLTGR4&quot;, &quot;v:e5JsPcfEC9s&quot;, &quot;v:eeW88rkKBD0&quot;, &quot;v:bneVK6GBBxE&quot;, &quot;v:PFDM-bwjq-s&quot;, &quot;v:Ta_LFoBSrQ0&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 21: Integration: Left, Right and Trapezoid Rules&quot;, &quot;v:OuvMKQGCIBc&quot;, &quot;r:trapz() MATLAB documentation&quot;, &quot;r:cumtrapz() MATLAB documentation&quot;, &quot;r:integral() MATLAB documentation&quot;, &quot;v:q9FxdW0tIDE&quot;, &quot;v:FV_fAFvwKwk&quot;, &quot;v:C-6f8klg_n8&quot;, &quot;v:CgSjAtgx_Lk&quot;, &quot;v:obpHjzM4vxs&quot;, &quot;v:gA7WfmAiyX0&quot;, &quot;v:dnmNhx7sJ5g&quot;, &quot;v:lSVQUod8QOU&quot;, &quot;v:UGHyO2brTcw&quot;]"></p>
+      </a></li>
+      <li><a href="week6.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><polyline class="o" points="30.0,26.0 33.0,28.4 36.0,32.5 39.0,37.9 42.0,44.4 45.0,51.8 48.0,59.9 51.0,68.2 54.0,76.6 57.0,84.8 60.0,92.5 63.0,99.6 66.0,105.7 69.0,110.9 72.0,115.0 75.0,117.9 78.0,119.6 81.0,120.1 84.0,119.5 87.0,117.8 90.0,115.1 93.0,111.6 96.0,107.5 99.0,102.8 102.0,97.8 105.0,92.7 108.0,87.5 111.0,82.5 114.0,77.9 117.0,73.6 120.0,69.9 123.0,66.9 126.0,64.5 129.0,62.9 132.0,62.0 135.0,61.8 138.0,62.3 141.0,63.5 144.0,65.2 147.0,67.5 150.0,70.1 153.0,73.0 156.0,76.1 159.0,79.3 162.0,82.4 165.0,85.5 168.0,88.3 171.0,90.9 174.0,93.1 177.0,94.9 180.0,96.2 183.0,97.2 186.0,97.6 189.0,97.6 192.0,97.2 195.0,96.4 198.0,95.3 201.0,93.9 204.0,92.2 207.0,90.4 210.0,88.5 213.0,86.5 216.0,84.6 219.0,82.7 222.0,81.0 225.0,79.5 228.0,78.2 231.0,77.1 234.0,76.3 237.0,75.8 240.0,75.6 243.0,75.6 246.0,75.9 249.0,76.5 252.0,77.2 255.0,78.1 258.0,79.2 261.0,80.3 264.0,81.5 267.0,82.7 270.0,83.9 273.0,85.0 276.0,86.0 279.0,86.9 282.0,87.7 285.0,88.3 288.0,88.8"/></svg>
+        <h3><span>Week 6</span> Differential equations</h3>
+        <p class="topics">Solving ODEs with ode45(); Higher-order ODEs as first-order systems; Applying ODEs to engineering problems; Midterm Exam 2</p>
+        <p class="progress" data-ids="[&quot;r:ode45() MATLAB documentation&quot;, &quot;v:2kaERUM27NM&quot;, &quot;r:Summary of ODE options, MATLAB documentation&quot;, &quot;v:HkWPMrqjsBU&quot;, &quot;v:IIth5JFIlHs&quot;, &quot;v:KVDGSkkPTMs&quot;, &quot;v:cmMDewgmtwM&quot;, &quot;v:Nn76G7HN3v0&quot;, &quot;v:EeeNJ5rEYdE&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 29: Reduction of Higher Order Equations to Systems&quot;, &quot;v:l_YND1hSUmY&quot;, &quot;r:A brief introduction to using ode45 in MATLAB, PDF (optional)&quot;, &quot;v:nPsOjOWotgQ&quot;, &quot;v:6g2PMZPU_jk&quot;, &quot;v:2b0MdaWBJtM&quot;, &quot;v:MqRgJBaJKII&quot;, &quot;v:6GgOQdrIRCk&quot;, &quot;v:6BqsahuUvFc&quot;, &quot;v:7v6fwxHKBcc&quot;, &quot;v:N8qKdETa3mw&quot;]"></p>
+      </a></li>
+    </ol>
+  </section>
+  <section id="weeks-15">
+    <h2>15-week schedule</h2>
+    <p>Checkmarks carry over between the two formats.</p>
+    <ol class="weekcards">
+      <li><a href="sem-week1.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><rect class="of" x="69" y="20" width="41" height="36" rx="3"/><rect class="mf" x="116" y="20" width="41" height="36" rx="3"/><rect class="mf" x="163" y="20" width="41" height="36" rx="3"/><rect class="mf" x="210" y="20" width="41" height="36" rx="3"/><rect class="mf" x="69" y="62" width="41" height="36" rx="3"/><rect class="of" x="116" y="62" width="41" height="36" rx="3"/><rect class="mf" x="163" y="62" width="41" height="36" rx="3"/><rect class="mf" x="210" y="62" width="41" height="36" rx="3"/><rect class="mf" x="69" y="104" width="41" height="36" rx="3"/><rect class="mf" x="116" y="104" width="41" height="36" rx="3"/><rect class="of" x="163" y="104" width="41" height="36" rx="3"/><rect class="mf" x="210" y="104" width="41" height="36" rx="3"/></svg>
+        <h3><span>Week 1</span> MATLAB basics</h3>
+        <p class="topics">Course introduction; MATLAB basics</p>
+        <p class="progress" data-ids="[&quot;v:xTyHBlfpBPI&quot;, &quot;v:2wmRbFlLDec&quot;, &quot;r:Crimes Against Matrices (PDF)&quot;, &quot;v:OwTsm3aCQMY&quot;, &quot;r:Zero to MATLAB, Ch 2\u20133: The Basics, Algorithms I (pp. 9\u201338)&quot;, &quot;v:qx6NQAIx7-Y&quot;, &quot;r:Zero to MATLAB, Sec 4.2\u20134.5: Arrays, Indexing, and the Colon Operator (pp. 40\u201345)&quot;, &quot;r:Zero to MATLAB, Sec 6.1: Indexing in Two Dimensions (pp. 75\u201376)&quot;, &quot;r:Zero to MATLAB, Sec 10.1\u201310.4: Array Operations (pp. 109\u2013111)&quot;, &quot;v:mw-zAnGnEsM&quot;, &quot;r:Zero to MATLAB, Sec 7.1\u20137.2: Strings and fprintf (pp. 85\u201391)&quot;, &quot;v:P0X3iDqHYRw&quot;, &quot;r:Zero to MATLAB, Sec 4.11: Plot Formatting (pp. 54\u201356)&quot;, &quot;v:1bgfMs_44NE&quot;, &quot;v:mWJWb-uBwaU&quot;, &quot;v:1RgVqHmqwZo&quot;, &quot;v:X4wmyrQUi-8&quot;, &quot;v:Q2Qkd1mnGAc&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week2.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><rect class="mf" x="24" y="62" width="62" height="36" rx="18"/><path class="m" d="M86 80H122M206 80H238"/><path class="of" d="M164 42L206 80L164 118L122 80Z"/><rect class="mf" x="238" y="62" width="58" height="36" rx="3"/><path class="m" d="M267 62V24H104V74"/><path class="mf" d="M104 82L97 68H111Z"/></svg>
+        <h3><span>Week 2</span> Flow control</h3>
+        
+        <p class="progress" data-ids="[&quot;r:Zero to MATLAB, Ch 5: Logical Operations (pp. 61\u201373)&quot;, &quot;v:_RPRt4Dxlm8&quot;, &quot;v:Z_kzlvlARck&quot;, &quot;r:Zero to MATLAB, Sec 10.5: Logical Indexing (pp. 111\u2013112)&quot;, &quot;v:lLunlQi5QA8&quot;, &quot;v:2IUnjWjjw1o&quot;, &quot;v:nhtbycofPCc&quot;, &quot;r:Zero to MATLAB, Sec 4.1 and 4.6\u20134.10: for Loops (pp. 39\u201340 and 45\u201354)&quot;, &quot;r:while loop, MATLAB documentation&quot;, &quot;r:Zero to MATLAB, Sec 6.2\u20136.5: Nested Loops (pp. 76\u201384)&quot;, &quot;v:B4xDHuwgyvs&quot;, &quot;v:1Nbu6rU4VEQ&quot;, &quot;v:YUBkeC8fchw&quot;, &quot;v:WHYLlmw4wO8&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week3.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><rect class="mf" x="110" y="38" width="100" height="84" rx="6"/><text class="fx" x="160" y="90">f(x)</text><path class="o" d="M28 60H98M28 100H98M210 80H282"/><path class="of" d="M110 60L96 52V68ZM110 100L96 92V108ZM296 80L280 71V89Z"/></svg>
+        <h3><span>Week 3</span> Functions</h3>
+        <p class="topics">Function .m files; Software development; Programming examples</p>
+        <p class="progress" data-ids="[&quot;r:Zero to MATLAB, Ch 8: Functions (pp. 93\u201399)&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 2: Matlab Programs&quot;, &quot;v:uLVJNrlBW5Y&quot;, &quot;v:dxRRl6Yh8-c&quot;, &quot;v:9mIsWGLMF4Y&quot;, &quot;v:3m1gJ-L7dHo&quot;, &quot;v:qY0aqMuFT3c&quot;, &quot;v:pFCVttATL50&quot;, &quot;v:pZDU1fHA4OA&quot;, &quot;v:OWD5sttUU88&quot;, &quot;v:OAiG-dX6dcQ&quot;, &quot;v:dzzYXya9s64&quot;, &quot;v:PMoi8QR-fDs&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week4.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><polyline class="o" points="30.0,112.0 150.0,112.0 150.0,45.0 288.0,45.0"/></svg>
+        <h3><span>Week 4</span> Modeling and numerical errors</h3>
+        <p class="topics">Unit step function; Mathematical modeling and debugging; Numerical errors</p>
+        <p class="progress" data-ids="[&quot;r:heaviside() MATLAB documentation&quot;, &quot;r:Heaviside/Unit Step Function, Wikipedia (optional)&quot;, &quot;v:G3txcntNZWQ&quot;, &quot;v:U5Jx2N0ezG4&quot;, &quot;v:QiqcFKPIwWQ&quot;, &quot;v:LXTBGlS3KBM&quot;, &quot;r:Zero to MATLAB, Sec 2.7, 4.13, 5.8, and 8.4: Common Errors (pp. 26, 56, 72, and 98)&quot;, &quot;r:Techniques for Debugging MATLAB M-files, PDF (optional)&quot;, &quot;v:bHg7_d_D0_8&quot;, &quot;v:b1CFNSR3f40&quot;, &quot;v:03Lg60MTSdM&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week5.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><polyline class="m" points="42.0,126.0 284.0,32.0"/><polyline class="o" points="42.0,34.0 284.0,118.0"/><circle class="dot" cx="167" cy="77" r="8"/></svg>
+        <h3><span>Week 5</span> Linear systems</h3>
+        <p class="topics">Linear algebra and solving linear systems; Linear systems examples</p>
+        <p class="progress" data-ids="[&quot;v:JJgJZzDawNo&quot;, &quot;v:P1NyusxiLEY&quot;, &quot;v:lI9g9rwwRtg&quot;, &quot;v:MRPWcAlhHAs&quot;, &quot;v:9IkSMr9ivPc&quot;, &quot;v:THIdS9IW714&quot;, &quot;v:nZOg15CLsWk&quot;, &quot;v:Ys1DgXpQgd4&quot;, &quot;v:HgdSAe8tqNs&quot;, &quot;v:A5AvITOu5jE&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week6.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M60 80H260M160 12V148"/><rect class="m" x="102" y="22" width="116" height="116"/><circle class="o" cx="160" cy="80" r="58"/><path class="m" d="M160 22L218 80L160 138L102 80Z"/></svg>
+        <h3><span>Week 6</span> Matrix inverse and norms</h3>
+        
+        <p class="progress" data-ids="[&quot;v:xN8TOBw2nGg&quot;, &quot;v:y0AjJeeWoNM&quot;, &quot;v:OvQBZ7JB49c&quot;, &quot;v:qlB3zagYYR8&quot;, &quot;v:NxTFpE16Fzk&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week7.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><polyline class="m" points="40.0,130.0 284.0,35.0"/><circle class="dot" cx="55" cy="115" r="6"/><circle class="dot" cx="95" cy="119" r="6"/><circle class="dot" cx="130" cy="83" r="6"/><circle class="dot" cx="170" cy="87" r="6"/><circle class="dot" cx="205" cy="60" r="6"/><circle class="dot" cx="245" cy="61" r="6"/><circle class="dot" cx="272" cy="32" r="6"/></svg>
+        <h3><span>Week 7</span> Curve fitting</h3>
+        <p class="topics">Curve fitting; Nonlinear regression and interpolation</p>
+        <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (only up to the \&quot;Drag coefficients\&quot; section)&quot;, &quot;r:Zero to MATLAB, Sec 11.2: Fitting Data (pp. 113\u2013114)&quot;, &quot;v:nBqCxq3Kp3g&quot;, &quot;r:fit() MATLAB documentation&quot;, &quot;r:fit() postprocessing (read coeffvalues() and plot() docs)&quot;, &quot;v:7oa-XQ5IK6I&quot;, &quot;v:ZG2EIxMLyzY&quot;, &quot;r:List of library models for curve/surface fitting&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 20: Least Squares Fitting (\&quot;Drag coefficients\&quot; section and Exercise 20.2)&quot;, &quot;r:Zero to MATLAB, Sec 11.3: Nonlinear Data (p. 115)&quot;, &quot;v:NE4zAVloQPI&quot;, &quot;v:pPDnvHlziQM&quot;, &quot;v:m5b-xEbpuiI&quot;, &quot;v:zeHw9t_uHh4&quot;, &quot;v:LOUYI84mog0&quot;, &quot;r:Linear Interpolation, Westerink, University of Notre Dame (PDF)&quot;, &quot;r:interp1() MATLAB documentation&quot;, &quot;v:Yrvch1CEEtk&quot;, &quot;v:eV_JDYaW9Jo&quot;, &quot;v:pY11wvM5i3o&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week8.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><rect class="paper" x="108" y="14" width="104" height="134" rx="4"/><path class="m" d="M148 44H196"/><path class="o" d="M122 44L128 50L138 37"/><path class="m" d="M148 80H196"/><path class="o" d="M122 80L128 86L138 73"/><path class="m" d="M148 116H196"/><path class="o" d="M122 116L128 122L138 109"/></svg>
+        <h3><span>Week 8</span> Midterm Exam 1</h3>
+        
+        
+      </a></li>
+      <li><a href="sem-week9.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 85H292M30 140V18"/><polyline class="m" points="30.0,122.0 36.0,122.0 42.0,121.8 48.0,121.6 54.0,121.2 60.0,120.8 66.0,120.2 72.0,119.6 78.0,118.8 84.0,118.0 90.0,117.0 96.0,116.0 102.0,114.8 108.0,113.6 114.0,112.2 120.0,110.8 126.0,109.3 132.0,107.6 138.0,105.9 144.0,104.0 150.0,102.1 156.0,100.1 162.0,97.9 168.0,95.7 174.0,93.3 180.0,90.9 186.0,88.4 192.0,85.7 198.0,83.0 204.0,80.2 210.0,77.2 216.0,74.2 222.0,71.0 228.0,67.8 234.0,64.5 240.0,61.0 246.0,57.5 252.0,53.9 258.0,50.2 264.0,46.3 270.0,42.4 276.0,38.4 282.0,34.2 288.0,30.0"/><path class="o" d="M80 104H280M80 98V110M280 98V110"/><path class="o" d="M180 120H280M180 114V126M280 114V126"/><path class="o" d="M180 136H230M180 130V142M230 130V142"/><circle class="dot" cx="193" cy="85" r="6"/></svg>
+        <h3><span>Week 9</span> Root finding</h3>
+        <p class="topics">Anonymous functions; Root finding: graphical and bisection methods</p>
+        <p class="progress" data-ids="[&quot;r:Anonymous functions, MATLAB documentation&quot;, &quot;v:qHTfGIqK04k&quot;, &quot;v:KRb4Oetbkq4&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 5: The Bisection Method and Locating Roots&quot;, &quot;v:UovsP6ACfJQ&quot;, &quot;v:wGakH9DmmZU&quot;, &quot;v:Njyro3rv0XE&quot;, &quot;v:2Va6bcNQ-6A&quot;, &quot;v:qBZoadV3v2o&quot;, &quot;v:Zq-jTyxsWqc&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week10.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 110H292M30 140V18"/><polyline class="m" points="30.0,118.0 35.0,118.0 40.0,118.0 45.0,118.0 50.0,118.0 55.0,117.9 60.0,117.8 65.0,117.7 70.0,117.6 75.0,117.4 80.0,117.2 85.0,117.0 90.0,116.7 95.0,116.3 100.0,115.9 105.0,115.4 110.0,114.9 115.0,114.2 120.0,113.5 125.0,112.8 130.0,111.9 135.0,110.9 140.0,109.9 145.0,108.7 150.0,107.4 155.0,106.1 160.0,104.6 165.0,103.0 170.0,101.2 175.0,99.4 180.0,97.4 185.0,95.2 190.0,93.0 195.0,90.5 200.0,88.0 205.0,85.2 210.0,82.4 215.0,79.3 220.0,76.1 225.0,72.7 230.0,69.1 235.0,65.4 240.0,61.4 245.0,57.3 250.0,52.9 255.0,48.4 260.0,43.6 265.0,38.7 270.0,33.5 275.0,28.1 280.0,22.5 285.0,16.7 290.0,10.6"/><path class="o" d="M282 20L205 110"/><path class="dash" d="M205 110V85"/><circle class="dot" cx="282" cy="20" r="6"/><path class="o" d="M205 85L161 110"/><path class="dash" d="M161 110V104"/><circle class="dot" cx="205" cy="85" r="6"/><circle class="dot" cx="161" cy="104" r="6"/></svg>
+        <h3><span>Week 10</span> Newton-Raphson method</h3>
+        <p class="topics">Newton-Raphson method; The fzero() function; Moody diagram</p>
+        <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 3: Newton&#x27;s Method and Loops&quot;, &quot;v:Cavm4RduP80&quot;, &quot;v:MOineRasURA&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 4: Controlling Error and Conditional Statements&quot;, &quot;v:nW6tkLhBiIQ&quot;, &quot;v:DbZYXtFMV50&quot;, &quot;r:fzero() MATLAB documentation&quot;, &quot;v:e9SRGH-u_2g&quot;, &quot;v:2pnTsHo2qSM&quot;, &quot;v:aGTYUodsz0g&quot;, &quot;r:Moody chart, Wikipedia (optional)&quot;, &quot;v:B5aHPHHZWbE&quot;, &quot;v:SOq6UllvA1c&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week11.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><polyline class="m" points="30.0,128.0 35.0,123.6 40.0,119.2 45.0,114.8 50.0,110.5 55.0,106.2 60.0,102.0 65.0,97.8 70.0,93.7 75.0,89.7 80.0,85.8 85.0,82.0 90.0,78.3 95.0,74.7 100.0,71.3 105.0,68.0 110.0,64.9 115.0,61.9 120.0,59.1 125.0,56.4 130.0,54.0 135.0,51.7 140.0,49.6 145.0,47.7 150.0,46.0 155.0,44.5 160.0,43.2 165.0,42.1 170.0,41.3 175.0,40.6 180.0,40.2 185.0,40.0 190.0,40.0 195.0,40.3 200.0,40.7 205.0,41.4 210.0,42.3 215.0,43.4 220.0,44.7 225.0,46.3 230.0,48.0 235.0,49.9 240.0,52.0 245.0,54.4 250.0,56.9 255.0,59.5 260.0,62.4 265.0,65.4 270.0,68.6 275.0,71.9 280.0,75.3 285.0,78.9 290.0,82.6"/><polyline class="o" points="48.0,102.9 182.0,20.7"/><circle class="dot" cx="110" cy="65" r="7"/></svg>
+        <h3><span>Week 11</span> Numerical differentiation</h3>
+        <p class="topics">Numerical differentiation; Unit pulse and delta functions</p>
+        <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 27: Numerical Differentiation (skip the \&quot;Partial Derivatives\&quot; section)&quot;, &quot;v:CcDY8I9z2us&quot;, &quot;v:-2GGYsdim1A&quot;, &quot;v:IMYsqbV4CEg&quot;, &quot;v:JHtjmvLTGR4&quot;, &quot;v:e5JsPcfEC9s&quot;, &quot;v:eeW88rkKBD0&quot;, &quot;v:bneVK6GBBxE&quot;, &quot;v:PFDM-bwjq-s&quot;, &quot;v:Ta_LFoBSrQ0&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week12.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><path class="slab" d="M48 140V95L86 70V140Z"/><path class="slab" d="M86 140V70L124 52V140Z"/><path class="slab" d="M124 140V52L162 47V140Z"/><path class="slab" d="M162 140V47L200 56V140Z"/><path class="slab" d="M200 140V56L238 77V140Z"/><path class="slab" d="M238 140V77L276 103V140Z"/><polyline class="m" points="48.0,95.0 86.0,69.9 124.0,52.2 162.0,47.2 200.0,56.2 238.0,76.7 276.0,102.6"/></svg>
+        <h3><span>Week 12</span> Numerical integration</h3>
+        <p class="topics">Trapezoidal rule; Introduction to ODEs</p>
+        <p class="progress" data-ids="[&quot;r:Young &amp; Mohlenkamp, Lecture 21: Integration: Left, Right and Trapezoid Rules&quot;, &quot;v:OuvMKQGCIBc&quot;, &quot;r:trapz() MATLAB documentation&quot;, &quot;r:cumtrapz() MATLAB documentation&quot;, &quot;r:integral() MATLAB documentation&quot;, &quot;v:q9FxdW0tIDE&quot;, &quot;v:FV_fAFvwKwk&quot;, &quot;v:C-6f8klg_n8&quot;, &quot;v:CgSjAtgx_Lk&quot;, &quot;v:obpHjzM4vxs&quot;, &quot;v:gA7WfmAiyX0&quot;, &quot;v:dnmNhx7sJ5g&quot;, &quot;v:lSVQUod8QOU&quot;, &quot;v:UGHyO2brTcw&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week13.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 140H292M30 140V18"/><polyline class="o" points="30.0,26.0 33.0,28.4 36.0,32.5 39.0,37.9 42.0,44.4 45.0,51.8 48.0,59.9 51.0,68.2 54.0,76.6 57.0,84.8 60.0,92.5 63.0,99.6 66.0,105.7 69.0,110.9 72.0,115.0 75.0,117.9 78.0,119.6 81.0,120.1 84.0,119.5 87.0,117.8 90.0,115.1 93.0,111.6 96.0,107.5 99.0,102.8 102.0,97.8 105.0,92.7 108.0,87.5 111.0,82.5 114.0,77.9 117.0,73.6 120.0,69.9 123.0,66.9 126.0,64.5 129.0,62.9 132.0,62.0 135.0,61.8 138.0,62.3 141.0,63.5 144.0,65.2 147.0,67.5 150.0,70.1 153.0,73.0 156.0,76.1 159.0,79.3 162.0,82.4 165.0,85.5 168.0,88.3 171.0,90.9 174.0,93.1 177.0,94.9 180.0,96.2 183.0,97.2 186.0,97.6 189.0,97.6 192.0,97.2 195.0,96.4 198.0,95.3 201.0,93.9 204.0,92.2 207.0,90.4 210.0,88.5 213.0,86.5 216.0,84.6 219.0,82.7 222.0,81.0 225.0,79.5 228.0,78.2 231.0,77.1 234.0,76.3 237.0,75.8 240.0,75.6 243.0,75.6 246.0,75.9 249.0,76.5 252.0,77.2 255.0,78.1 258.0,79.2 261.0,80.3 264.0,81.5 267.0,82.7 270.0,83.9 273.0,85.0 276.0,86.0 279.0,86.9 282.0,87.7 285.0,88.3 288.0,88.8"/></svg>
+        <h3><span>Week 13</span> Solving ODEs</h3>
+        <p class="topics">Solving ODEs with ode45(); Higher-order ODEs as first-order systems</p>
+        <p class="progress" data-ids="[&quot;r:ode45() MATLAB documentation&quot;, &quot;v:2kaERUM27NM&quot;, &quot;r:Summary of ODE options, MATLAB documentation&quot;, &quot;v:HkWPMrqjsBU&quot;, &quot;v:IIth5JFIlHs&quot;, &quot;v:KVDGSkkPTMs&quot;, &quot;v:cmMDewgmtwM&quot;, &quot;v:Nn76G7HN3v0&quot;, &quot;v:EeeNJ5rEYdE&quot;, &quot;r:Young &amp; Mohlenkamp, Lecture 29: Reduction of Higher Order Equations to Systems&quot;, &quot;v:l_YND1hSUmY&quot;, &quot;r:A brief introduction to using ode45 in MATLAB, PDF (optional)&quot;, &quot;v:nPsOjOWotgQ&quot;, &quot;v:6g2PMZPU_jk&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week14.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><path class="axis" d="M30 80H292M160 10V150"/><polyline class="o" points="275.5,80.0 273.4,73.5 270.3,67.2 266.1,61.2 261.0,55.6 255.0,50.3 248.2,45.5 240.7,41.2 232.5,37.3 223.9,34.0 214.8,31.2 205.4,29.0 195.8,27.4 186.1,26.3 176.4,25.8 166.7,25.8 157.3,26.4 148.1,27.5 139.2,29.1 130.8,31.2 122.9,33.7 115.6,36.6 108.9,39.9 102.9,43.5 97.7,47.4 93.1,51.5 89.4,55.7 86.5,60.1 84.4,64.6 83.1,69.2 82.6,73.7 82.9,78.2 83.9,82.5 85.7,86.8 88.2,90.8 91.4,94.7 95.1,98.3 99.4,101.6 104.3,104.6 109.5,107.3 115.1,109.7 121.0,111.7 127.2,113.3 133.5,114.6 140.0,115.4 146.4,115.9 152.9,116.1 159.2,115.8 165.4,115.2 171.4,114.3 177.1,113.0 182.5,111.5 187.5,109.7 192.1,107.6 196.3,105.3 200.0,102.8 203.3,100.1 206.0,97.3 208.1,94.4 209.7,91.5 210.8,88.5 211.4,85.4 211.4,82.4 210.9,79.5 209.9,76.7 208.5,73.9 206.5,71.3 204.2,68.8 201.5,66.5 198.4,64.4 195.1,62.5 191.4,60.9 187.6,59.5 183.5,58.3 179.4,57.3 175.1,56.6 170.8,56.2 166.5,56.0 162.3,56.1 158.1,56.4 154.1,56.9 150.2,57.7 146.5,58.6 143.1,59.8 139.9,61.1 137.0,62.5 134.4,64.2 132.1,65.9 130.2,67.7 128.6,69.6 127.3,71.6 126.5,73.5 126.0,75.6 125.8,77.5 126.0,79.5 126.5,81.4 127.4,83.3 128.5,85.1 129.9,86.8 131.6,88.3 133.6,89.8 135.7,91.1 138.1,92.3 140.6,93.3 143.2,94.1 146.0,94.8 148.8,95.4 151.6,95.7 154.5,95.9 157.3,95.9 160.1,95.8 162.8,95.5 165.5,95.1 168.0,94.5 170.3,93.8 172.5,93.0 174.5,92.0 176.3,91.0 177.9,89.9 179.3,88.7 180.5,87.4 181.4,86.2 182.1,84.8 182.5,83.5 182.7,82.2 182.7,80.9 182.4,79.6 182.0,78.3 181.3,77.1 180.4,76.0 179.3,74.9 178.1,73.9 176.7,73.0 175.2,72.2 173.6,71.4 171.9,70.8 170.1,70.3 168.2,69.9 166.4,69.6 164.5,69.5 162.6,69.4 160.7,69.5 158.9,69.6 157.1,69.9 155.4,70.2 153.8,70.6 152.3,71.1 150.9,71.7 149.6,72.4 148.5,73.1 147.5,73.9 146.7,74.7 146.0,75.5 145.5,76.4 145.1,77.3 144.9,78.2 144.9,79.1 145.0,79.9 145.3,80.8 145.7,81.6 146.2,82.4 146.8,83.1 147.6,83.8 148.5,84.4 149.5,85.0 150.5,85.5 151.6,85.9 152.8,86.3 154.0,86.6 155.3,86.8 156.5,87.0 157.8,87.0 159.0,87.0 160.3,87.0 161.5,86.8 162.6,86.6 163.7,86.4 164.7,86.0 165.7,85.7 166.6,85.2 167.3,84.8 168.0,84.3 168.6,83.7 169.1,83.2 169.5,82.6 169.8,82.0 170.0,81.5 170.0,80.9 170.0,80.3 169.9,79.7 169.7,79.2 169.3,78.6 168.9,78.1 168.5,77.7 167.9,77.2 167.3,76.8 166.6,76.5 165.9,76.2 165.1,75.9 164.3,75.7 163.5,75.5 162.7,75.4 161.8,75.3 161.0,75.3 160.2,75.3 159.4,75.4 158.6,75.5 157.8,75.7 157.1,75.9 156.5,76.1 155.9,76.4 155.3,76.7 154.8,77.0 154.4,77.4 154.1,77.7 153.8,78.1 153.6,78.5 153.4,78.9 153.3,79.3 153.3,79.7"/><polyline class="m" points="44.5,80.0 46.6,86.5 49.7,92.8 53.9,98.8 59.0,104.4 65.0,109.7 71.8,114.5 79.3,118.8 87.5,122.7 96.1,126.0 105.2,128.8 114.6,131.0 124.2,132.6 133.9,133.7 143.6,134.2 153.3,134.2 162.7,133.6 171.9,132.5 180.8,130.9 189.2,128.8 197.1,126.3 204.4,123.4 211.1,120.1 217.1,116.5 222.3,112.6 226.9,108.5 230.6,104.3 233.5,99.9 235.6,95.4 236.9,90.8 237.4,86.3 237.1,81.8 236.1,77.5 234.3,73.2 231.8,69.2 228.6,65.3 224.9,61.7 220.6,58.4 215.7,55.4 210.5,52.7 204.9,50.3 199.0,48.3 192.8,46.7 186.5,45.4 180.0,44.6 173.6,44.1 167.1,43.9 160.8,44.2 154.6,44.8 148.6,45.7 142.9,47.0 137.5,48.5 132.5,50.3 127.9,52.4 123.7,54.7 120.0,57.2 116.7,59.9 114.0,62.7 111.9,65.6 110.3,68.5 109.2,71.5 108.6,74.6 108.6,77.6 109.1,80.5 110.1,83.3 111.5,86.1 113.5,88.7 115.8,91.2 118.5,93.5 121.6,95.6 124.9,97.5 128.6,99.1 132.4,100.5 136.5,101.7 140.6,102.7 144.9,103.4 149.2,103.8 153.5,104.0 157.7,103.9 161.9,103.6 165.9,103.1 169.8,102.3 173.5,101.4 176.9,100.2 180.1,98.9 183.0,97.5 185.6,95.8 187.9,94.1 189.8,92.3 191.4,90.4 192.7,88.4 193.5,86.5 194.0,84.4 194.2,82.5 194.0,80.5 193.5,78.6 192.6,76.7 191.5,74.9 190.1,73.2 188.4,71.7 186.4,70.2 184.3,68.9 181.9,67.7 179.4,66.7 176.8,65.9 174.0,65.2 171.2,64.6 168.4,64.3 165.5,64.1 162.7,64.1 159.9,64.2 157.2,64.5 154.5,64.9 152.0,65.5 149.7,66.2 147.5,67.0 145.5,68.0 143.7,69.0 142.1,70.1 140.7,71.3 139.5,72.6 138.6,73.8 137.9,75.2 137.5,76.5 137.3,77.8 137.3,79.1 137.6,80.4 138.0,81.7 138.7,82.9 139.6,84.0 140.7,85.1 141.9,86.1 143.3,87.0 144.8,87.8 146.4,88.6 148.1,89.2 149.9,89.7 151.8,90.1 153.6,90.4 155.5,90.5 157.4,90.6 159.3,90.5 161.1,90.4 162.9,90.1 164.6,89.8 166.2,89.4 167.7,88.9 169.1,88.3 170.4,87.6 171.5,86.9 172.5,86.1 173.3,85.3 174.0,84.5 174.5,83.6 174.9,82.7 175.1,81.8 175.1,80.9 175.0,80.1 174.7,79.2 174.3,78.4 173.8,77.6 173.2,76.9 172.4,76.2 171.5,75.6 170.5,75.0 169.5,74.5 168.4,74.1 167.2,73.7 166.0,73.4 164.7,73.2 163.5,73.0 162.2,73.0 161.0,73.0 159.7,73.0 158.5,73.2 157.4,73.4 156.3,73.6 155.3,74.0 154.3,74.3 153.4,74.8 152.7,75.2 152.0,75.7 151.4,76.3 150.9,76.8 150.5,77.4 150.2,78.0 150.0,78.5 150.0,79.1 150.0,79.7 150.1,80.3 150.3,80.8 150.7,81.4 151.1,81.9 151.5,82.3 152.1,82.8 152.7,83.2 153.4,83.5 154.1,83.8 154.9,84.1 155.7,84.3 156.5,84.5 157.3,84.6 158.2,84.7 159.0,84.7 159.8,84.7 160.6,84.6 161.4,84.5 162.2,84.3 162.9,84.1 163.5,83.9 164.1,83.6 164.7,83.3 165.2,83.0 165.6,82.6 165.9,82.3 166.2,81.9 166.4,81.5 166.6,81.1 166.7,80.7 166.7,80.3"/></svg>
+        <h3><span>Week 14</span> Engineering ODEs</h3>
+        <p class="topics">Applying ODEs to engineering problems</p>
+        <p class="progress" data-ids="[&quot;v:2b0MdaWBJtM&quot;, &quot;v:MqRgJBaJKII&quot;, &quot;v:6GgOQdrIRCk&quot;, &quot;v:6BqsahuUvFc&quot;, &quot;v:7v6fwxHKBcc&quot;, &quot;v:N8qKdETa3mw&quot;]"></p>
+      </a></li>
+      <li><a href="sem-week15.html">
+        <svg class="art" viewBox="0 0 320 160" aria-hidden="true"><rect class="paper" x="108" y="14" width="104" height="134" rx="4"/><path class="m" d="M148 44H196"/><path class="o" d="M122 44L128 50L138 37"/><path class="m" d="M148 80H196"/><path class="o" d="M122 80L128 86L138 73"/><path class="m" d="M148 116H196"/><path class="o" d="M122 116L128 122L138 109"/></svg>
+        <h3><span>Week 15</span> Midterm Exam 2</h3>
+        
+        
+      </a></li>
+    </ol>
+  </section>
   <p><button type="button" id="reset-progress">Reset my progress</button></p>
-</section>
-
-
+</div>
+</div>
 
 </main>
 <footer class="site-footer">
@@ -185,5 +283,7 @@
     <em>Engineering Analysis: Numerical Methods</em>, built so anyone can follow the lectures in order.</p>
   </div>
 </footer>
+</div>
+</div>
 </body>
 </html>

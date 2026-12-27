@@ -5,44 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Week 3 (15-week) · Numerical Methods</title>
 <meta name="description" content="Week 3 reading and lecture schedule for Numerical Methods, 15-week format.">
-<link rel="stylesheet" href="assets/style.css?v=29034f6c">
-<link rel="icon" href="data:,">
-<script src="assets/progress.js?v=aef7ea78" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Red+Hat+Text:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css?v=0725a615">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23861f41'/%3E%3Cpath d='M5 23C12 23 13 9 27 9' fill='none' stroke='%23e5751f' stroke-width='3'/%3E%3Cg fill='white'%3E%3Ccircle cx='6' cy='23' r='2.6'/%3E%3Ccircle cx='15.500' cy='16' r='2.6'/%3E%3Ccircle cx='26' cy='9' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#861f41">
+<script>try{if(localStorage.getItem("nm-sidebar")==="closed")document.documentElement.classList.add("nav-closed")}catch(e){}</script>
+<script src="assets/progress.js?v=8c1419dd" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
-    <nav>
-      <a href="index.html" class="">Home</a>
-      <span class="navlabel">Week</span>
-      <a href="sem-week1.html" class="">1</a>
-      <a href="sem-week2.html" class="">2</a>
-      <a href="sem-week3.html" class="active">3</a>
-      <a href="sem-week4.html" class="">4</a>
-      <a href="sem-week5.html" class="">5</a>
-      <a href="sem-week6.html" class="">6</a>
-      <a href="sem-week7.html" class="">7</a>
-      <a href="sem-week8.html" class="">8</a>
-      <a href="sem-week9.html" class="">9</a>
-      <a href="sem-week10.html" class="">10</a>
-      <a href="sem-week11.html" class="">11</a>
-      <a href="sem-week12.html" class="">12</a>
-      <a href="sem-week13.html" class="">13</a>
-      <a href="sem-week14.html" class="">14</a>
-      <a href="sem-week15.html" class="">15</a>
-      <a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube ↗</a>
-    </nav>
-  </div>
+  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg>Contents</button>
+  <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
 </header>
-<main class="wrap">
+<div class="frame">
+<nav class="sidebar" id="sidebar" aria-label="Course contents">
+<a href="index.html">Course overview</a>
+<details><summary>6-week schedule</summary>
+<ol>
+<li><a href="week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="week2.html"><b>2</b> Functions and modeling</a></li>
+<li><a href="week3.html"><b>3</b> Linear systems and curve fitting</a></li>
+<li><a href="week4.html"><b>4</b> Root finding</a></li>
+<li><a href="week5.html"><b>5</b> Differentiation and integration</a></li>
+<li><a href="week6.html"><b>6</b> Differential equations</a></li>
+</ol></details>
+<details open><summary>15-week schedule</summary>
+<ol>
+<li><a href="sem-week1.html"><b>1</b> MATLAB basics</a></li>
+<li><a href="sem-week2.html"><b>2</b> Flow control</a></li>
+<li><a href="sem-week3.html" class="active" aria-current="page"><b>3</b> Functions</a></li>
+<li><a href="sem-week4.html"><b>4</b> Modeling and numerical errors</a></li>
+<li><a href="sem-week5.html"><b>5</b> Linear systems</a></li>
+<li><a href="sem-week6.html"><b>6</b> Matrix inverse and norms</a></li>
+<li><a href="sem-week7.html"><b>7</b> Curve fitting</a></li>
+<li><a href="sem-week8.html"><b>8</b> Midterm Exam 1</a></li>
+<li><a href="sem-week9.html"><b>9</b> Root finding</a></li>
+<li><a href="sem-week10.html"><b>10</b> Newton-Raphson method</a></li>
+<li><a href="sem-week11.html"><b>11</b> Numerical differentiation</a></li>
+<li><a href="sem-week12.html"><b>12</b> Numerical integration</a></li>
+<li><a href="sem-week13.html"><b>13</b> Solving ODEs</a></li>
+<li><a href="sem-week14.html"><b>14</b> Engineering ODEs</a></li>
+<li><a href="sem-week15.html"><b>15</b> Midterm Exam 2</a></li>
+</ol></details>
+<a href="https://www.youtube.com/@jaisohnkim/videos" target="_blank" rel="noopener">YouTube channel</a>
+</nav>
+<div class="content">
+<main id="main">
 
-<div class="weeknav"><a href="sem-week2.html" class="prevnext">← Week 2</a><h1>Week 3</h1><a href="sem-week4.html" class="prevnext">Week 4 →</a></div>
-<p class="formats">Format: <a href="week2.html">6-week</a><span class="on">15-week</span></p>
+<div class="paper-band">
+<div class="wrap weekhead">
+<div class="card">
+<p class="formats" aria-label="Schedule format"><a href="week2.html">6-week</a><span class="on">15-week</span></p>
+<h1>Week 3: Functions</h1>
 <p class="blurb">With vectors, logic, and loops in hand, your programs are getting long enough to need structure. This week uses functions and a deliberate software development process to break a large problem into manageable parts, then practices on several examples. Next week turns from how to write code to what it represents: mathematical models of physical systems.</p>
+</div>
+<svg class="art" viewBox="0 0 320 160" aria-hidden="true"><rect class="mf" x="110" y="38" width="100" height="84" rx="6"/><text class="fx" x="160" y="90">f(x)</text><path class="o" d="M28 60H98M28 100H98M210 80H282"/><path class="of" d="M110 60L96 52V68ZM110 100L96 92V108ZM296 80L280 71V89Z"/></svg>
+</div>
+</div>
+<div class="wrap">
 
+<div class="weekbody">
+<aside>
+<p class="progress" data-page-progress></p>
 <section class="objectives">
-<h2>🎯 Learning Objectives</h2>
+<h2>Learning Objectives</h2>
 <p>By the end of this week, you should be able to:</p>
 <ul>
 <li>Write a function .m file with inputs and outputs, and call it from a driver script</li>
@@ -50,44 +79,39 @@
 <li>Combine loops, conditionals, and functions to solve a multi-step problem</li>
 </ul>
 </section>
-<p class="progress" data-page-progress></p>
+</aside>
 <div class="days">
 <article class="day">
-<h3>Monday <span class="topic">· Function .m files</span></h3>
-<div class="col"><h4>📖 Read, then 🎬 watch <span class="dur">(videos: 15:12)</span></h4>
+<header><h3><span class="dayname">Monday</span> <span class="topic">Function .m files</span></h3><p class="dur">15:12 of video</p></header>
 <ul class="videos">
-<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Ch 8: Functions (pp. 93–99)" aria-label="Completed: Zero to MATLAB, Ch 8: Functions (pp. 93–99)"><a href="readings/zero-to-matlab.pdf#page=93" target="_blank" rel="noopener">📖 Zero to MATLAB, Ch 8: Functions (pp. 93–99)</a></li>
-<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 2: Matlab Programs" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 2: Matlab Programs"><a href="readings/young-mohlenkamp-lecture2.pdf" target="_blank" rel="noopener">📖 Young &amp; Mohlenkamp, Lecture 2: Matlab Programs</a></li>
-<li><input type="checkbox" data-id="v:uLVJNrlBW5Y" aria-label="Completed: Function .m Files (1/2)"><a href="https://www.youtube.com/watch?v=uLVJNrlBW5Y" target="_blank" rel="noopener">▶ Function .m Files (1/2)</a></li>
-<li><input type="checkbox" data-id="v:dxRRl6Yh8-c" aria-label="Completed: Function .m Files (2/2)"><a href="https://www.youtube.com/watch?v=dxRRl6Yh8-c" target="_blank" rel="noopener">▶ Function .m Files (2/2)</a></li>
+<li class="reading"><input type="checkbox" data-id="r:Zero to MATLAB, Ch 8: Functions (pp. 93–99)" aria-label="Completed: Zero to MATLAB, Ch 8: Functions (pp. 93–99)"><a href="readings/zero-to-matlab.pdf#page=93" target="_blank" rel="noopener">Zero to MATLAB, Ch 8: Functions (pp. 93–99)</a><span class="kind">Reading</span></li>
+<li class="reading"><input type="checkbox" data-id="r:Young &amp; Mohlenkamp, Lecture 2: Matlab Programs" aria-label="Completed: Young &amp; Mohlenkamp, Lecture 2: Matlab Programs"><a href="readings/young-mohlenkamp-lecture2.pdf" target="_blank" rel="noopener">Young &amp; Mohlenkamp, Lecture 2: Matlab Programs</a><span class="kind">Reading</span></li>
+<li><input type="checkbox" data-id="v:uLVJNrlBW5Y" aria-label="Completed: Function .m Files (1/2)"><a href="https://www.youtube.com/watch?v=uLVJNrlBW5Y" target="_blank" rel="noopener">Function .m Files (1/2)</a><span class="kind">Video 9:40</span></li>
+<li><input type="checkbox" data-id="v:dxRRl6Yh8-c" aria-label="Completed: Function .m Files (2/2)"><a href="https://www.youtube.com/watch?v=dxRRl6Yh8-c" target="_blank" rel="noopener">Function .m Files (2/2)</a><span class="kind">Video 5:32</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Wednesday <span class="topic">· Software development; Programming examples</span></h3>
-<div class="col"><h4>🎬 Lectures <span class="dur">(50:30)</span></h4>
+<header><h3><span class="dayname">Wednesday</span> <span class="topic">Software development; Programming examples</span></h3><p class="dur">50:30 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:9mIsWGLMF4Y" aria-label="Completed: Software Development Process"><a href="https://www.youtube.com/watch?v=9mIsWGLMF4Y" target="_blank" rel="noopener">▶ Software Development Process</a></li>
-<li><input type="checkbox" data-id="v:3m1gJ-L7dHo" aria-label="Completed: Lateral Acceleration of a Vehicle (1/2)"><a href="https://www.youtube.com/watch?v=3m1gJ-L7dHo" target="_blank" rel="noopener">▶ Lateral Acceleration of a Vehicle (1/2)</a></li>
-<li><input type="checkbox" data-id="v:qY0aqMuFT3c" aria-label="Completed: Lateral Acceleration of a Vehicle (2/2)"><a href="https://www.youtube.com/watch?v=qY0aqMuFT3c" target="_blank" rel="noopener">▶ Lateral Acceleration of a Vehicle (2/2)</a></li>
+<li><input type="checkbox" data-id="v:9mIsWGLMF4Y" aria-label="Completed: Software Development Process"><a href="https://www.youtube.com/watch?v=9mIsWGLMF4Y" target="_blank" rel="noopener">Software Development Process</a><span class="kind">Video 28:41</span></li>
+<li><input type="checkbox" data-id="v:3m1gJ-L7dHo" aria-label="Completed: Lateral Acceleration of a Vehicle (1/2)"><a href="https://www.youtube.com/watch?v=3m1gJ-L7dHo" target="_blank" rel="noopener">Lateral Acceleration of a Vehicle (1/2)</a><span class="kind">Video 7:56</span></li>
+<li><input type="checkbox" data-id="v:qY0aqMuFT3c" aria-label="Completed: Lateral Acceleration of a Vehicle (2/2)"><a href="https://www.youtube.com/watch?v=qY0aqMuFT3c" target="_blank" rel="noopener">Lateral Acceleration of a Vehicle (2/2)</a><span class="kind">Video 13:53</span></li>
 </ul>
-</div>
 </article>
 <article class="day">
-<h3>Friday <span class="topic">· Programming examples (continued)</span></h3>
-<div class="col"><h4>🎬 Lectures <span class="dur">(41:39)</span></h4>
+<header><h3><span class="dayname">Friday</span> <span class="topic">Programming examples (continued)</span></h3><p class="dur">41:39 of video</p></header>
 <ul class="videos">
-<li><input type="checkbox" data-id="v:pFCVttATL50" aria-label="Completed: Change Maker (1/3)"><a href="https://www.youtube.com/watch?v=pFCVttATL50" target="_blank" rel="noopener">▶ Change Maker (1/3)</a></li>
-<li><input type="checkbox" data-id="v:pZDU1fHA4OA" aria-label="Completed: Change Maker (2/3)"><a href="https://www.youtube.com/watch?v=pZDU1fHA4OA" target="_blank" rel="noopener">▶ Change Maker (2/3)</a></li>
-<li><input type="checkbox" data-id="v:OWD5sttUU88" aria-label="Completed: Change Maker (3/3)"><a href="https://www.youtube.com/watch?v=OWD5sttUU88" target="_blank" rel="noopener">▶ Change Maker (3/3)</a></li>
-<li><input type="checkbox" data-id="v:OAiG-dX6dcQ" aria-label="Completed: Annually Compounded Interest (1/3)"><a href="https://www.youtube.com/watch?v=OAiG-dX6dcQ" target="_blank" rel="noopener">▶ Annually Compounded Interest (1/3)</a></li>
-<li><input type="checkbox" data-id="v:dzzYXya9s64" aria-label="Completed: Annually Compounded Interest (2/3)"><a href="https://www.youtube.com/watch?v=dzzYXya9s64" target="_blank" rel="noopener">▶ Annually Compounded Interest (2/3)</a></li>
-<li><input type="checkbox" data-id="v:PMoi8QR-fDs" aria-label="Completed: Annually Compounded Interest (3/3)"><a href="https://www.youtube.com/watch?v=PMoi8QR-fDs" target="_blank" rel="noopener">▶ Annually Compounded Interest (3/3)</a></li>
+<li><input type="checkbox" data-id="v:pFCVttATL50" aria-label="Completed: Change Maker (1/3)"><a href="https://www.youtube.com/watch?v=pFCVttATL50" target="_blank" rel="noopener">Change Maker (1/3)</a><span class="kind">Video 4:47</span></li>
+<li><input type="checkbox" data-id="v:pZDU1fHA4OA" aria-label="Completed: Change Maker (2/3)"><a href="https://www.youtube.com/watch?v=pZDU1fHA4OA" target="_blank" rel="noopener">Change Maker (2/3)</a><span class="kind">Video 7:08</span></li>
+<li><input type="checkbox" data-id="v:OWD5sttUU88" aria-label="Completed: Change Maker (3/3)"><a href="https://www.youtube.com/watch?v=OWD5sttUU88" target="_blank" rel="noopener">Change Maker (3/3)</a><span class="kind">Video 6:45</span></li>
+<li><input type="checkbox" data-id="v:OAiG-dX6dcQ" aria-label="Completed: Annually Compounded Interest (1/3)"><a href="https://www.youtube.com/watch?v=OAiG-dX6dcQ" target="_blank" rel="noopener">Annually Compounded Interest (1/3)</a><span class="kind">Video 5:58</span></li>
+<li><input type="checkbox" data-id="v:dzzYXya9s64" aria-label="Completed: Annually Compounded Interest (2/3)"><a href="https://www.youtube.com/watch?v=dzzYXya9s64" target="_blank" rel="noopener">Annually Compounded Interest (2/3)</a><span class="kind">Video 3:37</span></li>
+<li><input type="checkbox" data-id="v:PMoi8QR-fDs" aria-label="Completed: Annually Compounded Interest (3/3)"><a href="https://www.youtube.com/watch?v=PMoi8QR-fDs" target="_blank" rel="noopener">Annually Compounded Interest (3/3)</a><span class="kind">Video 13:24</span></li>
 </ul>
-</div>
 </article>
 <article class="day homework">
-<h3>📝 Week 3 Homework</h3>
+<header><h3><span class="dayname">Homework</span> <span class="topic">Week 3 assignment</span></h3></header>
+<div class="filegroups">
 <div class="col files"><h4>Assignment</h4><ul>
 <li><a href="homework/15-week-hw3.pdf" target="_blank" rel="noopener">Assignment sheet (PDF)</a></li>
 </ul></div>
@@ -96,15 +120,20 @@
 <li><a href="homework/RideData.xlsx" download>RideData.xlsx</a></li>
 <li><a href="homework/SimpleBeam_Template.m" download>SimpleBeam_Template.m</a></li>
 </ul></div>
+</div>
 <details class="solutions"><summary>Show solutions</summary>
+<div class="filegroups">
 <div class="col files"><h4>Homework solutions</h4><ul>
 <li><a href="homework/solutions/RidePower_Solution.m" download>RidePower_Solution.m</a></li>
 <li><a href="homework/solutions/SimpleBeam_Solution.m" download>SimpleBeam_Solution.m</a></li>
 </ul></div>
+</div>
 </details>
 </article>
 </div>
-<div class="weeknav bottom"><a href="sem-week2.html" class="prevnext">← Week 2</a><a href="sem-week4.html" class="prevnext">Week 4 →</a></div>
+</div>
+<div class="weeknav"><a href="sem-week2.html" class="prevnext">← Week 2</a><a href="sem-week4.html" class="prevnext">Week 4 →</a></div>
+</div>
 
 </main>
 <footer class="site-footer">
@@ -114,5 +143,7 @@
     <em>Engineering Analysis: Numerical Methods</em>, built so anyone can follow the lectures in order.</p>
   </div>
 </footer>
+</div>
+</div>
 </body>
 </html>

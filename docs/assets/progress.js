@@ -13,6 +13,7 @@
   function count(el, ids, done) {
     var n = ids.filter(function (id) { return done.indexOf(id) !== -1; }).length;
     el.textContent = n + " of " + ids.length + " completed";
+    el.style.setProperty("--done", ids.length ? n / ids.length : 0);
   }
   function render() {
     var done = load();
@@ -36,6 +37,30 @@
   if (reset) reset.addEventListener("click", function () {
     if (confirm("Clear all your checkmarks?")) { save([]); render(); }
   });
+  // Contents sidebar: open by default on wide screens (choice remembered), a drawer on small ones
+  var root = document.documentElement, toggle = document.getElementById("nav-toggle"), side = document.getElementById("sidebar");
+  var small = window.matchMedia("(max-width:900px)");
+  function isOpen() { return small.matches ? root.classList.contains("nav-open") : !root.classList.contains("nav-closed"); }
+  function sync() { toggle.setAttribute("aria-expanded", String(isOpen())); }
+  function setOpen(open) {
+    if (small.matches) root.classList.toggle("nav-open", open);
+    else {
+      root.classList.toggle("nav-closed", !open);
+      try { localStorage.setItem("nm-sidebar", open ? "open" : "closed"); } catch (e) {}
+    }
+    sync();
+  }
+  toggle.addEventListener("click", function () { setOpen(!isOpen()); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && small.matches && isOpen()) { setOpen(false); toggle.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (small.matches && isOpen() && !side.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
+  small.addEventListener("change", function () { root.classList.remove("nav-open"); sync(); });
+  var here = side.querySelector(".active");
+  if (here && here.offsetTop > side.clientHeight - 60) side.scrollTop = here.offsetTop - side.clientHeight / 2;
+  sync();
   window.addEventListener("pageshow", render);
   window.addEventListener("storage", render);
   render();
