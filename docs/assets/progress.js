@@ -37,6 +37,29 @@
   if (reset) reset.addEventListener("click", function () {
     if (confirm("Clear all your checkmarks?")) { save([]); render(); }
   });
+  // Home page: show one schedule at a time and remember the choice
+  var picks = Array.prototype.slice.call(document.querySelectorAll("[data-show]"));
+  function show(id) {
+    picks.forEach(function (b) {
+      var on = b.dataset.show === id;
+      b.setAttribute("aria-pressed", String(on));
+      document.getElementById(b.dataset.show).hidden = !on;
+    });
+    try { localStorage.setItem("nm-schedule", id); } catch (e) {}
+  }
+  function fromHash() {
+    var id = location.hash.slice(1);
+    if (picks.some(function (b) { return b.dataset.show === id; })) { show(id); document.getElementById("schedule").scrollIntoView(); }
+  }
+  if (picks.length) {
+    var last = null;
+    try { last = localStorage.getItem("nm-schedule"); } catch (e) {}
+    show(last === "weeks-15" ? last : "weeks-6");
+    picks[0].parentNode.hidden = false;
+    picks.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.show); }); });
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
   // Contents sidebar: open by default on wide screens (choice remembered), a drawer on small ones
   var root = document.documentElement, toggle = document.getElementById("nav-toggle"), side = document.getElementById("sidebar");
   var small = window.matchMedia("(max-width:900px)");

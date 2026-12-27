@@ -14,7 +14,7 @@ OUT = os.path.join(os.path.dirname(__file__), "docs")
 CHANNEL = "https://www.youtube.com/@jaisohnkim"
 # Form ID from the Formspree dashboard (the part after /f/ in the form's URL).
 # Formspree emails each message to the account owner, so no address appears on the site.
-# While this is blank, the feedback form and the link to it are left off the site.
+# While this is blank, the feedback form is left off the site.
 FEEDBACK_FORM_ID = "xrpkrnwr"
 
 # Video IDs confirmed directly from the "ME 2004 Videos" YouTube course
@@ -889,21 +889,6 @@ def art_shapes(kind):
 def art(kind):
     return f'<svg class="art" viewBox="0 0 320 160" aria-hidden="true">{art_shapes(kind)}</svg>'
 
-def newton_figure():
-    """Large plot for the home page: three steps of Newton's method."""
-    f, slope = (lambda x: .055 * x ** 3 - .3), (lambda x: .165 * x * x)
-    px, py = (lambda x: 40 + x * 125), (lambda y: 330 - y * 68)
-    lines, marks, x = "", "", 4.2
-    for k in range(3):
-        new = x - f(x) / slope(x)
-        lines += (f'<path class="dash" d="M{px(x):.0f} {py(0)}V{py(f(x)):.0f}"/>'
-                  f'<path class="o" d="M{px(x):.0f} {py(f(x)):.0f}L{px(new):.0f} {py(0)}"/>')
-        marks += dot(px(x), py(f(x)), 7) + f'<text x="{px(x):.0f}" y="{py(0) + 27}">x<tspan dy="5" font-size="14">{k}</tspan></text>'
-        x = new
-    path = polyline([(px(i / 20), py(f(i / 20))) for i in range(0, 90)])
-    return ('<svg class="art plot" viewBox="0 0 640 400" role="img" aria-label="Newton\'s method: tangent lines stepping toward a root of a curve">'
-            f'<path class="axis" d="M0 {py(0)}H640"/>{lines}{path}{marks}</svg>')
-
 # ---------------------------------------------------------------------------
 # Page frame
 # ---------------------------------------------------------------------------
@@ -916,7 +901,7 @@ def sidebar(fmt, active):
         items = "\n".join(f'<li>{link(f"{prefix}{w["num"]}.html", f"<b>{w["num"]}</b> {esc(WEEK_NAMES[key][w["num"] - 1][0])}")}</li>' for w in weeks)
         groups.append(f'<details{" open" if key == (fmt or "6") else ""}><summary>{label} schedule</summary>\n<ol>\n{items}\n</ol></details>')
     return ('<nav class="sidebar" id="sidebar" aria-label="Course contents">\n' + link("index.html", "Course overview") + "\n"
-            + "\n".join(groups) + f'\n<a href="{CHANNEL}/videos" target="_blank" rel="noopener">YouTube channel</a>\n</nav>')
+            + "\n".join(groups) + "\n" + link("index.html#feedback", "Send feedback") + f'\n<a href="{CHANNEL}/videos" target="_blank" rel="noopener">YouTube channel</a>\n</nav>')
 
 def version(text):
     """Changes whenever the file does, so browsers never pair new pages with an old cached copy."""
@@ -961,9 +946,8 @@ def page_shell(title, active, body, description="", fmt=None):
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>Lecture videos by Jaisohn Kim — <a href="{CHANNEL}" target="_blank" rel="noopener">youtube.com/@jaisohnkim</a>.
-    This site is an unofficial, learner-facing mirror of the Canvas course shell for
-    <em>Engineering Analysis: Numerical Methods</em>, built so anyone can follow the lectures in order.</p>
+    <p>Lecture videos by Jaisohn Kim — <a href="{CHANNEL}" target="_blank" rel="noopener">youtube.com/@jaisohnkim</a>.</p>
+    <p class="footlinks"><a href="index.html#feedback">Send feedback</a></p>
   </div>
 </footer>
 </div>
@@ -1195,7 +1179,6 @@ def render_feedback():
 """
 
 def render_index():
-    feedback_link = ' Course feedback is welcome through the <a href="#feedback">feedback form</a>.' if FEEDBACK_FORM_ID else ""
     grids = {}
     for key, (label, prefix, weeks) in FORMATS.items():
         cards = []
@@ -1218,95 +1201,70 @@ def render_index():
   <div class="wrap">
     <div class="card">
       <h1>Numerical Methods Course</h1>
-      <p class="lede">This is a free course in numerical methods with MATLAB, and anyone is welcome to take it.</p>
-      <p class="actions"><a class="button" href="#weeks-6">6-week schedule</a>
-      <a class="button second" href="#weeks-15">15-week schedule</a></p>
+      <p class="lede">This free online course teaches Numerical Methods with MATLAB through video lectures, readings, homework, and exams.</p>
+      <p class="who"><strong>Audience:</strong> first- and second-year engineering students who have taken introductory MATLAB
+      and linear algebra. Take differential equations before or alongside it.</p>
+      <p><strong>Textbooks:</strong> this course uses two free, openly licensed books.</p>
+      <ul>
+        <li><a href="https://open.oregonstate.education/matlab/" target="_blank" rel="noopener">Zero to MATLAB</a>
+          by Adam L. Lambert (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>)</li>
+        <li><a href="http://www.ohiouniversityfaculty.com/youngt/IntNumMeth/" target="_blank" rel="noopener">Introduction to Numerical
+          Methods and Matlab Programming for Engineers</a> by Todd Young and Martin J. Mohlenkamp
+          (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>)</li>
+      </ul>
+      <p class="actions"><a class="button" href="#schedule">See the schedule</a></p>
     </div>
-    {newton_figure()}
-  </div>
-</section>
-
-<div class="wrap home">
-<section>
-  <h2>About</h2>
-  <div>
-  <p>This free online course teaches Numerical Methods with MATLAB through video lectures, readings, homework, and
-  exams. You can follow it on a <a href="#weeks-6">6-week schedule</a> (based on a compressed summer session) or a
-  <a href="#weeks-15">15-week schedule</a> (based on a full semester). Both schedules use the same content.</p>
+    <div class="side">
   <figure class="shot">
     <a href="https://www.youtube.com/watch?v=NxTFpE16Fzk" target="_blank" rel="noopener">
-      <img src="https://i.ytimg.com/vi/NxTFpE16Fzk/maxresdefault.jpg" width="1280" height="690" loading="lazy"
+      <img src="https://i.ytimg.com/vi/NxTFpE16Fzk/maxresdefault.jpg" width="1280" height="690"
            alt="A three-member truss diagram and its moment equations beside a MATLAB plot of the member and reaction forces"></a>
-    <figcaption>From the lecture Truss (2/2): solving for the forces in a truss with linear algebra in MATLAB.</figcaption>
+    <figcaption>From the lecture Truss (2/2): solving for the forces in a truss.</figcaption>
   </figure>
-  <p><em>About the Author:</em> I'm Dr. Jaisohn Kim. I taught this course at Virginia Tech from 2019 to 2024 as
-  ME 2004: Engineering Analysis Using Numerical Methods. I now work at MathWorks, the company that develops MATLAB
-  and Simulink. I also have a free
-  <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.{feedback_link}</p>
-  <p><em>Currently taking ME 2004 at Virginia Tech? Your schedule, topics, and materials may differ, so follow your
-  instructor's guidance.</em></p>
+    <div class="card">
+      <p><strong>About the author:</strong> I'm Dr. Jaisohn Kim. I taught this course at Virginia Tech from 2019 to 2024 as
+      ME 2004: Engineering Analysis Using Numerical Methods. I now work at MathWorks, the company that develops MATLAB
+      and Simulink. I also have a free
+      <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.</p>
+      <p><em>Currently taking ME 2004 at Virginia Tech? Your schedule, topics, and materials may differ, so follow your
+      instructor's guidance.</em></p>
+    </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2>Audience</h2>
-  <div>
-  <p>This course is intended for first- and second-year (freshman and sophomore) engineering students who have
-  taken at least one semester of introductory MATLAB and linear algebra. Differential equations is a
-  co-requisite, so you can take it alongside this course.</p>
-  </div>
-</section>
-
-<section>
-  <h2>How to Take This (Free) Course</h2>
-  <div>
-  <ol class="howto">
-    <li>Pick the <a href="#weeks-6">6-week</a> or <a href="#weeks-15">15-week</a> schedule.</li>
-    <li>Work down each list in order. Each <strong>reading</strong> comes just before the
-        <strong>lectures</strong> it prepares you for.</li>
-    <li>After the readings and lectures, do that week's <strong>Homework</strong>, found at the bottom of
-        each week's page.</li>
-    <li>The schedule is a suggestion, not a strict deadline. Pace yourself across the week.</li>
-    <li>Check off each reading and video as you finish it. Your progress is saved in this browser only,
-        so it does not follow you to another device.</li>
+<section class="wrap steps" aria-labelledby="how">
+  <h2 id="how">How to Take This Course</h2>
+  <ol>
+    <li>Each week, work down the list: <strong>readings</strong> first, then the <strong>lectures</strong> they prepare you for.</li>
+    <li>Do the <strong>homework</strong> at the bottom of the week's page.</li>
+    <li><strong>Check off</strong> items as you go. Progress is saved only in this browser.</li>
   </ol>
-  </div>
 </section>
 
-<section>
-  <h2>Textbooks</h2>
-  <div>
-  <p>The textbook readings come from two free, openly licensed books. The copies here are unmodified.</p>
-  <ul class="howto">
-    <li><a href="https://open.oregonstate.education/matlab/" target="_blank" rel="noopener">Zero to MATLAB</a>
-        by Adam L. Lambert, licensed under
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</li>
-    <li><a href="http://www.ohiouniversityfaculty.com/youngt/IntNumMeth/" target="_blank" rel="noopener">Introduction
-        to Numerical Methods and Matlab Programming for Engineers</a> by Todd Young and Martin J. Mohlenkamp,
-        licensed under
-        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</li>
-  </ul>
-  </div>
-</section>
-
-{render_feedback()}</div>
-
-<div class="schedules">
+<div class="schedules" id="schedule">
 <div class="wrap">
+  <div class="switch" role="group" aria-label="Choose a schedule" hidden>
+    <button type="button" data-show="weeks-6">6 weeks</button>
+    <button type="button" data-show="weeks-15">15 weeks</button>
+  </div>
   <section id="weeks-6">
     <h2>6-week schedule</h2>
+    <p>Based on a compressed summer session. Both schedules use the same content, and your checkmarks carry over.</p>
     <ol class="weekcards">{grids["6"]}
     </ol>
   </section>
   <section id="weeks-15">
     <h2>15-week schedule</h2>
-    <p>Checkmarks carry over between the two formats.</p>
+    <p>Based on a full semester. Both schedules use the same content, and your checkmarks carry over.</p>
     <ol class="weekcards">{grids["15"]}
     </ol>
   </section>
   <p><button type="button" id="reset-progress">Reset my progress</button></p>
 </div>
 </div>
+
+<div class="wrap home">{render_feedback()}</div>
 """
     return page_shell("Home", "index.html", body,
                        description="A free numerical methods and MATLAB course, derived from Virginia Tech's "
@@ -1372,10 +1330,6 @@ main{container-type:inline-size;}
 .art .slab{fill:#f6c59d;stroke:var(--orange);stroke-width:1.5;}
 .art .paper{fill:var(--white);stroke:var(--maroon);stroke-width:2.5;}
 .art .fx{fill:#fff;font:italic 600 28px Georgia,serif;text-anchor:middle;}
-.plot{border:2px solid var(--maroon);}
-.plot .m{stroke-width:4.5;}
-.plot text{font-size:20px;text-anchor:middle;fill:var(--ink);}
-.plot .dot{fill:var(--maroon);}
 
 /* Home page */
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:44px;padding-bottom:44px;}
@@ -1389,6 +1343,28 @@ main{container-type:inline-size;}
 .shot{margin:1.4em 0;}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:1280/690;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:var(--radius);}
 .shot figcaption{font-size:0.9rem;line-height:1.45;color:var(--muted);margin-top:8px;}
+.hero .shot{margin:0;}
+.hero .shot img{border-color:#dfc3cc;}
+.hero .wrap{align-items:start;}
+.hero .card p,.hero .card ul{margin:0 0 14px;}
+.hero .card .lede{margin:18px 0;}
+.hero .card ul{padding-left:1.2em;}
+.hero .card li{margin-bottom:6px;}
+.hero .card li::marker{color:var(--maroon);}
+.hero .card .actions{margin-top:22px;}
+.hero .card>:last-child{margin-bottom:0;}
+.hero .shot figcaption{display:inline-block;margin-top:0;padding:8px 10px 0 0;background:var(--white);}
+.side{display:grid;gap:24px;}
+.steps{padding-top:30px;padding-bottom:30px;}
+.steps ol{list-style:none;counter-reset:step;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 36px;}
+.steps li{counter-increment:step;position:relative;padding-left:44px;}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;line-height:30px;text-align:center;font-weight:700;color:#fff;background:var(--maroon);border-radius:50%;}
+.switch{display:inline-flex;gap:4px;margin-top:28px;padding:4px;background:var(--white);border:1px solid var(--maroon);border-radius:999px;}
+.switch[hidden]{display:none;}
+.switch button{min-height:44px;padding:0 24px;font:inherit;font-weight:600;color:var(--maroon);background:none;border:0;border-radius:999px;cursor:pointer;}
+.switch button[aria-pressed=true]{color:#fff;background:var(--maroon);}
+.footlinks{display:flex;flex-wrap:wrap;gap:6px 24px;}
+.site-footer .footlinks{margin-top:14px;}
 .home section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 40px;padding:36px 0;border-bottom:1px solid var(--line);}
 .home section:last-child{border-bottom:0;}
 .home section>div{max-width:70ch;}
@@ -1481,6 +1457,7 @@ aside .progress{margin:0 0 22px;font-size:0.95rem;}
   .hero .wrap,.home section,.weekbody{grid-template-columns:minmax(0,1fr);}
   .weekhead{grid-template-columns:minmax(0,1fr) 220px;}
   .home section{padding:28px 0;}
+  .steps ol{grid-template-columns:minmax(0,1fr);}
   .weekbody{gap:24px;}
   .weekbody aside{order:0;}
 }
@@ -1547,6 +1524,29 @@ PROGRESS_JS = """(function () {
   if (reset) reset.addEventListener("click", function () {
     if (confirm("Clear all your checkmarks?")) { save([]); render(); }
   });
+  // Home page: show one schedule at a time and remember the choice
+  var picks = Array.prototype.slice.call(document.querySelectorAll("[data-show]"));
+  function show(id) {
+    picks.forEach(function (b) {
+      var on = b.dataset.show === id;
+      b.setAttribute("aria-pressed", String(on));
+      document.getElementById(b.dataset.show).hidden = !on;
+    });
+    try { localStorage.setItem("nm-schedule", id); } catch (e) {}
+  }
+  function fromHash() {
+    var id = location.hash.slice(1);
+    if (picks.some(function (b) { return b.dataset.show === id; })) { show(id); document.getElementById("schedule").scrollIntoView(); }
+  }
+  if (picks.length) {
+    var last = null;
+    try { last = localStorage.getItem("nm-schedule"); } catch (e) {}
+    show(last === "weeks-15" ? last : "weeks-6");
+    picks[0].parentNode.hidden = false;
+    picks.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.show); }); });
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
   // Contents sidebar: open by default on wide screens (choice remembered), a drawer on small ones
   var root = document.documentElement, toggle = document.getElementById("nav-toggle"), side = document.getElementById("sidebar");
   var small = window.matchMedia("(max-width:900px)");
