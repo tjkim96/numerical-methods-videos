@@ -15,7 +15,7 @@ CHANNEL = "https://www.youtube.com/@jaisohnkim"
 # Form ID from the Formspree dashboard (the part after /f/ in the form's URL).
 # Formspree emails each message to the account owner, so no address appears on the site.
 # While this is blank, the feedback form and the link to it are left off the site.
-FEEDBACK_FORM_ID = ""
+FEEDBACK_FORM_ID = "xrpkrnwr"
 
 # Video IDs confirmed directly from the "ME 2004 Videos" YouTube course
 # (https://www.youtube.com/playlist?list=PLJjf2IxsyffaHqKUdyABeMzQGthEzYkaT)
@@ -1179,12 +1179,16 @@ def render_feedback():
   <div>
   <p>Found a broken link, a mistake, or something that could be clearer? Send me a note.</p>
   <form class="feedback" action="https://formspree.io/f/{esc(FEEDBACK_FORM_ID)}" method="POST">
-    <label for="fb-message">Your feedback</label>
-    <textarea id="fb-message" name="message" rows="5" required></textarea>
-    <label for="fb-email">Your email (optional, if you would like a reply)</label>
-    <input id="fb-email" type="email" name="email" autocomplete="email">
+    <label for="fb-name">Your Name</label>
+    <input id="fb-name" type="text" name="name" autocomplete="name" required>
+    <label for="fb-email">Email</label>
+    <input id="fb-email" type="email" name="email" autocomplete="email" aria-describedby="fb-email-help" required>
+    <p class="help" id="fb-email-help">This will help me respond to your message by email.</p>
+    <label for="fb-message">Message</label>
+    <textarea id="fb-message" name="message" rows="3" aria-describedby="fb-message-help" required></textarea>
+    <p class="help" id="fb-message-help">What would you like to discuss?</p>
     <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit" class="button">Send feedback</button>
+    <button type="submit">Submit</button>
   </form>
   </div>
 </section>
@@ -1393,12 +1397,16 @@ main{container-type:inline-size;}
 .howto{padding-left:1.3em;}
 .howto li{margin-bottom:0.45em;}
 .howto li::marker{color:var(--maroon);font-weight:600;}
-.feedback{display:grid;gap:6px;justify-items:start;}
-.feedback label{font-weight:600;}
-.feedback textarea,.feedback input{width:100%;font:inherit;color:inherit;padding:10px 12px;margin-bottom:12px;border:1px solid #8f7a81;border-radius:var(--radius);background:var(--white);}
-.feedback textarea{resize:vertical;}
+.feedback{display:grid;padding:36px 40px;border:16px solid var(--stone);border-radius:24px;background:var(--white);}
+.feedback label{margin-top:24px;}
+.feedback label:first-child{margin-top:0;}
+.feedback input,.feedback textarea{width:100%;margin-top:8px;font:inherit;color:inherit;border:1px solid #8f8a8b;background:var(--white);}
+.feedback input{height:50px;padding:0 22px;border-radius:25px;}
+.feedback textarea{min-height:90px;padding:12px 18px;border-radius:14px;resize:vertical;}
+.feedback .help{margin:8px 0 0;font-size:0.92rem;color:var(--muted);}
 .feedback .trap{display:none;}
-.feedback .button{font:inherit;font-weight:600;cursor:pointer;}
+.feedback button{justify-self:end;margin-top:28px;padding:12px 34px;font:inherit;font-weight:600;color:#fff;background:var(--rust);border:0;border-radius:999px;cursor:pointer;}
+.feedback button:hover{background:#873a08;}
 .schedules{background:#fbf3f5;border-top:1px solid var(--grid);padding:16px 0 48px;}
 .schedules section{padding-top:32px;scroll-margin-top:0;}
 .schedules section>p{margin:6px 0 0;color:var(--muted);}
@@ -1477,6 +1485,7 @@ aside .progress{margin:0 0 22px;font-size:0.95rem;}
   .weekbody aside{order:0;}
 }
 @container (max-width:640px){
+  .feedback{padding:22px 18px;border-width:8px;}
   .weekhead{grid-template-columns:minmax(0,1fr);gap:18px;}
 }
 @media (max-width:900px){
