@@ -12,6 +12,10 @@ from urllib.parse import quote
 
 OUT = os.path.join(os.path.dirname(__file__), "docs")
 CHANNEL = "https://www.youtube.com/@jaisohnkim"
+# Form ID from the Formspree dashboard (the part after /f/ in the form's URL).
+# Formspree emails each message to the account owner, so no address appears on the site.
+# While this is blank, the feedback form and the link to it are left off the site.
+FEEDBACK_FORM_ID = ""
 
 # Video IDs confirmed directly from the "ME 2004 Videos" YouTube course
 # (https://www.youtube.com/playlist?list=PLJjf2IxsyffaHqKUdyABeMzQGthEzYkaT)
@@ -1166,7 +1170,28 @@ def render_week(fmt, w):
     return page_shell(f"Week {num} ({label})", f"{prefix}{num}.html", body,
                       description=f"Week {num} reading and lecture schedule for Numerical Methods, {label} format.", fmt=fmt)
 
+def render_feedback():
+    if not FEEDBACK_FORM_ID:
+        return ""
+    return f"""
+<section id="feedback">
+  <h2>Feedback</h2>
+  <div>
+  <p>Found a broken link, a mistake, or something that could be clearer? Send me a note.</p>
+  <form class="feedback" action="https://formspree.io/f/{esc(FEEDBACK_FORM_ID)}" method="POST">
+    <label for="fb-message">Your feedback</label>
+    <textarea id="fb-message" name="message" rows="5" required></textarea>
+    <label for="fb-email">Your email (optional, if you would like a reply)</label>
+    <input id="fb-email" type="email" name="email" autocomplete="email">
+    <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="button">Send feedback</button>
+  </form>
+  </div>
+</section>
+"""
+
 def render_index():
+    feedback_link = ' Course feedback is welcome through the <a href="#feedback">feedback form</a>.' if FEEDBACK_FORM_ID else ""
     grids = {}
     for key, (label, prefix, weeks) in FORMATS.items():
         cards = []
@@ -1214,6 +1239,7 @@ def render_index():
   <p>Every lecture links to my YouTube channel,
      <a href="{CHANNEL}" target="_blank" rel="noopener">@jaisohnkim</a>, which hosts the full video library
      of MATLAB and numerical-methods tutorials.</p>
+  <p>I currently work at MathWorks.{feedback_link}</p>
   <p>Interested in Simulink too? Try my
      <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.</p>
   </div>
@@ -1260,7 +1286,7 @@ def render_index():
   </div>
 </section>
 
-</div>
+{render_feedback()}</div>
 
 <div class="schedules">
 <div class="wrap">
@@ -1368,6 +1394,12 @@ main{container-type:inline-size;}
 .howto{padding-left:1.3em;}
 .howto li{margin-bottom:0.45em;}
 .howto li::marker{color:var(--maroon);font-weight:600;}
+.feedback{display:grid;gap:6px;justify-items:start;}
+.feedback label{font-weight:600;}
+.feedback textarea,.feedback input{width:100%;font:inherit;color:inherit;padding:10px 12px;margin-bottom:12px;border:1px solid #8f7a81;border-radius:var(--radius);background:var(--white);}
+.feedback textarea{resize:vertical;}
+.feedback .trap{display:none;}
+.feedback .button{font:inherit;font-weight:600;cursor:pointer;}
 .schedules{background:#fbf3f5;border-top:1px solid var(--grid);padding:16px 0 48px;}
 .schedules section{padding-top:32px;scroll-margin-top:0;}
 .schedules section>p{margin:6px 0 0;color:var(--muted);}

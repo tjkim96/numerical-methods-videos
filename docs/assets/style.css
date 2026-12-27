@@ -83,6 +83,12 @@ main{container-type:inline-size;}
 .howto{padding-left:1.3em;}
 .howto li{margin-bottom:0.45em;}
 .howto li::marker{color:var(--maroon);font-weight:600;}
+.feedback{display:grid;gap:6px;justify-items:start;}
+.feedback label{font-weight:600;}
+.feedback textarea,.feedback input{width:100%;font:inherit;color:inherit;padding:10px 12px;margin-bottom:12px;border:1px solid #8f7a81;border-radius:var(--radius);background:var(--white);}
+.feedback textarea{resize:vertical;}
+.feedback .trap{display:none;}
+.feedback .button{font:inherit;font-weight:600;cursor:pointer;}
 .schedules{background:#fbf3f5;border-top:1px solid var(--grid);padding:16px 0 48px;}
 .schedules section{padding-top:32px;scroll-margin-top:0;}
 .schedules section>p{margin:6px 0 0;color:var(--muted);}
