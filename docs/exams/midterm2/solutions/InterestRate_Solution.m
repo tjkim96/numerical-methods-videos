@@ -11,16 +11,25 @@ A = 5e3;                                % Annual repayment [$]
 n = 30;                                 % Number of years
 i = interest(P,A,n)
 
+% Plot the root finding function to confirm the answer: it crosses zero at the interest rate
+figure
+fplot(@(i) P*((i.*(1+i).^n)./((1+i).^n - 1)) - A,[1e-3 1],'LineWidth',2)
+grid on; hold on
+yline(0,'r--')
+xlabel('Interest Rate','fontsize',14,'Interpreter','latex')
+ylabel('$f(i)$ (\$)','fontsize',14,'Interpreter','latex')
+title('Root Finding Function','fontsize',14,'Interpreter','latex')
+
 %% c) Plot
 A_vec = [5:5:20]*1e3;                   % Annual repayments to try [$]
 n_vec = 5:25;                           % Numbers of years to try
 i_vec = zeros(length(n_vec),length(A_vec));    % One row per n, one column per A
 
-% Nested loops cover every combination of n and A. From here on, i is a loop counter,
-% not the interest rate from part (b).
-for i=1:length(n_vec)
-    for j=1:length(A_vec)
-        i_vec(i,j) = interest(P,A_vec(j),n_vec(i));
+% Nested loops cover every combination of n and A. The loop counters are j and k because
+% i is already the interest rate from part (b).
+for j=1:length(n_vec)
+    for k=1:length(A_vec)
+        i_vec(j,k) = interest(P,A_vec(k),n_vec(j));
     end
 end
 
@@ -31,9 +40,9 @@ grid on; hold on
 
 xlabel("Years",'fontsize',14,'Interpreter','latex')
 ylabel("Interest Rate",'fontsize',14,'Interpreter','latex')
-title("Simple Interest",'fontsize',14,'Interpreter','latex')
+title("Interest Rate vs. Repayment Time",'fontsize',14,'Interpreter','latex')
 legend([repmat('$A = \$ $',length(A_vec),1) num2str(A_vec')], ...
-    'Interpreter','latex','fontsize',14,'location','northwest')
+    'Interpreter','latex','fontsize',14,'location','eastoutside')
 ylim([0 1])
 
 set(gca,'TickLabelInterpreter','latex')
@@ -63,10 +72,6 @@ function i = interest(P,A,n)
 
 % Move A to the other side of the formula so that the root of func is the interest rate
 func = @(i) P*((i.*(1+i).^n)./((1+i).^n - 1)) - A;
-
-% Plot func to see roughly where it crosses zero, which helps to choose the initial guess
-fplot(func,[1e-3 1])
-grid on; hold on
 
 % Start near 1% interest
 i = fzero(func,0.01);

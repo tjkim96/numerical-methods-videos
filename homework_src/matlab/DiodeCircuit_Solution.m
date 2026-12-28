@@ -18,6 +18,7 @@ f = @(I) I*R + VT*log(I/Is + 1) - Vs;
 % Only currents from 0 to Vs/R = 5 mA make physical sense. At Vs/R, the resistor
 % would use the entire source voltage and leave nothing for the diode.
 fplot(f,[0 0.006]); grid on; yline(0); xlabel('I (A)'); ylabel('f(I) (V)')
+title('Diode Circuit Root Finding Function')
 
 %% b) Bisection
 % The physical limits 0 and Vs/R bracket the root.
@@ -35,7 +36,7 @@ for i = 1:length(Rv)
     Iv(i) = myBisection(g,0,Vs/Rv(i),1e-9);
 end
 figure; plot(Rv,1000*Iv,'LineWidth',2); grid on
-xlabel('R (\Omega)'); ylabel('I (mA)')
+xlabel('R (\Omega)'); ylabel('I (mA)'); title('Effect of Resistance on Current')
 
 % The current falls roughly like 1/R. The diode voltage stays near 0.6 V, so
 % the resistor always sees about 4.4 V.
@@ -53,7 +54,11 @@ root = (xl + xu)/2;                     % First estimate: the midpoint
 % so stop once that distance is within the tolerance.
 while (xu - xl)/2 > tol
     % Keep the half of the interval where f changes sign
-    if f(xl)*f(root) < 0, xu = root; else, xl = root; end
+    if f(xl)*f(root) < 0
+        xu = root;
+    else
+        xl = root;
+    end
     root = (xl + xu)/2;
     n = n + 1;
 end

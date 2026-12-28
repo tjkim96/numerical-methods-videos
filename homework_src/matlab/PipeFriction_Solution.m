@@ -17,16 +17,18 @@ fprintf('f = %.5f\n',f)
 % logspace() takes exponents, so log10(4000) starts the vector at 4000 and 8 ends it at 1e8.
 % The points are evenly spaced on a logarithmic axis.
 Re = logspace(log10(4000),8,100);
-figure; hold on
-for rr = [0 1e-4 1e-3 1e-2]             % One curve per relative roughness e/D
-    fv = zeros(size(Re));
+rr = [0 1e-4 1e-3 1e-2];                % Relative roughnesses e/D
+fv = zeros(length(rr),length(Re));      % One row per roughness, one column per Reynolds number
+for i = 1:length(rr)
     % fzero() finds one root at a time, so loop over the Reynolds numbers
-    for i = 1:length(Re), fv(i) = colebrook(Re(i),rr); end
-    plot(Re,fv,'LineWidth',1.5)
+    for j = 1:length(Re)
+        fv(i,j) = colebrook(Re(j),rr(i));
+    end
 end
-set(gca,'XScale','log','YScale','log'); grid on     % Switch both axes to log scale
+figure; loglog(Re,fv,'LineWidth',1.5); grid on      % Draws one curve per row of fv
 xlabel('Reynolds Number'); ylabel('Friction Factor')
-legend('e/D = 0','0.0001','0.001','0.01')
+title('Friction Factor for Turbulent Pipe Flow')
+legend('e/D = 0','e/D = 0.0001','e/D = 0.001','e/D = 0.01')
 
 %% d) Analysis
 % The curves have the same shape as the turbulent region of a Moody chart.

@@ -25,6 +25,8 @@ fprintf('With 3 stations: %.3f m^3/s (%.1f%% error)\n',Q3,abs(Q3-Q)/Q*100)
 Qc = cumtrapz(x,H.*U);
 plot(x,Qc,'o-','LineWidth',2); grid on; hold on; yline(Q/2,'r--')
 xlabel('x (m)'); ylabel('Cumulative Discharge (m^3/s)')
+title('Cumulative Discharge Across the River')
+legend('Cumulative discharge','Half of the total','Location','northwest')
 
 % Swap the usual roles of x and y in interp1() to find the x where Qc = Q/2.
 fprintf('Half of the flow lies within x = %.2f m of the bank\n',interp1(Qc,x,Q/2))

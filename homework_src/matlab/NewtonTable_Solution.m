@@ -19,6 +19,15 @@ for x0 = [2 -1.4]                       % Repeat for each initial guess
     end
 end
 
+%% Sketch of f(x) with the Tangent Line at x0 = -1.4
+x0 = -1.4;
+figure; fplot(f,[-10 120],'LineWidth',2); grid on; hold on
+fplot(@(x) f(x0) + df(x0)*(x - x0),[-10 120],'r--')     % Tangent line at x0
+plot(x0,f(x0),'ko','LineWidth',2)
+yline(0); ylim([-10 5])                  % Zoom in to see where the tangent line crosses zero
+xlabel('x'); ylabel('f(x)'); title('Newton-Raphson Step from x_0 = -1.4')
+legend('f(x)','Tangent line at x_0','x_0','Location','southwest')
+
 %% Analysis
 % From x0 = 2, the method converges to 0.739085 in only 3 iterations.
 % At x0 = -1.4 the slope -sin(x0) - 1 is nearly zero, so the first step

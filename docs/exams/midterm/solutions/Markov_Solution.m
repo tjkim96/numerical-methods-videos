@@ -13,7 +13,7 @@ u0 = [1 0]';        % Initial vector
 
 % A for loop is used to repeatedly compute the product u_{i+1} = A*u_i.
 num_iter = 15;                      % Desired number of iterations
-u = [u0 zeros(2,num_iter-1)];       % Initialize a matrix storing each iteration's u vector
+u = [u0 zeros(2,num_iter)];         % Initialize a matrix storing u_0 plus each iteration's u vector
 
 % Now we iterate!
 % Column 1 of u holds u_0, so column i+1 holds iteration i
@@ -47,10 +47,10 @@ set(gca,'TickLabelInterpreter','latex')
 
 %% b) Required Iterations
 % The first component falls from 1 to 0.6, so find when it drops below its upper bound
-% (0.63, the largest bound). The second rises from 0 to 0.4, so find when it passes its
-% lower bound (0.38, the smallest bound).
+% (0.63, row 1, column 2). The second rises from 0 to 0.4, so find when it passes its
+% lower bound (0.38, row 2, column 1). Neither one turns around, so both stay within 5% after that.
 % find(...,1) returns the first matching column. Subtract 1 because column 1 is iteration 0.
-req1 = find(u(1,:) <= max(uss_bounds,[],"all"),1)-1
-req2 = find(u(2,:) >= min(uss_bounds,[],"all"),1)-1
+req1 = find(u(1,:) <= uss_bounds(1,2),1)-1
+req2 = find(u(2,:) >= uss_bounds(2,1),1)-1
 % It takes 4 iterations for the first component to come within 5% of its steady-state value
 % and 5 iterations for the second component.

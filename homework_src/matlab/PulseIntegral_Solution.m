@@ -19,7 +19,7 @@ F = @(t) 3*(t-1).*heaviside(t-1) - 3*(t-3).*heaviside(t-3) ...
 
 %% Plots
 % F rises where S is positive, falls where S is negative, and is flat where S is zero.
-subplot(2,1,1); fplot(S,[0 6],'LineWidth',2); grid on; ylabel('S(t)')
+subplot(2,1,1); fplot(S,[0 6],'LineWidth',2); grid on; ylabel('S(t)'); title('Pulse Train and Its Integral')
 subplot(2,1,2); fplot(F,[0 6],'LineWidth',2); grid on; ylabel('F(t)'); xlabel('t (s)')
 
 %% Check

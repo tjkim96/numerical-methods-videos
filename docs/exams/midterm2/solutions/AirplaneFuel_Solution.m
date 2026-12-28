@@ -1,6 +1,6 @@
 %% SAMPLE Midterm Exam 2 (Part 2), Problem 5: Airplane Fuel
 % Problem: Use fuel flow data from takeoff to find the elevator time, the reachable airports, and a fuel score.
-% Solution: Integrate with trapz() and cumtrapz(), compare distances, and differentiate with gradient().
+% Solution: Integrate with trapz() and cumtrapz(), compare distances, and apply forward/backward differences.
 % Authored by Jaisohn Kim | https://tjkim96.github.io/numerical-methods-videos/
 % Copyright (c) 2026 Jaisohn Kim. Keep this header in all copies and modified versions.
 clear; clc; close all;
@@ -35,8 +35,10 @@ title('Figure 2: Cumulative Fuel Consumption After Departure')
 legend('Fuel Consumption','Elevator Adjustment','location','southeast')
 
 % By inspection, we can deduce that we have spent 764 gallons of fuel at t = ~63 s.
-% There's a data point nearby that we could also use: t = 63.2268 s
-t_elevator = 63.2268
+% Interpolate to compute the time. The usual roles of x and y are swapped because we know the fuel
+% used and want the time.
+t_elevator = interp1(fuelUsed,t,elevator);
+t_elevator = round(t_elevator)          % Nearest second
 
 
 %% b) Where to Land?
@@ -66,14 +68,8 @@ table(airports,canLand)
 
 %% c) Fuel Score
 % The time steps in this dataset are NOT constant, so numericDerivatives(), which uses the first
-% step for every point, would give the wrong answer. gradient(y,x) uses the actual spacing:
-% forward difference at the first point, backward at the last, and central elsewhere.
-fuel_economy = gradient(dFdt,t);
-fuel_score = abs(fuel_economy(1)) + abs(fuel_economy(end))
-
-figure
-plot(t,fuel_economy,'.-')
-grid on; hold on
-xlabel('Time After Takeoff (s)')
-ylabel('Rate of Change of Fuel Usage (gal/s^2)')
-title('Figure 3: Fuel Score')
+% step for every point, would give the wrong answer. Only two differences are needed, so compute
+% each one with its own time step.
+fd = (dFdt(2) - dFdt(1))/(t(2) - t(1));             % Forward difference at the first point
+bd = (dFdt(end) - dFdt(end-1))/(t(end) - t(end-1)); % Backward difference at the last point
+fuel_score = abs(fd + bd)                           % Absolute value of the sum [gal/s^2]

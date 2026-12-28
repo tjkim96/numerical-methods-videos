@@ -34,7 +34,7 @@ for i = 1:length(R6)
     V3(i) = Vi(3);                      % Store only the third node voltage
 end
 plot(R6,V3,'LineWidth',2); grid on
-xlabel('R_6 (\Omega)'); ylabel('V_3 (V)')
+xlabel('R_6 (\Omega)'); ylabel('V_3 (V)'); title('Effect of R_6 on V_3')
 
 % V3 rises with R6 and then levels off. A larger R6 draws less current through
 % R5, so less voltage is lost across R5 and V3 approaches V2.

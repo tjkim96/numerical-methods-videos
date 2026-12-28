@@ -17,9 +17,12 @@ for x = [2 -20]                         % Repeat the study for each x
     figure; semilogy(N,err,'o-'); grid on
     xlabel('Number of Terms'); ylabel('Percent Error'); title(['x = ' num2str(x)])
     fprintf('x = %g: percent error with 100 terms = %.3g\n',x,err(end))
-    % find(...,1) is empty if the error never gets small enough. In that case
-    % min([empty NaN]) returns NaN, so the line below still prints.
-    fprintf('x = %g: first n with error below 0.001%% = %d\n',x,min([find(err < 1e-3,1) NaN]))
+    if any(err < 1e-3)
+        % find(...,1) returns the first index where the error is small enough
+        fprintf('x = %g: first n with error below 0.001%% = %d\n',x,find(err < 1e-3,1))
+    else
+        fprintf('x = %g: the error never falls below 0.001%%\n',x)
+    end
 end
 
 % For x = 2, the error is truncation error at first, so more terms help until

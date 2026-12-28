@@ -11,12 +11,21 @@ u = 0.05;                               % Curb height [m]
 t = 0:0.001:3;                          % Time [s]
 opts = odeset('RelTol',1e-6,'AbsTol',1e-6);
 
-%% Sweep the damping coefficient
+%% a) Response for One Damping Value
+% z(1) = body height x and z(2) = its velocity.
+% Solve m*x'' + c*x' + k*x = k*u for the acceleration to get the second row.
+c = 1500;                               % First guess [N s/m]
+[~,z] = ode45(@(t,z) [z(2); (k*(u - z(1)) - c*z(2))/m],t,[0; 0],opts);
+figure; plot(t,z(:,1),'LineWidth',2); grid on; hold on
+yline(u,'k--'); yline(1.2*u,'r:')       % Curb height and 20% overshoot limit
+xlabel('t (s)'); ylabel('x (m)'); title('Body Height, c = 1500 N s/m'); ylim([0 0.07])
+legend('Body height','Curb height','20% overshoot limit')
+% This guess is too small: the body overshoots the limit, so more damping is needed.
+
+%% b) Sweep the Damping Coefficient
 cv = 1000:10:4000;                      % Damping values to try [N s/m]
 ok = false(size(cv));                   % Will be true for each acceptable design
 for i = 1:length(cv)
-    % z(1) = body height x and z(2) = its velocity.
-    % Solve m*x'' + c*x' + k*x = k*u for the acceleration to get the second row.
     [~,z] = ode45(@(t,z) [z(2); (k*(u - z(1)) - cv(i)*z(2))/m],t,[0; 0],opts);
     x = z(:,1);
 
@@ -31,15 +40,19 @@ for i = 1:length(cv)
     % rejects that design, since && stops at the first false condition.
     ok(i) = ~isempty(rise) && overshoot <= 20 && settle <= 1 && rise <= 0.36;
 end
+
+%% c) Acceptable Range
 % cv(ok) keeps only the acceptable damping values
 fprintf('Acceptable damping: %d to %d N s/m\n',min(cv(ok)),max(cv(ok)))
 
-%% Final design
+%% d) Final Design
 c = 2600;                               % Near the middle of the acceptable range [N s/m]
 [~,z] = ode45(@(t,z) [z(2); (k*(u - z(1)) - c*z(2))/m],t,[0; 0],opts);
-plot(t,z(:,1),'LineWidth',2); grid on; hold on
+figure; plot(t,z(:,1),'LineWidth',2); grid on; hold on
 % Dashed line = curb height, dotted line = 20% overshoot limit
-yline(u,'k--'); yline(1.2*u,'r:'); xlabel('t (s)'); ylabel('x (m)')
+yline(u,'k--'); yline(1.2*u,'r:')
+xlabel('t (s)'); ylabel('x (m)'); title('Final Design, c = 2600 N s/m'); ylim([0 0.07])
+legend('Body height','Curb height','20% overshoot limit','Location','southeast')
 
 % Trade-off: less damping lets the body bounce longer, so it settles too slowly
 % (the lower limit). More damping slows the initial rise (the upper limit).

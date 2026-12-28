@@ -41,6 +41,7 @@ grid on; hold on
 semilogy(tspan, v_large)
 xlabel("t (s)")
 ylabel("v (m/s)")
+title("Raindrop Velocities")
 legend("small", "large")
 
 %% c) Terminal Velocity

@@ -8,7 +8,11 @@ clear; clc; close all
 load('CapacitorData.mat')               % Creates t [s] and V [V] in the workspace
 t = t(:); V = V(:);                     % (:) forces column vectors, which fit() requires
 
-%% a) and b) Data and Nonlinear Fit
+%% a) Data
+figure; plot(t,V,'bo'); grid on
+xlabel('Time (s)'); ylabel('Voltage (V)'); title('Capacitor Voltage Data')
+
+%% b) Nonlinear Fit
 % Define the model. MATLAB treats every name except t as an unknown coefficient.
 ft = fittype('V0*(1 - exp(-t/tau))','independent','t');
 
@@ -16,7 +20,9 @@ ft = fittype('V0*(1 - exp(-t/tau))','independent','t');
 % in alphabetical order: V0 = 5 V, tau = 1 s.
 [fo,gof] = fit(t,V,ft,'StartPoint',[5 1]);
 fprintf('V0 = %.3f V, tau = %.3f s, R^2 = %.4f\n',fo.V0,fo.tau,gof.rsquare)
-figure; plot(fo,t,V); grid on; xlabel('Time (s)'); ylabel('Voltage (V)')
+figure; plot(fo,t,V); grid on
+xlabel('Time (s)'); ylabel('Voltage (V)'); title('Nonlinear Fit')
+legend('Data','Fitted curve','Location','southeast')
 
 %% c) Linearized fit using V0 = 9 V
 % Rearranging the model gives log(1 - V/V0) = -t/tau (log is the natural log in MATLAB).

@@ -36,6 +36,7 @@ C3 = 12 + 0.11*g + 0.05*(g - 500).*heaviside(g - 500) ...
 % Different line styles keep all three curves visible even though they overlap.
 plot(g,C1,'k-',g,C2,'r--',g,C3,'b:','LineWidth',2); grid on
 xlabel('Energy Use (kWh)'); ylabel('Monthly Bill ($)')
+title('Tiered Electricity Bill')
 legend('Loop','Vectorized','heaviside','Location','northwest')
 
 %% e) Analysis

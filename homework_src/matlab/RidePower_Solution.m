@@ -22,7 +22,7 @@ for j = 1:3
     xlabel('Time (min)'); ylabel('Power (W)'); title(['Ride ' num2str(j)])
     subplot(2,1,2)
     bar(1:4,zone_time); grid on
-    xlabel('Power Zone'); ylabel('Time (s)')
+    xlabel('Power Zone'); ylabel('Time (s)'); title('Time in Each Zone')
 end
 % Only Ride 1 is an endurance ride (is_endurance prints as 1 for true, 0 for false).
 

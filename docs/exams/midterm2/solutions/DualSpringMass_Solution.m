@@ -40,7 +40,7 @@ legend('v_1(t)','v_2(t)')
 % Plot one position against the other. Time does not appear on either axis.
 figure; plot(x1,x2);
 grid on
-xlabel('x_1(t)'); ylabel('x_2(t)');
+xlabel('x_1 (m)'); ylabel('x_2 (m)');
 title('Phase Plot')
 
 %% Function

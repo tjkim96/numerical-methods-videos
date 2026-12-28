@@ -9,15 +9,19 @@ f = @(x) cos(x) - x;                    % The root of f is the solution of cos(x
 
 %% Graphs
 % Figure 1: the solution is where the two curves cross (near x = 0.74).
-figure; fplot(@cos,[0 2]); hold on; fplot(@(x) x,[0 2]); grid on; legend('cos(x)','x')
+figure; fplot(@(x) cos(x),[0 2]); hold on; fplot(@(x) x,[0 2]); grid on
+xlabel('x'); ylabel('y'); title('Graphical Solution of cos(x) = x')
+legend('cos(x)','x','Location','northwest')
 % Figure 2: the same solution is where f(x) crosses zero.
-figure; fplot(f,[0 2]); grid on; yline(0); title('f(x) = cos(x) - x')
+figure; fplot(f,[0 2]); grid on; yline(0)
+xlabel('x'); ylabel('f(x)'); title('f(x) = cos(x) - x')
 
 %% Three bisection iterations for two starting intervals
-% A for loop over a matrix takes one COLUMN at a time, so guess = [0; 2], then [0.5; 1].
-for guess = [0 0.5; 2 1]
-    xl = guess(1);                      % Lower guess
-    xu = guess(2);                      % Upper guess
+xl_start = [0 0.5];                     % Lower guess for each interval
+xu_start = [2 1];                       % Upper guess for each interval
+for k = 1:length(xl_start)
+    xl = xl_start(k);
+    xu = xu_start(k);
     xr = NaN;                           % No root estimate yet, so the first ea prints as NaN
     fprintf('\nStarting interval [%g, %g]\n',xl,xu)
     for i = 1:3
@@ -27,7 +31,11 @@ for guess = [0 0.5; 2 1]
             i,xl,xu,xr,f(xl),f(xu),f(xr),abs((xr-old)/xr)*100)
         % A negative product means f changes sign between xl and xr, so the root
         % is in the lower half. Otherwise, it is in the upper half.
-        if f(xl)*f(xr) < 0, xu = xr; else, xl = xr; end
+        if f(xl)*f(xr) < 0
+            xu = xr;
+        else
+            xl = xr;
+        end
     end
 end
 

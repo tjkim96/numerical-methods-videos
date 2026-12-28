@@ -9,17 +9,30 @@ clear; clc; close all
 v = [20 30 40 50 60 70 80]';            % Speed [km/h]
 d = [6.2 11.8 18.9 28.4 38.7 51.6 65.3]';   % Stopping distance [m]
 
-%% a) Linear Fit, b) Quadratic Fit, and c) Predictions
-types = {'poly1','poly2'};              % poly1 = straight line, poly2 = quadratic
-for i = 1:2
-    % fo = the fitted function, gof = goodness-of-fit statistics
-    [fo,gof] = fit(v,d,types{i});
-    % fo can be called like any function, so fo(100) is the prediction at 100 km/h
-    fprintf('%s: R^2 = %.5f, d(100) = %.2f m\n',types{i},gof.rsquare,fo(100))
-    coeffvalues(fo)                     % Coefficients, highest power first
-    figure; plot(fo,v,d); grid on       % Fitted curve over the data
-    xlabel('Speed (km/h)'); ylabel('Stopping Distance (m)'); title(types{i})
-end
+%% a) Linear Fit
+% fo1 = the fitted function, gof1 = goodness-of-fit statistics. 'poly1' is a straight line.
+[fo1,gof1] = fit(v,d,'poly1');
+coefs1 = coeffvalues(fo1)               % Coefficients, highest power first
+fprintf('Linear fit:    R^2 = %.5f\n',gof1.rsquare)
+
+figure
+plot(fo1,v,d); grid on                  % Fitted line over the data
+xlabel('Speed (km/h)'); ylabel('Stopping Distance (m)'); title('Linear Fit')
+legend('Data','Linear fit','Location','northwest')
+
+%% b) Quadratic Fit
+[fo2,gof2] = fit(v,d,'poly2');          % 'poly2' is a quadratic
+coefs2 = coeffvalues(fo2)
+fprintf('Quadratic fit: R^2 = %.5f\n',gof2.rsquare)
+
+figure
+plot(fo2,v,d); grid on
+xlabel('Speed (km/h)'); ylabel('Stopping Distance (m)'); title('Quadratic Fit')
+legend('Data','Quadratic fit','Location','northwest')
+
+%% c) Predictions
+% A fit can be called like any function, so fo1(100) is the prediction at 100 km/h.
+fprintf('Predicted distance at 100 km/h: linear %.2f m, quadratic %.2f m\n',fo1(100),fo2(100))
 
 %% d) Analysis
 % Units: each term must be in meters.

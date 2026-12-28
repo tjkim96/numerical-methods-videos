@@ -10,7 +10,7 @@ load('BatteryData.mat')                 % Creates t [min] and V [V] in the works
 %% a) Plot
 plot(t,V,'LineWidth',1.5); grid on; hold on
 yline(3.3,'r--'); xlabel('Time (min)'); ylabel('Voltage (V)')
-title('Battery Discharge')
+title('Battery Discharge'); legend('Measured voltage','3.3 V limit')
 
 %% b) Metrics using loops
 t_low = NaN;                            % NaN means "not found yet"
@@ -44,4 +44,4 @@ time_in_band2 = sum(band)*(t(2) - t(1));    % true counts as 1, so sum() counts 
 mean_in_band2 = mean(V(band));              % V(band) keeps only the samples in the band
 
 % These match the three loop results above.
-disp([t_low2 time_in_band2 mean_in_band2])
+fprintf('Without loops: %.1f min, %.1f min, %.3f V\n',t_low2,time_in_band2,mean_in_band2)

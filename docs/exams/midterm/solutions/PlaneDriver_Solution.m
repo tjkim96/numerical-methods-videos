@@ -30,7 +30,7 @@ end
 [c_test,~] = plane(x_test,y_test,z_test);
 % all() requires every coefficient to be within the tolerance
 assert(all(abs(c_test - c_expected) < 0.001),'Incorrect c-values')
-fprintf('All test cases finished! \n')
+fprintf('Test case %d passed! \n',testcase)
 
 %% d) Call Function
 % In this section, determine each c-value given the following points:

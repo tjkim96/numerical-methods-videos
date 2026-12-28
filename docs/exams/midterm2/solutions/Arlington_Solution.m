@@ -12,6 +12,7 @@ figure
 plot(m,high,'ro','linewidth',2)
 grid on; hold on
 plot(m,low,'bs','linewidth',2)
+legend('High','Low','fontsize',14,'Interpreter','latex')
 
 xlabel('Month (ND)','fontsize',14,'Interpreter','latex')
 ylabel('Average Temperature $\left( ^{\circ}F \right)$','fontsize',14,'Interpreter','latex')

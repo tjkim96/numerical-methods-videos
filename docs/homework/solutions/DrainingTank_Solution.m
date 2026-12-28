@@ -38,3 +38,4 @@ fprintf('Time to drain to 0.10 m: %.1f s\n',2*(sqrt(h0) - sqrt(0.1))/k)
 %% b) Plot
 plot(t,h1,'o',t,exact(t),'k-'); grid on
 xlabel('t (s)'); ylabel('h (m)'); legend('ode45','Exact')
+title('Depth of a Draining Tank')

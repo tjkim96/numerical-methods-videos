@@ -26,17 +26,34 @@ assert(abs(min(y) + W*L^3/(48*E*I)) < 1e-9,'Center load formula')
 fprintf('Midspan deflection, load at center: %.3f mm\n',1000*min(y))
 
 %% Parameter Study
+a_vec = 0.5:0.5:3.5;                    % Load locations [m]
+y_peak = zeros(size(a_vec));            % Largest deflection for each load location [m]
 figure; hold on; grid on                % hold on keeps all of the curves on one figure
-for a = 0.5:0.5:3.5                     % Load location [m]
+for i = 1:length(a_vec)
+    a = a_vec(i);
     y = simpleBeam(E,I,L,a,W,x);
+    y_peak(i) = min(y);                 % Downward is negative, so the largest deflection is the minimum
     plot(x,1000*y,'LineWidth',1.5)      % Convert m to mm
     % Call the function at the single point x = a to place the load marker.
     % 'kv' = black downward-pointing triangle
-    plot(a,1000*simpleBeam(E,I,L,a,W,a),'kv','MarkerFaceColor','k')
+    % HandleVisibility keeps the markers out of the legend
+    plot(a,1000*simpleBeam(E,I,L,a,W,a),'kv','MarkerFaceColor','k','HandleVisibility','off')
 end
 xlabel('x (m)'); ylabel('Deflection (mm)'); title('Effect of Load Location')
+legend([repmat('a = ',length(a_vec),1) num2str(a_vec','%.1f') repmat(' m',length(a_vec),1)],...
+    'Location','southeastoutside')
 
 %% Analysis
+% Which load location gives the largest deflection?
+[y_worst,i_worst] = min(y_peak);
+fprintf('Largest deflection: %.3f mm with the load at a = %.1f m\n',1000*y_worst,a_vec(i_worst))
+
+% Double one parameter at a time (load at midspan) and compare with the original deflection.
+y0 = min(simpleBeam(E,I,L,L/2,W,x));
+fprintf('Doubling E multiplies the deflection by %.2f\n',min(simpleBeam(2*E,I,L,L/2,W,x))/y0)
+fprintf('Doubling I multiplies the deflection by %.2f\n',min(simpleBeam(E,2*I,L,L/2,W,x))/y0)
+fprintf('Doubling W multiplies the deflection by %.2f\n',min(simpleBeam(E,I,L,L/2,2*W,x))/y0)
+
 % The largest deflection occurs with the load at midspan. Doubling E or I
 % halves the deflection, and doubling W doubles it.
 

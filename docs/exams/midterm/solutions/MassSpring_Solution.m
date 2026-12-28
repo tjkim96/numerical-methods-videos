@@ -33,7 +33,7 @@ legend('x_1','x_2','x_3','Location','northwest')
 
 %% e) Max W3
 x2_max = 9;                             % Largest allowable x2 [m]
-yline(x2_max)
+yline(x2_max,'k--','x_2 limit','HandleVisibility','off')    % Keep this line out of the legend
 % x_vec(2,:) <= x2_max is true wherever x2 is acceptable. Use it to keep only the
 % acceptable W3 values, then take the largest one.
 W3_max = max(W3_vec(x_vec(2,:) <= x2_max))

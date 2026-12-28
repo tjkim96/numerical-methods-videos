@@ -14,20 +14,26 @@ clear; clc; close all
 A = [ 8  0 -2;                          % Tank 1
      -8  9  0;                          % Tank 2
       0 -9 11];                         % Tank 3
-rhs = @(ca,cb) [6*ca; 0; 2*cb];         % Right-hand side for any inlet concentrations
+% The right-hand side is b = [6*ca; 0; 2*cb].
 
 %% b) Base case
 % A does not depend on the inlet concentrations, so one inverse can be reused below.
 Ai = inv(A);
-c = Ai*rhs(10,25);                      % ca = 10, cb = 25 mg/m^3
+ca = 10;                                % Inlet concentration, Tank 1 [mg/m^3]
+cb = 25;                                % Inlet concentration, Tank 3 [mg/m^3]
+b = [6*ca; 0; 2*cb];
+c = Ai*b;
 fprintf('c1 = %.3f, c2 = %.3f, c3 = %.3f mg/m^3\n',c)
 
 %% c) Parameter study
-ca = 0:30;                              % Inlet concentrations to try [mg/m^3]
-C = zeros(3,length(ca));                % One row per tank, one column per value of ca
-for i = 1:length(ca), C(:,i) = Ai*rhs(ca(i),25); end
-plot(ca,C,'LineWidth',2); grid on       % Draws one line per tank
+ca_vec = 0:30;                          % Inlet concentrations to try [mg/m^3]
+C = zeros(3,length(ca_vec));            % One row per tank, one column per value of ca
+for i = 1:length(ca_vec)
+    C(:,i) = Ai*[6*ca_vec(i); 0; 2*cb];
+end
+plot(ca_vec,C,'LineWidth',2); grid on       % Draws one line per tank
 xlabel('c_a (mg/m^3)'); ylabel('Concentration (mg/m^3)')
+title('Effect of c_a on the Tank Concentrations')
 legend('c_1','c_2','c_3','Location','northwest')
 
 % All three concentrations rise linearly with ca because the system is linear.
@@ -36,5 +42,6 @@ legend('c_1','c_2','c_3','Location','northwest')
 %% d) Superposition
 % For a linear system, a CHANGE in the inputs gives a change in the outputs:
 % dc = inv(A)*db. Here ca changes by -4 and cb changes by +10.
-dc = Ai*[6*(-4); 0; 2*(10)];
+db = [6*(-4); 0; 2*10];                 % Change in the right-hand side
+dc = Ai*db;
 fprintf('Changes: %.3f, %.3f, %.3f mg/m^3\n',dc)

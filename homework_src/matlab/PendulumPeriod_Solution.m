@@ -14,9 +14,8 @@ g = [9.81 3.72 1.62];                   % Earth, Mars, Moon [m/s^2]; a row (1x3)
 % Each row of T is one length and each column is one planet or moon.
 T = 2*pi*sqrt(L./g);                    % 20x3 matrix by implicit expansion
 
-% Find the row where L = 1 m. Values such as 0.1 are not stored exactly in
-% binary, so compare with a small tolerance instead of using L == 1.
-T_1m = T(abs(L - 1) < 1e-9,:);
+% L = 0.1, 0.2, 0.3, ..., so L = 1 m is the 10th length. T(10,:) is all of row 10.
+T_1m = T(10,:);
 fprintf('1 m pendulum: Earth %.3f s, Mars %.3f s, Moon %.3f s\n',T_1m)
 
 %% b) Plot

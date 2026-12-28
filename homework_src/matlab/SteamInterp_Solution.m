@@ -11,11 +11,11 @@ P    = [101.42 198.67 361.53 618.23 1002.8 1554.9];      % Saturation pressure [
 hfg  = [2256.4 2202.1 2144.3 2082.0 2014.2 1939.8];      % Enthalpy of vaporization [kJ/kg]
 
 %% b) Estimates at 150 degC
-% Looping over a cell array gives a 1x1 cell each time, so method{1} extracts the text.
-for method = {'linear','spline'}
-    [Pi,hi] = steamProps(150,T,P,hfg,method{1});
-    fprintf('%s: P = %.2f kPa, hfg = %.2f kJ/kg\n',method{1},Pi,hi)
-end
+% Call the function once per method.
+[P_lin,h_lin] = steamProps(150,T,P,hfg,'linear');
+[P_spl,h_spl] = steamProps(150,T,P,hfg,'spline');
+fprintf('Linear: P = %.2f kPa, hfg = %.2f kJ/kg\n',P_lin,h_lin)
+fprintf('Spline: P = %.2f kPa, hfg = %.2f kJ/kg\n',P_spl,h_spl)
 
 %% c) Plots
 Tf = 100:1:200;                         % Fine temperature grid for smooth curves [degC]
@@ -23,6 +23,7 @@ Tf = 100:1:200;                         % Fine temperature grid for smooth curve
 [Ps,~] = steamProps(Tf,T,P,hfg,'spline');
 plot(T,P,'ko',Tf,Pl,'b-',Tf,Ps,'r--'); grid on
 xlabel('Temperature (^oC)'); ylabel('Saturation Pressure (kPa)')
+title('Saturation Pressure of Water')
 legend('Table','Linear','Spline','Location','northwest')
 
 % Trust the spline more for pressure. Pressure curves upward with temperature,

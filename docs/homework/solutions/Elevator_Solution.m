@@ -12,13 +12,14 @@ y = data(:,2);                          % Height [m]
 %% a) Velocity and b) Acceleration
 v = finiteDiff(t,y);                    % Velocity is the derivative of height [m/s]
 a = finiteDiff(t,v);                    % Acceleration is the derivative of velocity [m/s^2]
-[v_max,i] = max(v);                     % i is the index of the maximum speed
+% Speed is the size of the velocity, so abs() covers motion in either direction.
+[v_max,i] = max(abs(v));                % i is the index of the maximum speed
 fprintf('Maximum speed %.3f m/s at t = %.1f s\n',v_max,t(i))
 fprintf('Acceleration range: %.3f to %.3f m/s^2\n',min(a),max(a))
 
 %% c) Plots
 % subplot(3,1,k) selects the k-th of three stacked plots
-subplot(3,1,1); plot(t,y); grid on; ylabel('y (m)')
+subplot(3,1,1); plot(t,y); grid on; ylabel('y (m)'); title('Elevator Motion')
 subplot(3,1,2); plot(t,v); grid on; ylabel('v (m/s)')
 subplot(3,1,3); plot(t,a); grid on; ylabel('a (m/s^2)'); xlabel('t (s)')
 

@@ -11,7 +11,7 @@ C = 0.2;            % Capacitance
 R = 4;              % Resistance
 
 dt = 0.1;           % Time step
-tmax = 10;          % Time increment (fiddle with this)
+tmax = 10;          % End time
 
 %% a) Solve ODE
 % Initial conditions

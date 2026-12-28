@@ -22,7 +22,8 @@ pe = @(d) abs(d - exact)/abs(exact)*100;    % Percent error of an estimate d
 
 %% c) Plot
 loglog(h,pe(fwd),'o-',h,pe(bwd),'s-',h,pe(cen),'^-'); grid on
-xlabel('h'); ylabel('Percent Error'); legend('Forward','Backward','Central','Location','north')
+xlabel('h'); ylabel('Percent Error')
+title('Effect of Step Size on Percent Error'); legend('Forward','Backward','Central','Location','north')
 
 %% d) Best step sizes
 % ~ ignores the smallest error itself and keeps only its index.
