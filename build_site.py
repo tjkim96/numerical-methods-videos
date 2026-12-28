@@ -1204,14 +1204,12 @@ def render_index():
       <p class="lede">This free online course teaches Numerical Methods with MATLAB through video lectures, readings, homework, and exams.</p>
       <p class="who"><strong>Audience:</strong> first- and second-year engineering students who have taken introductory MATLAB
       and linear algebra. Take differential equations before or alongside it.</p>
-      <p><strong>Textbooks:</strong> this course uses two free, openly licensed books.</p>
-      <ul>
-        <li><a href="https://open.oregonstate.education/matlab/" target="_blank" rel="noopener">Zero to MATLAB</a>
-          by Adam L. Lambert (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>)</li>
-        <li><a href="http://www.ohiouniversityfaculty.com/youngt/IntNumMeth/" target="_blank" rel="noopener">Introduction to Numerical
-          Methods and Matlab Programming for Engineers</a> by Todd Young and Martin J. Mohlenkamp
-          (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>)</li>
-      </ul>
+      <p><strong>About the author:</strong> I'm Dr. Jaisohn Kim. I taught this course at Virginia Tech from 2019 to 2024 as
+      ME 2004: Engineering Analysis Using Numerical Methods. I now work at MathWorks, the company that develops MATLAB
+      and Simulink. I also have a free
+      <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.</p>
+      <p><em>Currently taking ME 2004 at Virginia Tech? Your schedule, topics, and materials may differ, so follow your
+      instructor's guidance.</em></p>
       <p class="actions"><a class="button" href="#schedule">See the schedule</a></p>
     </div>
     <div class="side">
@@ -1221,25 +1219,24 @@ def render_index():
            alt="A three-member truss diagram and its moment equations beside a MATLAB plot of the member and reaction forces"></a>
     <figcaption>From the lecture Truss (2/2): solving for the forces in a truss.</figcaption>
   </figure>
-    <div class="card">
-      <p><strong>About the author:</strong> I'm Dr. Jaisohn Kim. I taught this course at Virginia Tech from 2019 to 2024 as
-      ME 2004: Engineering Analysis Using Numerical Methods. I now work at MathWorks, the company that develops MATLAB
-      and Simulink. I also have a free
-      <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.</p>
-      <p><em>Currently taking ME 2004 at Virginia Tech? Your schedule, topics, and materials may differ, so follow your
-      instructor's guidance.</em></p>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap steps" aria-labelledby="how">
+<section class="card steps" aria-labelledby="how">
   <h2 id="how">How to Take This Course</h2>
   <ol>
     <li>Each week, work down the list: <strong>readings</strong> first, then the <strong>lectures</strong> they prepare you for.</li>
     <li>Do the <strong>homework</strong> at the bottom of the week's page.</li>
     <li><strong>Check off</strong> items as you go. Progress is saved only in this browser.</li>
   </ol>
+  <p><strong>Textbooks:</strong> this course uses two free, openly licensed books.</p>
+  <ul>
+    <li><a href="https://open.oregonstate.education/matlab/" target="_blank" rel="noopener">Zero to MATLAB</a>
+      by Adam L. Lambert (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>)</li>
+    <li><a href="http://www.ohiouniversityfaculty.com/youngt/IntNumMeth/" target="_blank" rel="noopener">Introduction to Numerical
+      Methods and Matlab Programming for Engineers</a> by Todd Young and Martin J. Mohlenkamp
+      (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>)</li>
+  </ul>
+</section>
+    </div>
+  </div>
 </section>
 
 <div class="schedules" id="schedule">
@@ -1349,16 +1346,15 @@ main{container-type:inline-size;}
 .hero .card p,.hero .card ul{margin:0 0 14px;}
 .hero .card .lede{margin:18px 0;}
 .hero .card ul{padding-left:1.2em;}
-.hero .card li{margin-bottom:6px;}
+.hero .card ul li{margin-bottom:6px;}
 .hero .card li::marker{color:var(--maroon);}
 .hero .card .actions{margin-top:22px;}
 .hero .card>:last-child{margin-bottom:0;}
 .hero .shot figcaption{display:inline-block;margin-top:0;padding:8px 10px 0 0;background:var(--white);}
 .side{display:grid;gap:24px;}
-.steps{padding-top:30px;padding-bottom:30px;}
-.steps ol{list-style:none;counter-reset:step;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 36px;}
-.steps li{counter-increment:step;position:relative;padding-left:44px;}
-.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;line-height:30px;text-align:center;font-weight:700;color:#fff;background:var(--maroon);border-radius:50%;}
+.steps ol{list-style:none;counter-reset:step;margin:16px 0 22px;padding:0;display:grid;gap:14px;}
+.steps ol li{counter-increment:step;position:relative;padding-left:44px;}
+.steps ol li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;line-height:30px;text-align:center;font-weight:700;color:#fff;background:var(--maroon);border-radius:50%;}
 .switch{display:inline-flex;gap:4px;margin-top:28px;padding:4px;background:var(--white);border:1px solid var(--maroon);border-radius:999px;}
 .switch[hidden]{display:none;}
 .switch button{min-height:44px;padding:0 24px;font:inherit;font-weight:600;color:var(--maroon);background:none;border:0;border-radius:999px;cursor:pointer;}
@@ -1457,7 +1453,6 @@ aside .progress{margin:0 0 22px;font-size:0.95rem;}
   .hero .wrap,.home section,.weekbody{grid-template-columns:minmax(0,1fr);}
   .weekhead{grid-template-columns:minmax(0,1fr) 220px;}
   .home section{padding:28px 0;}
-  .steps ol{grid-template-columns:minmax(0,1fr);}
   .weekbody{gap:24px;}
   .weekbody aside{order:0;}
 }
