@@ -1,8 +1,12 @@
-%% ME 2004: Airplane Fuel (Solution)
+%% SAMPLE Midterm Exam 2 (Part 2), Problem 5: Airplane Fuel
+% Problem: Use fuel flow data from takeoff to find the elevator time, the reachable airports, and a fuel score.
+% Solution: Integrate with trapz() and cumtrapz(), compare distances, and differentiate with gradient().
+% Authored by Jaisohn Kim | https://tjkim96.github.io/numerical-methods-videos/
+% Copyright (c) 2026 Jaisohn Kim. Keep this header in all copies and modified versions.
 clear; clc; close all;
 
 %% Load/Plot Data
-load('Data_FinalF23.mat')
+load('Data_FinalF23.mat')               % Loads t [s] and dFdt [gal/s]
 
 figure
 plot(t,dFdt,'.-')
@@ -30,7 +34,7 @@ ylabel('Total Fuel Used (gal)')
 title('Figure 2: Cumulative Fuel Consumption After Departure')
 legend('Fuel Consumption','Elevator Adjustment','location','southeast')
 
-% By inspection, we can deduce that we have spent 764 gallons of fuel at = ~63 s. 
+% By inspection, we can deduce that we have spent 764 gallons of fuel at t = ~63 s.
 % There's a data point nearby that we could also use: t = 63.2268 s
 t_elevator = 63.2268
 
@@ -38,8 +42,8 @@ t_elevator = 63.2268
 %% b) Where to Land?
 % Recall that int{C*f(x) dx} = C*int{f(x) dx} since C is a constant. 
 
-C = [593 628]*10;
-totDist = C*totFuelUsed
+C = [593 628]*10;                       % Smallest and largest possible values of C
+totDist = C*totFuelUsed                 % Total range for each value of C [m]
 
 distTraveled = 3.5e5;               % How far the plane has traveled at the time of the storm
 
@@ -53,14 +57,18 @@ distLeft = min(totDist - distTraveled)
 % each airport. 
 airports = {'AWC';'BRH';'CYD';'DGL';'ETQ'};
 airportDist = 1e6*[4.6 5.9 5.6 5.1 5.2]';
+% The comparison is done for every airport at once and gives a true/false vector
 canLand = (distLeft >= airportDist);
 table(airports,canLand)
 
 % Thus, we can definitely land at AWC and DGL. If C = 6280, we could also land at ETQ, but since we
-% don't know C for sure, we have to assume C = 5390. 
+% don't know C for sure, we have to assume C = 5930.
 
 %% c) Fuel Score
-fuel_economy = numericDerivatives(t,dFdt);
+% The time steps in this dataset are NOT constant, so numericDerivatives(), which uses the first
+% step for every point, would give the wrong answer. gradient(y,x) uses the actual spacing:
+% forward difference at the first point, backward at the last, and central elsewhere.
+fuel_economy = gradient(dFdt,t);
 fuel_score = abs(fuel_economy(1)) + abs(fuel_economy(end))
 
 figure
