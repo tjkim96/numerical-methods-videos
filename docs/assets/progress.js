@@ -65,6 +65,10 @@
   var small = window.matchMedia("(max-width:900px)");
   function isOpen() { return small.matches ? root.classList.contains("nav-open") : !root.classList.contains("nav-closed"); }
   function sync() { toggle.setAttribute("aria-expanded", String(isOpen())); }
+  function reveal() {
+    var here = side.querySelector(".active");
+    if (here && here.offsetTop > side.clientHeight - 60) side.scrollTop = here.offsetTop - side.clientHeight / 2;
+  }
   function setOpen(open) {
     if (small.matches) root.classList.toggle("nav-open", open);
     else {
@@ -72,6 +76,7 @@
       try { localStorage.setItem("nm-sidebar", open ? "open" : "closed"); } catch (e) {}
     }
     sync();
+    if (open) reveal();
   }
   toggle.addEventListener("click", function () { setOpen(!isOpen()); });
   document.addEventListener("keydown", function (e) {
@@ -81,9 +86,21 @@
     if (small.matches && isOpen() && !side.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
   small.addEventListener("change", function () { root.classList.remove("nav-open"); sync(); });
-  var here = side.querySelector(".active");
-  if (here && here.offsetTop > side.clientHeight - 60) side.scrollTop = here.offsetTop - side.clientHeight / 2;
+  reveal();
   sync();
+  // Remember which schedule lists the reader closed
+  var groups = Array.prototype.slice.call(side.querySelectorAll("[data-group]"));
+  groups.forEach(function (g) {
+    g.addEventListener("toggle", function () {
+      var closed = groups.filter(function (d) { return !d.open; }).map(function (d) { return d.dataset.group; });
+      try { localStorage.setItem("nm-groups", JSON.stringify(closed)); } catch (e) {}
+    });
+  });
+  // Small screens: close the Links menu once a link is chosen
+  var links = document.getElementById("top-links");
+  links.addEventListener("click", function (e) {
+    if (e.target.closest("a") && links.hidePopover && links.matches(":popover-open")) links.hidePopover();
+  });
   window.addEventListener("pageshow", render);
   window.addEventListener("storage", render);
   render();

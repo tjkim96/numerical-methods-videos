@@ -892,16 +892,28 @@ def art(kind):
 # ---------------------------------------------------------------------------
 # Page frame
 # ---------------------------------------------------------------------------
-def sidebar(fmt, active):
-    """Contents list with one collapsible group per format. The current format (or 6-week, on the home page) starts open."""
+def sidebar(active):
+    """Contents list with one collapsible group per format. Both start open; the reader's choice is remembered."""
     def link(href, label):
         return f'<a href="{href}"' + (' class="active" aria-current="page"' if href == active else "") + f'>{label}</a>'
     groups = []
     for key, (label, prefix, weeks) in FORMATS.items():
         items = "\n".join(f'<li>{link(f"{prefix}{w["num"]}.html", f"<b>{w["num"]}</b> {esc(WEEK_NAMES[key][w["num"] - 1][0])}")}</li>' for w in weeks)
-        groups.append(f'<details{" open" if key == (fmt or "6") else ""}><summary>{label} schedule</summary>\n<ol>\n{items}\n</ol></details>')
+        groups.append(f'<details open data-group="{key}"><summary>{label} schedule</summary>\n<ol>\n{items}\n</ol></details>')
     return ('<nav class="sidebar" id="sidebar" aria-label="Course contents">\n' + link("index.html", "Course overview") + "\n"
-            + "\n".join(groups) + "\n" + link("index.html#feedback", "Send feedback") + f'\n<a href="{CHANNEL}/videos" target="_blank" rel="noopener">YouTube channel</a>\n</nav>')
+            + "\n".join(groups) + "\n</nav>\n" + RESTORE_GROUPS)
+
+# Runs right after the sidebar, so groups the reader closed never flash open
+RESTORE_GROUPS = """<script>try{JSON.parse(localStorage.getItem("nm-groups")||"[]").forEach(function(k){document.querySelector('[data-group="'+k+'"]').open=false})}catch(e){}</script>"""
+
+TOP_LINKS = f"""<button type="button" id="links-toggle" popovertarget="top-links">Links</button>
+  <nav class="top-links" id="top-links" popover aria-label="More from Jaisohn Kim">
+    <a href="index.html#feedback">Send Feedback</a>
+    <a href="https://tjkim96.github.io/">Jaisohn Kim</a>
+    <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink</a>
+    <a href="{CHANNEL}/videos" target="_blank" rel="noopener">YouTube Channel</a>
+    <a href="https://github.com/tjkim96" target="_blank" rel="noopener">GitHub</a>
+  </nav>"""
 
 def version(text):
     """Changes whenever the file does, so browsers never pair new pages with an old cached copy."""
@@ -935,11 +947,12 @@ def page_shell(title, active, body, description="", fmt=None):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg>Contents</button>
+  <button type="button" id="nav-toggle" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg><span>Contents</span></button>
   <a class="brand" href="index.html">Numerical&nbsp;Methods</a>
+  {TOP_LINKS}
 </header>
 <div class="frame">
-{sidebar(fmt, active)}
+{sidebar(active)}
 <div class="content">
 <main id="main">
 {body}
@@ -1294,6 +1307,11 @@ h2{font-size:1.4rem;letter-spacing:-0.01em;}
 #nav-toggle{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 14px;font:inherit;font-size:0.95rem;font-weight:600;color:var(--maroon);background:var(--white);border:1px solid var(--maroon);border-radius:var(--radius);cursor:pointer;}
 #nav-toggle:hover,#nav-toggle[aria-expanded=true]{background:#fbf3f5;}
 #nav-toggle svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.top-links{position:static;display:flex;gap:24px;margin:0 0 0 auto;padding:0;border:0;background:none;overflow:visible;font-size:0.95rem;font-weight:600;}
+.top-links a{padding:8px 0;white-space:nowrap;text-decoration:none;}
+.top-links a:hover{text-decoration:underline;}
+#links-toggle{display:none;min-height:40px;margin-left:auto;padding:0 14px;font:inherit;font-size:0.95rem;font-weight:600;color:var(--maroon);background:var(--white);border:1px solid var(--maroon);border-radius:var(--radius);cursor:pointer;}
+#links-toggle:hover{background:#fbf3f5;}
 .frame{display:flex;align-items:flex-start;}
 .content{flex:1;min-width:0;}
 main{container-type:inline-size;}
@@ -1460,6 +1478,12 @@ aside .progress{margin:0 0 22px;font-size:0.95rem;}
   .feedback{padding:22px 18px;border-width:8px;}
   .weekhead{grid-template-columns:minmax(0,1fr);gap:18px;}
 }
+@media (max-width:1020px){
+  #links-toggle{display:block;}
+  .top-links{display:none;position:fixed;inset:calc(var(--head) + 6px) 18px auto auto;padding:8px;background:var(--white);border:1px solid var(--maroon);border-radius:var(--radius);box-shadow:0 8px 24px rgba(35,20,26,.18);}
+  .top-links:popover-open{display:grid;gap:0;}
+  .top-links a{padding:11px 14px;}
+}
 @media (max-width:900px){
   .sidebar,.nav-closed .sidebar{display:none;position:fixed;left:0;bottom:0;z-index:2;width:min(320px,86vw);height:auto;}
   .nav-open .sidebar{display:block;box-shadow:0 0 0 100vmax rgba(35,20,26,.5);}
@@ -1469,6 +1493,7 @@ aside .progress{margin:0 0 22px;font-size:0.95rem;}
   .wrap{padding-left:18px;padding-right:18px;}
   h1{font-size:1.95rem;}
   .site-header{padding:0 18px;gap:12px;}
+  #nav-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
   .card,.weekhead .card{padding:20px 18px;}
   .day{padding:18px 16px;}
   .day header{flex-direction:column;align-items:flex-start;gap:4px;}
@@ -1547,6 +1572,10 @@ PROGRESS_JS = """(function () {
   var small = window.matchMedia("(max-width:900px)");
   function isOpen() { return small.matches ? root.classList.contains("nav-open") : !root.classList.contains("nav-closed"); }
   function sync() { toggle.setAttribute("aria-expanded", String(isOpen())); }
+  function reveal() {
+    var here = side.querySelector(".active");
+    if (here && here.offsetTop > side.clientHeight - 60) side.scrollTop = here.offsetTop - side.clientHeight / 2;
+  }
   function setOpen(open) {
     if (small.matches) root.classList.toggle("nav-open", open);
     else {
@@ -1554,6 +1583,7 @@ PROGRESS_JS = """(function () {
       try { localStorage.setItem("nm-sidebar", open ? "open" : "closed"); } catch (e) {}
     }
     sync();
+    if (open) reveal();
   }
   toggle.addEventListener("click", function () { setOpen(!isOpen()); });
   document.addEventListener("keydown", function (e) {
@@ -1563,9 +1593,21 @@ PROGRESS_JS = """(function () {
     if (small.matches && isOpen() && !side.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
   small.addEventListener("change", function () { root.classList.remove("nav-open"); sync(); });
-  var here = side.querySelector(".active");
-  if (here && here.offsetTop > side.clientHeight - 60) side.scrollTop = here.offsetTop - side.clientHeight / 2;
+  reveal();
   sync();
+  // Remember which schedule lists the reader closed
+  var groups = Array.prototype.slice.call(side.querySelectorAll("[data-group]"));
+  groups.forEach(function (g) {
+    g.addEventListener("toggle", function () {
+      var closed = groups.filter(function (d) { return !d.open; }).map(function (d) { return d.dataset.group; });
+      try { localStorage.setItem("nm-groups", JSON.stringify(closed)); } catch (e) {}
+    });
+  });
+  // Small screens: close the Links menu once a link is chosen
+  var links = document.getElementById("top-links");
+  links.addEventListener("click", function (e) {
+    if (e.target.closest("a") && links.hidePopover && links.matches(":popover-open")) links.hidePopover();
+  });
   window.addEventListener("pageshow", render);
   window.addEventListener("storage", render);
   render();

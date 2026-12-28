@@ -25,6 +25,11 @@ h2{font-size:1.4rem;letter-spacing:-0.01em;}
 #nav-toggle{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 14px;font:inherit;font-size:0.95rem;font-weight:600;color:var(--maroon);background:var(--white);border:1px solid var(--maroon);border-radius:var(--radius);cursor:pointer;}
 #nav-toggle:hover,#nav-toggle[aria-expanded=true]{background:#fbf3f5;}
 #nav-toggle svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.top-links{position:static;display:flex;gap:24px;margin:0 0 0 auto;padding:0;border:0;background:none;overflow:visible;font-size:0.95rem;font-weight:600;}
+.top-links a{padding:8px 0;white-space:nowrap;text-decoration:none;}
+.top-links a:hover{text-decoration:underline;}
+#links-toggle{display:none;min-height:40px;margin-left:auto;padding:0 14px;font:inherit;font-size:0.95rem;font-weight:600;color:var(--maroon);background:var(--white);border:1px solid var(--maroon);border-radius:var(--radius);cursor:pointer;}
+#links-toggle:hover{background:#fbf3f5;}
 .frame{display:flex;align-items:flex-start;}
 .content{flex:1;min-width:0;}
 main{container-type:inline-size;}
@@ -191,6 +196,12 @@ aside .progress{margin:0 0 22px;font-size:0.95rem;}
   .feedback{padding:22px 18px;border-width:8px;}
   .weekhead{grid-template-columns:minmax(0,1fr);gap:18px;}
 }
+@media (max-width:1020px){
+  #links-toggle{display:block;}
+  .top-links{display:none;position:fixed;inset:calc(var(--head) + 6px) 18px auto auto;padding:8px;background:var(--white);border:1px solid var(--maroon);border-radius:var(--radius);box-shadow:0 8px 24px rgba(35,20,26,.18);}
+  .top-links:popover-open{display:grid;gap:0;}
+  .top-links a{padding:11px 14px;}
+}
 @media (max-width:900px){
   .sidebar,.nav-closed .sidebar{display:none;position:fixed;left:0;bottom:0;z-index:2;width:min(320px,86vw);height:auto;}
   .nav-open .sidebar{display:block;box-shadow:0 0 0 100vmax rgba(35,20,26,.5);}
@@ -200,6 +211,7 @@ aside .progress{margin:0 0 22px;font-size:0.95rem;}
   .wrap{padding-left:18px;padding-right:18px;}
   h1{font-size:1.95rem;}
   .site-header{padding:0 18px;gap:12px;}
+  #nav-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
   .card,.weekhead .card{padding:20px 18px;}
   .day{padding:18px 16px;}
   .day header{flex-direction:column;align-items:flex-start;gap:4px;}
