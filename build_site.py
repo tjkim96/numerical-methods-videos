@@ -1213,13 +1213,13 @@ def render_index():
 <section class="hero paper-band">
   <div class="wrap">
     <div class="card">
-      <h1>Numerical Methods Course</h1>
+      <h1>Numerical Methods with MATLAB</h1>
       <p class="lede">This free online course teaches Numerical Methods with MATLAB through video lectures, readings, homework, and exams.</p>
-      <p class="who"><strong>Audience:</strong> first- and second-year engineering students who have taken introductory MATLAB
-      and linear algebra. Take differential equations before or alongside it.</p>
-      <p><strong>About the author:</strong> I'm Dr. Jaisohn Kim. I taught this course at Virginia Tech from 2019 to 2024 as
+      <p class="who"><strong>Audience:</strong> first- and second-year engineering students who have taken an Introductory MATLAB course
+      and Linear Algebra. Differential Equations is strongly recommended as a co-requisite. </p>
+      <p><strong>About the Instructor:</strong> I'm Dr. Jaisohn Kim. I taught this course at Virginia Tech from 2019 to 2024 as
       ME 2004: Engineering Analysis Using Numerical Methods. I now work at MathWorks, the company that develops MATLAB
-      and Simulink. I also have a free
+      and Simulink. I am also currently developing a free
       <a href="https://tjkim96.github.io/intro-to-simulink/index.html">Intro to Simulink course</a>.</p>
       <p><em>Currently taking ME 2004 at Virginia Tech? Your schedule, topics, and materials may differ, so follow your
       instructor's guidance.</em></p>
@@ -1235,9 +1235,9 @@ def render_index():
 <section class="card steps" aria-labelledby="how">
   <h2 id="how">How to Take This Course</h2>
   <ol>
-    <li>Each week, work down the list: <strong>readings</strong> first, then the <strong>lectures</strong> they prepare you for.</li>
+    <li>Choose either the 6-Week Plan or the 15-Week Plan. Both use the same content, but the 6-week plan compresses them into a shorter schedule.
+    <li>Each week, work down the list of <strong>readings</strong> and <strong>lecture videos</strong>.</li>
     <li>Do the <strong>homework</strong> at the bottom of the week's page.</li>
-    <li><strong>Check off</strong> items as you go. Progress is saved only in this browser.</li>
   </ol>
   <p><strong>Textbooks:</strong> this course uses two free, openly licensed books.</p>
   <ul>
@@ -1260,13 +1260,13 @@ def render_index():
   </div>
   <section id="weeks-6">
     <h2>6-week schedule</h2>
-    <p>Based on a compressed summer session. Both schedules use the same content, and your checkmarks carry over.</p>
+    <p>Based on a compressed summer session.</p>
     <ol class="weekcards">{grids["6"]}
     </ol>
   </section>
   <section id="weeks-15">
     <h2>15-week schedule</h2>
-    <p>Based on a full semester. Both schedules use the same content, and your checkmarks carry over.</p>
+    <p>Based on a full semester.</p>
     <ol class="weekcards">{grids["15"]}
     </ol>
   </section>
