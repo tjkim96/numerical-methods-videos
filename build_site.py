@@ -943,6 +943,7 @@ def page_shell(title, active, body, description="", fmt=None):
 <meta name="theme-color" content="#861f41">
 <script>try{{if(localStorage.getItem("nm-sidebar")==="closed")document.documentElement.classList.add("nav-closed")}}catch(e){{}}</script>
 <script src="assets/progress.js?v={version(PROGRESS_JS)}" defer></script>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
